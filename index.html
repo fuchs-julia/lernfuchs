@@ -802,7 +802,8 @@ function dHome(){view('dhome');const nx=nextSent(),st=starSum(),n=Object.keys(S.
     h+=`<button class="li" data-sent="${i}"><b>${i+1}</b><span class="la">${s.w.map(w=>w[0]).join(' ')}</span>${k?`<em class="stars">${'★'.repeat(k)}<span style="opacity:.25">${'★'.repeat(3-k)}</span></em>`:i===nx?'<em class="st st-next">Als Nächstes</em>':''}</button>`});
   $('dBody').innerHTML=h}
 $('dBody').addEventListener('click',e=>{const b=e.target.closest('[data-sent]');if(b){dStart(+b.dataset.sent)}});
-function lat(){view('lat');const nr=Object.keys(S.done).length,nd=Object.keys(S.det).length,st=starSum(),T=todayTasks().map(x=>({...x,k:x.k.replace('Latein · ','')}));
+function lat(){view('lat');const nr=Object.keys(S.done).length,nd=Object.keys(S.det).length,st=starSum(),T=todayTasks().map(x=>({...x,k:x.k.replace('Latein · ','')})),nx=nextRecap();
+  if(nx>=0&&Object.values(S.done).some(d=>d.date===day()))T.splice(1,0,{c:'red',ic:'➕',k:'Freiwillig – wenn du Lust hast',t:`Grammatik ${nx+1}: ${R[nx].t}`,m:'Zählt nicht als Pflicht',a:'r'+nx});
   $('latBody').innerHTML=`<h2 class="hh" style="margin-top:0">Heute in Latein</h2>${T.map(taskHtml).join('')}<h2 class="hh">Alles in Latein</h2><button class="tile red" data-nav="home"><span class="bg" aria-hidden="true">🏛️</span><h2>Grammatik-Training</h2><p>Merk-Karte + Übungen, 10 Minuten</p><div class="tbar"><i style="width:${nr/R.length*100}%"></i></div><div class="tfoot"><span>${nr} von ${R.length} geschafft</span><span class="tpill">🥇 ${Object.values(S.done).filter(isGold).length} Gold</span></div></button>
   <button class="tile teal" data-nav="dhome"><span class="bg" aria-hidden="true">🔍</span><h2>Satz-Detektiv</h2><p>Sätze knacken und übersetzen</p><div class="tbar"><i style="width:${nd/D.length*100}%"></i></div><div class="tfoot"><span>${nd} von ${D.length} Sätzen gelöst</span><span class="tpill">★ ${st}</span></div></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const n=b.dataset.nav;n==='hub'?goHome():n==='back'?backPage():openPage(n)});
@@ -815,8 +816,8 @@ const muS=()=>{const m=S.mu||(S.mu={done:{}});if(m.v!==2){m.wr=[];m.v=2}return m
 const WDN=['So','Mo','Di','Mi','Do','Fr','Sa'],WKM=[['💤','frei'],['⏱️','kurz'],['🔥','viel']];
 const pd=x=>{const[y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)},dAdd=(x,n)=>{const t=pd(x);return day(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n))};
 const dDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5),dFmt=x=>pd(x).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
-// Plan bis zur Arbeit: Lerntage nach vorn, Probe-Arbeit auf den letzten Lerntag, freie Tage dazwischen = Wiederholung
-function muPlan(){const m=muS(),t=day();if(!MU||!m.ex||m.ex<=t)return null;
+// Plan bis zur Arbeit bauen: Lerntage nach vorn, Probe-Arbeit auf den letzten Lerntag, freie Tage dazwischen = Wiederholung
+function mkPlan(m,t){
   const L=MU.lessons,P=L.length-1,d=m.done,days=[];for(let x=t;x<m.ex;x=dAdd(x,1))days.push({d:x,cap:dCap(m,x),u:[]});
   const doneT=L.map((_,i)=>i).filter(i=>d[i]&&d[i].date===t),rest=L.map((_,i)=>i).filter(i=>!d[i]);
   days[0].u.push(...doneT);const free=days.map((x,i)=>i?x.cap:Math.max(0,x.cap-doneT.length)),C=free.reduce((a,b)=>a+b,0);let tight=false;
@@ -827,11 +828,21 @@ function muPlan(){const m=muS(),t=day();if(!MU||!m.ex||m.ex<=t)return null;
       rest.forEach((i,k)=>days[act[Math.floor(k/per)]].u.push(i))}}
   const before=Object.values(d).some(x=>x.date<t);
   days.forEach((x,i)=>{if(!x.u.length&&x.cap&&(i||before))x.u.push('r')});
-  return{days,tight,left:dDiff(t,m.ex)}}
+  return{days,tight}}
+// Der Plan wird beim Speichern des Termins festgelegt (S.mu.pl). Was an einem Tag nicht geschafft wurde, kommt am nächsten Tag
+// zusätzlich dran (nachholen); Wiederholungen laufen nicht auf.
+function muPlan(){const m=muS(),t=day();if(!MU||!m.ex||m.ex<=t)return null;
+  if(!m.pl||m.pl.ex!==m.ex){const b=mkPlan(m,t);m.pl={ex:m.ex,tight:b.tight,d:Object.fromEntries(b.days.map(x=>[x.d,x.u]))};save()}
+  const d=m.done,pp=m.pl.d,late=[],at={};
+  for(const x of Object.keys(pp).sort())for(const i of pp[x])if(i!=='r'){at[i]=x;if(x<t&&!d[i]&&!late.includes(i))late.push(i)}
+  const tu=(pp[t]||[]).filter(i=>i!=='r'&&!late.includes(i)),u=[...late,...tu];
+  MU.lessons.forEach((_,i)=>{if(d[i]&&d[i].date===t&&!u.includes(i))u.push(i)});
+  if(!late.length&&((pp[t]||[]).includes('r')||(!u.length&&dCap(m,t)&&Object.keys(d).length)))u.push('r');
+  return{today:u,late,at,tight:m.pl.tight,left:dDiff(t,m.ex),nr:Object.keys(pp).filter(x=>x>=t&&pp[x].includes('r')).length}}
 function muTasks(){if(!MU)return[];const m=muS(),d=m.done,L=MU.lessons,t=day(),pl=muPlan();
   if(m.ex===t)return[{c:'gold',ic:'🍀',k:'Musik · Klassenarbeit',t:'Heute ist die Arbeit!',m:'Viel Erfolg – du hast gut gelernt.',dn:1,a:'mus'}];
-  const one=(i,k)=>d[i]&&d[i].date===t?{c:'gold',ic:L[i].ic,k,t:L[i].t,m:'Geschafft! '+'★'.repeat(d[i].st),dn:1,a:'mus'}:{c:'gold',ic:L[i].ic,k,t:L[i].t,m:L[i].probe?'wie in der Klassenarbeit':'ca. 10 Minuten',a:'m'+i};
-  if(pl){const k='Musik · '+(pl.left===1?'Arbeit morgen':`noch ${pl.left} Tage`),u=pl.days[0].u;
+  const one=(i,k)=>d[i]&&d[i].date===t?{c:'gold',ic:L[i].ic,k,t:L[i].t,m:'Geschafft! '+'★'.repeat(d[i].st),dn:1,a:'mus'}:{c:'gold',ic:L[i].ic,k,t:L[i].t,m:(pl&&pl.late.includes(i)?'⏰ nachholen · ':'')+(L[i].probe?'wie in der Klassenarbeit':'ca. 10 Minuten'),a:'m'+i};
+  if(pl){const k='Musik · '+(pl.left===1?'Arbeit morgen':`noch ${pl.left} Tage`),u=pl.today;
     if(!u.length)return[{c:'gold',ic:'💤',k,t:'Heute frei',m:'Morgen geht es weiter.',dn:1,a:'mus'}];
     return u.map(i=>i==='r'?(m.rv===t?{c:'gold',ic:'🔁',k,t:'Wiederholung',m:'Geschafft!',dn:1,a:'mus'}:{c:'gold',ic:'🔁',k,t:'Wiederholung',m:'8 Fragen · ca. 5 Minuten',a:'mr'}):one(i,k))}
   const ti=Object.keys(d).find(i=>d[i].date===t);
@@ -840,13 +851,14 @@ function muTasks(){if(!MU)return[];const m=muS(),d=m.done,L=MU.lessons,t=day(),p
   if(nx<0)return[{c:'gold',ic:'🏆',k:'Musik · Lernheft',t:'Alles gelernt!',m:'Du bist bereit für die Klassenarbeit 💪',dn:1,a:'mus'}];
   return[one(nx,`Musik · Lerntag ${nx+1} von ${L.length}`)]}
 function mus(){view('mus');const m=muS(),d=m.done,L=MU.lessons,t=day(),pl=muPlan(),nx=L.findIndex((_,i)=>!d[i]);
-  const when=i=>{if(!pl)return i===nx?'Als Nächstes':'';const j=pl.days.findIndex(x=>x.u.includes(i));return j<0?'':j===0?'heute':j===1?'morgen':dFmt(pl.days[j].d)};
+  const when=i=>{if(!pl)return i===nx?'Als Nächstes':'';const x=pl.at[i];return !x?'':x<t?'nachholen':x===t?'heute':x===dAdd(t,1)?'morgen':dFmt(x)};
+  const T=muTasks(),more=nx>=0&&!T.some(x=>!x.dn)&&m.ex!==t?[{c:'gold',ic:'➕',k:'Freiwillig – wenn du Lust hast',t:`Tag ${nx+1}: ${L[nx].t}`,m:'Schon mal vorarbeiten',a:'m'+nx}]:[];
   const ex=m.ex&&m.ex>=t?`<button class="exam" data-exam><span class="eic" aria-hidden="true">📅</span><span><b>Klassenarbeit</b><small>${dFmt(m.ex)} · ${m.ex===t?'heute – viel Erfolg! 🍀':pl.left===1?'morgen':'noch '+pl.left+' Tage'}</small></span><em>Ändern</em></button>`
     :`<button class="exam add" data-exam><span class="eic" aria-hidden="true">📅</span><span><b>Wann ist die Arbeit?</b><small>Dann verteilt die App die Lerntage für dich.</small></span></button>`;
-  const nr=pl?pl.days.filter(x=>x.u.includes('r')).length:0;
-  $('musBody').innerHTML=`${ex}<h2 class="hh">Heute in Musik</h2>${muTasks().map(x=>({...x,k:x.k.replace('Musik · ','')})).map(taskHtml).join('')}
+  const nr=pl?pl.nr:0;
+  $('musBody').innerHTML=`${ex}<h2 class="hh">Heute in Musik</h2>${[...T.map(x=>({...x,k:x.k.replace('Musik · ','')})),...more].map(taskHtml).join('')}
   <h2 class="hh">Mein Lernplan</h2><p class="intro">${esc(MU.title)}${pl?'':' · jeden Tag ein Lerntag'}</p>${pl&&pl.tight?'<p class="hint">⚡ Es wird knapp – an manchen Tagen sind es 2 Lerntage.</p>':''}
-  ${L.map((l,i)=>{const w=d[i]?'':when(i);return `<button class="li" data-ml="${i}"><b>${l.ic}</b><span>Tag ${i+1}: ${l.t}</span>${d[i]?`<em class="stars">${'★'.repeat(d[i].st)}<span style="opacity:.25">${'★'.repeat(3-d[i].st)}</span></em>`:w?`<em class="st st-next mu${w==='heute'||w==='Als Nächstes'?'':' later'}">${w}</em>`:''}</button>`}).join('')}
+  ${L.map((l,i)=>{const w=d[i]?'':when(i);return `<button class="li" data-ml="${i}"><b>${l.ic}</b><span>Tag ${i+1}: ${l.t}</span>${d[i]?`<em class="stars">${'★'.repeat(d[i].st)}<span style="opacity:.25">${'★'.repeat(3-d[i].st)}</span></em>`:w?`<em class="st st-next mu${w==='heute'||w==='Als Nächstes'||w==='nachholen'?'':' later'}">${w}</em>`:''}</button>`}).join('')}
   ${nr?`<p class="hint">🔁 Dazu ${nr===1?'1 Tag':nr+' Tage'} Wiederholung vor der Arbeit.</p>`:''}
   <div class="gap"></div><button class="btn soft" data-merk>🗂️ Merk-Karte ansehen</button>
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
@@ -876,9 +888,9 @@ sheet.addEventListener('click',e=>{if(!exS)return;let b;
   if(b=e.target.closest('[data-exd]')){exS.ex=b.dataset.exd;exFill();return exRe()}
   if(b=e.target.closest('[data-exo]')){exS.off=Math.max(0,exS.off+ +b.dataset.exo);return exRe()}
   if(b=e.target.closest('[data-dz]')){const x=b.dataset.dz;exS.dz[x]=[1,2,0][exS.dz[x]];return exRe()}
-  if(e.target.closest('[data-exsave]')){const m=muS(),t=day();m.ex=exS.ex;m.dz={};for(const x in exS.dz)if(x>=t&&x<exS.ex)m.dz[x]=exS.dz[x];
+  if(e.target.closest('[data-exsave]')){const m=muS(),t=day();m.ex=exS.ex;m.pl=null;m.dz={};for(const x in exS.dz)if(x>=t&&x<exS.ex)m.dz[x]=exS.dz[x];
     save();exS=null;sheet.classList.add('hide');mus();return}
-  if(e.target.closest('[data-exdel]')){delete muS().ex;save();exS=null;sheet.classList.add('hide');mus();return}
+  if(e.target.closest('[data-exdel]')){delete muS().ex;delete muS().pl;save();exS=null;sheet.classList.add('hide');mus();return}
   if(e.target===sheet||e.target.closest('[data-close]'))exS=null});
 $('musBody').addEventListener('click',e=>{actTask(e);const b=e.target.closest('[data-ml]');if(b)mStart(+b.dataset.ml);
   if(e.target.closest('[data-exam]'))openExam();
