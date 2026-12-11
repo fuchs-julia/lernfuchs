@@ -1,12 +1,12 @@
-// Musik · Klasse 3 · Lernheft „Blechbläser & Instrumenten-Familien“
+// Musik · Klasse 3 · Klassenarbeit · Lernheft „Blechbläser & Instrumenten-Familien“
 // Quelle: Lernheft (Kapitel 1–5, Probe-Arbeit, Lösungen, Merk-Karte). Texte und Lösungen so nah wie möglich am Wortlaut des Hefts.
 // Fachbegriffe immer vollständig: Tasteninstrumente, Blasinstrumente, Saiteninstrumente, Schlaginstrumente (nicht „Tasten“, „Blasen“ …).
 // Schritte: ['card', Symbol, Titel, HTML] · ['mc', Frage, richtig, falsch…] · ['tf', Aussage, true/false]
 //           ['order', Frage, [richtige Reihenfolge]] · ['type', Frage, [richtige Antworten]]
 // Reihenfolge der Lerntage nicht ändern (Fortschritt hängt an der Nummer), Neues nur hinten anhängen.
-window.FACH=window.FACH||{};
-window.FACH.mus3={
- id:'mus3',name:'Musik',ic:'🎺',klasse:3,title:'Blechbläser & Instrumenten-Familien',
+// Eine Datei = eine Klassenarbeit (KA). fach = Fach mit Klasse aus dem Profil (mus3 = Musik · Klasse 3). id nie ändern (Fortschritt).
+(window.KA=window.KA||[]).push({
+ id:'mus3-blech',fach:'mus3',name:'KA Blechbläser',ic:'🎺',title:'Blechbläser & Instrumenten-Familien',
  lessons:[
  {t:'Die Instrumenten-Familien',ic:'🎼',steps:[
   ['card','🎼','Die 4 Hauptgruppen','<p>Musikinstrumente werden in <mark>4 Hauptgruppen</mark> eingeteilt (ohne elektronische Instrumente).</p><p>Frag dich immer: <b>Wie macht das Instrument den Ton?</b></p><div class="fam f1"><b>🎹 Tasteninstrumente</b>Man <b>drückt</b> Tasten.</div><div class="fam f2"><b>💨 Blasinstrumente</b>Man <b>bläst</b> hinein.</div><div class="fam f3"><b>🎻 Saiteninstrumente</b>Die <b>Saiten</b> klingen.</div><div class="fam f4"><b>🥁 Schlaginstrumente</b>Man <b>schlägt</b> darauf.</div>'],
@@ -98,4 +98,4 @@ window.FACH.mus3={
   ['mc','⭐ Bonus: Warum gehört das Saxophon zu den Holzblasinstrumenten, obwohl es aus Metall ist?','Weil das Rohrblatt aus Holz ist.','Weil es Grifflöcher hat.','Weil es sehr leise ist.','Weil es Saiten hat.']]}
  ],
  merk:'<h2>🗂️ Meine Merk-Karte</h2><p><b>🎼 4 Hauptgruppen (je 2 Untergruppen)</b></p><div class="fam f1"><b>Tasteninstrumente</b>Tasteninstrumente (Klavier, Cembalo) · Tasteninstrumente mit Luft (Akkordeon, Orgel)</div><div class="fam f2"><b>Blasinstrumente</b>Holzblasinstrumente (Querflöte, Klarinette) · Blechblasinstrumente (Trompete, Posaune)</div><div class="fam f3"><b>Saiteninstrumente</b>Streichinstrumente (Violine, Cello) · Zupfinstrumente (Gitarre, Harfe)</div><div class="fam f4"><b>Schlaginstrumente</b>Rhythmische Schlaginstrumente (Pauke, Tamburin) · Melodische Schlaginstrumente (Xylophon, Glockenspiel)</div><p><b>🎺 Blechbläser</b></p><ul><li>Aus <b>Metall</b>: Messing oder Silber.</li><li>Ton: ins <b>Mundstück</b> blasen → <b>Lippen vibrieren</b> → Luft durch langes <b>Rohr</b> → <b>Schallbecher</b> verstärkt.</li><li>Lippen <b>enger</b> = Ton <b>höher</b>. Nur mit den Lippen schon viele Töne – das ist das Besondere!</li><li><b>Ventile</b> (seit ca. 200 Jahren) leiten die Luft um → anderer Ton. <b>Posaune: Zug</b> – weiter raus = tiefer.</li><li>⚠️ Nicht Tasten, nicht Knöpfe, nicht Drücker!</li></ul><p><b>🪜 Hoch → tief: „Tom hüpft, Paul taucht“</b></p><ul><li><b>Trompete:</b> höchste · 3 Ventile · Messing · klar, strahlend · früher Signale bei Ritterturnieren</li><li><b>Horn:</b> = Waldhorn · sanft, warm, voll · tiefer als Trompete, höher als Posaune · Jagd</li><li><b>Posaune:</b> Zug statt Ventile · warm, kraftvoll</li><li><b>Tuba:</b> tiefste · tief, kräftig · ausgerollt 5,80 m · 3 Ventile im Buch</li></ul><p><b>📜 Horn-Geschichte</b><br>Eines der ältesten Instrumente. Früher aus <b>Tierhörnern</b> oder <b>Muscheln</b>. Für <b>Signale</b>: vor Gefahr warnen, über weite Strecken verständigen → sehr laut. Später Jagd und Krieg. Mittelalter: <b>Nachtwächter, Feuerwärter, Turmbläser</b>.</p>'
-};
+});
