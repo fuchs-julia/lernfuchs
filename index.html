@@ -454,7 +454,7 @@ function drawAlbum(fresh){
   $('acap').textContent=`${n} von ${R.length} · ${g} in Gold`;
 }
 function openCard(i){const d=S.done[i],c=CARDS[i],g=isGold(d);
-  openSheet(`<div class="cd ${g?'gold':'got'} bigcd flip"><span class="e" aria-hidden="true">${c[0]}</span><span class="n">${c[1]}</span></div><p class="cfact">${c[2]}</p><p class="ctip">${g?'🥇 Gold-Karte: Training '+(i+1)+' ohne Fehler geschafft.':'Schaff Training '+(i+1)+' einmal ohne Fehler, dann wird die Karte golden.'}</p>`)}
+  openSheet(`<div class="cd ${g?'gold':'got'} bigcd flip"><span class="e" aria-hidden="true">${c[0]}</span><span class="n">${c[1]}</span></div><p class="cfact">${c[2]}</p><p class="ctip">${g?'🥇 Gold-Karte: Training '+(i+1)+' ohne Fehler geschafft.':'Schaff Training '+(i+1)+' einmal ohne Fehler, dann wird die Karte golden.'}</p><button class="btn ${g?'soft':'go'}" data-pick="${i}">${g?'Training '+(i+1)+' nochmal üben':'🥇 Jetzt Gold holen'}</button><p class="ctip" style="margin-top:8px">${R[i].t}</p>`)}
 $('agrid').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(b)openCard(+b.dataset.card)});
 
 // ---------- Startseite ----------
