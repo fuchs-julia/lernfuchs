@@ -12,13 +12,13 @@
 <link rel="icon" href="icon-512.png">
 <link rel="manifest" href="manifest.json">
 <title>Lernfuchs</title>
-<meta name="claude:search" content="Eine Lern-App für Latein-Grammatik mit 20 kurzen Recaps und einem Satz-Detektiv zum Übersetzen-Üben zu je etwa zehn Minuten. Jeder Recap zeigt eine kleine Merk-Karte und dann einzelne Übungen mit Auswahlantworten und Eingabefeldern. Fehler kommen am nächsten Tag noch einmal dran, und jeder geschaffte Recap schaltet eine Sammelkarte im Album frei. Ähnlich wie eine Karteikarten- oder Vokabeltrainer-App, aber für Grammatik. Manche Übungen sind Tabellen, die man aus dem Kopf ausfüllt.">
+<meta name="claude:search" content="Eine Lern-App für Latein-Grammatik mit 20 kurzen Grammatik-Trainings und einem Satz-Detektiv zum Übersetzen-Üben zu je etwa zehn Minuten. Jeder Recap zeigt eine kleine Merk-Karte und dann einzelne Übungen mit Auswahlantworten und Eingabefeldern. Fehler kommen am nächsten Tag noch einmal dran, und jeder geschaffte Recap schaltet eine Sammelkarte im Album frei. Ähnlich wie eine Karteikarten- oder Vokabeltrainer-App, aber für Grammatik. Manche Übungen sind Tabellen, die man aus dem Kopf ausfüllt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: freundlich, ruhig, ermutigend – nie viel auf einmal
-   IDEA: ein Sammelalbum mit römischen Karten, eine pro Recap, in Gold bei null Fehlern
-   PICTURE: das Album oben auf der Recap-Seite
+   IDEA: ein Sammelalbum mit römischen Karten, eine pro Training, in Gold bei null Fehlern
+   PICTURE: das Album auf der Grammatik-Seite
    COLOUR and TYPE: Pompeji-Rot, Petrol, Ocker auf Weiß · Cinzel (römische Kapitale) für Titel, Nunito für Text
    LAYOUT: eine Spalte, max. 560px, eine Aufgabe pro Bildschirm, große Knöpfe */
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#14171c);--card:light-dark(#fff,#1d2128);--ink:light-dark(#1d1f24,#eceae4);--mute:light-dark(#6c6f76,#a3a6ad);--line:light-dark(#e6e2da,#30353e);--red:light-dark(#a8322d,#d9574f);--teal:light-dark(#1f5560,#5fa9b5);--ochre:#e3a72f;--ok:light-dark(#2f7d4f,#5cc489);--bad:light-dark(#b23a35,#ef7a73)}
@@ -125,10 +125,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .new{transform-box:fill-box;transform-origin:center;animation:pop .7s .3s both}
 </style>
 <main class="wrap hide" id="home">
-  <div class="top"><button class="bk" data-nav="lat" aria-label="Zurück zu Latein">‹</button><h1 style="flex:1">Recaps</h1><span class="chip" id="streak">🔥 0 Tage</span></div>
+  <div class="top"><button class="bk" data-nav="lat" aria-label="Zurück zu Latein">‹</button><h1 style="flex:1">Grammatik</h1><span class="chip" id="streak">🔥 0 Tage</span></div>
   <section class="today" id="todayBox"></section>
   <section class="album"><div class="ahead"><b>Dein Album</b><span id="acap"></span></div><div class="agrid" id="agrid"></div></section>
-  <button class="btn soft" id="openList">Alle 20 Recaps ansehen</button>
+  <div id="gList"></div>
 </main>
 
 <style>
@@ -150,6 +150,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .wgo{background:#fff;color:#1f5560;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .lv{font-weight:900;font-size:15px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:20px 0 4px}
 .stars{color:var(--ochre);letter-spacing:1px}
+.li span small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.st{font-style:normal;font-size:13px!important;font-weight:900;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.st-gold{background:color-mix(in srgb,var(--ochre) 25%,transparent);color:light-dark(#8a5a00,#f3c66a)!important}
+.st-ok{color:var(--ok)!important}
+.st-re{color:var(--red)!important}
+.st-next{background:var(--red);color:#fff!important}
+#dhome .st-next{background:var(--teal)}
+.intro{color:var(--mute);margin:0 0 6px}
 </style>
 <main class="wrap hide" id="lat">
   <div class="top"><button class="bk" data-nav="hub" aria-label="Zur Startseite">‹</button><h1 style="flex:1">Latein</h1></div>
@@ -198,7 +206,7 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 .sol:empty{display:none}
 </style>
 <main class="wrap hide" id="run">
-  <div class="bar"><button class="x" id="quit" aria-label="Pause, zurück zur Startseite">×</button><div class="prog"><i id="pbar"></i></div><span class="time" id="clock">0:00</span></div>
+  <div class="bar"><button class="x" id="quit" aria-label="Zurück">‹</button><div class="prog"><i id="pbar"></i></div><span class="time" id="clock">0:00</span></div>
   <div id="stage"></div>
 </main>
 
@@ -264,7 +272,7 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 .merke{border-left:4px solid var(--teal);padding:10px 14px;background:color-mix(in srgb,var(--teal) 8%,var(--card));border-radius:0 12px 12px 0;margin:12px 0 16px}
 </style>
 <main class="wrap hide" id="det">
-  <div class="bar"><button class="x" id="dQuit" aria-label="Zurück zur Satz-Übersicht">×</button><div class="steps" id="dSteps"></div></div>
+  <div class="bar"><button class="x" id="dQuit" aria-label="Zurück">‹</button><div class="steps" id="dSteps"></div></div>
   <div class="card grid"><div id="dLat"></div><button class="lupeb" id="dLupe" aria-pressed="false">🔍 Lupe</button><div id="dInfo"></div></div>
   <div class="card" id="dTask" aria-live="polite"></div>
 </main>
@@ -326,6 +334,8 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const $=id=>document.getElementById(id);
+let back='home';
+const goBack=f=>back==='start'?hub():back==='dhome'?dHome():home(f);
 const VIEWS=['start','lat','home','dhome','run','fin','det'];
 function view(id){VIEWS.forEach(v=>$(v).classList.toggle('hide',v!==id));scrollTo(0,0)}
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[!.?„“"]/g,'').replace(/^-/,'').replace(/\s+/g,' ').trim();
@@ -368,7 +378,7 @@ function drawAlbum(fresh){
   $('acap').textContent=`${n} von ${R.length} · ${g} in Gold`;
 }
 function openCard(i){const d=S.done[i],c=CARDS[i],g=isGold(d);
-  openSheet(`<div class="cd ${g?'gold':'got'} bigcd flip"><span class="e" aria-hidden="true">${c[0]}</span><span class="n">${c[1]}</span></div><p class="cfact">${c[2]}</p><p class="ctip">${g?'🥇 Gold-Karte: Recap '+(i+1)+' ohne Fehler geschafft.':'Schaff Recap '+(i+1)+' einmal ohne Fehler, dann wird die Karte golden.'}</p>`)}
+  openSheet(`<div class="cd ${g?'gold':'got'} bigcd flip"><span class="e" aria-hidden="true">${c[0]}</span><span class="n">${c[1]}</span></div><p class="cfact">${c[2]}</p><p class="ctip">${g?'🥇 Gold-Karte: Training '+(i+1)+' ohne Fehler geschafft.':'Schaff Training '+(i+1)+' einmal ohne Fehler, dann wird die Karte golden.'}</p>`)}
 $('agrid').addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(b)openCard(+b.dataset.card)});
 
 // ---------- Startseite ----------
@@ -376,18 +386,17 @@ function home(fresh){
   view('home');
   const st=streak();$('streak').textContent=`🔥 ${st} ${st===1?'Tag':'Tage'}`;
   drawAlbum(fresh);
-  const nx=nextRecap(),ag=S.again.length,doneToday=Object.values(S.done).some(d=>d.date===day());if(!S.det)S.det={};let h='';
+  const nx=nextRecap(),ag=S.again.length;let h='';
   if(!S.asked&&!Object.keys(S.done).length&&!ag){
-    h=`<div class="k">Willkommen</div><h2>Wo bist du stehen geblieben?</h2><p>Tippe auf den letzten Recap, den du schon geschafft hast.</p><div class="nums">${R.map((_,i)=>`<button class="num" data-upto="${i+1}">${i+1}</button>`).join('')}</div><div class="gap"></div><button class="btn soft" data-upto="0">Ich fange ganz neu an</button>`}
-  else if(doneToday){h=`<div class="k">Heute</div><h2>Für heute geschafft! 🎉</h2><p>Morgen geht es weiter. Wenn du Lust hast, kannst du trotzdem noch etwas machen.</p>`;
-    if(ag)h+=`<button class="btn soft" data-go="again">Nochmal-Runde (${ag})</button><div class="gap"></div>`;
-    if(nx>=0)h+=`<button class="btn soft" data-go="${nx}">Extra: Recap ${nx+1}</button>`;}
-  else if(nx<0&&!ag){h=`<div class="k">Alles geschafft</div><h2>Alle 20 Recaps fertig!</h2><p>Unter „Alle Recaps“ kannst du jeden Recap noch einmal machen.</p>`}
-  else if(nx<0||(isWeekend()&&ag)){h=`<div class="k">${isWeekend()?'Wochenende':'Heute'}</div><h2>Nochmal-Runde</h2><p>${ag} ${ag===1?'Aufgabe':'Aufgaben'}, die noch nicht saßen.</p><button class="btn go" data-go="again">Los geht's</button>`;
-    if(nx>=0)h+=`<div class="gap"></div><button class="btn soft" data-go="${nx}">Lieber Recap ${nx+1}</button>`;}
-  else{const r=R[nx];h=`<div class="k">Heute · Recap ${nx+1} von 20</div><h2>${r.t}</h2><p>ca. 5–10 Minuten${ag?` · dazu ${Math.min(3,ag)} zum Wiederholen`:''}</p><button class="btn go" data-go="${nx}">Los geht's</button>`}
+    h=`<div class="k">Willkommen</div><h2>Wo bist du stehen geblieben?</h2><p>Tippe auf das letzte Training, das du schon geschafft hast.</p><div class="nums">${R.map((_,i)=>`<button class="num" data-upto="${i+1}">${i+1}</button>`).join('')}</div><div class="gap"></div><button class="btn soft" data-upto="0">Ich fange ganz neu an</button>`}
+  $('todayBox').classList.toggle('hide',!h);
+  let g=ag?`<button class="li again" data-go="again"><b>↻</b><span>Nochmal-Stapel<small>${ag} ${ag===1?'Aufgabe':'Aufgaben'}, die noch nicht saßen</small></span><em class="st st-next">Üben</em></button>`:'',wk=0;
+  R.forEach((r,i)=>{if(r.w!==wk){wk=r.w;g+=`<div class="lv">Woche ${wk}</div>`}const d=S.done[i];
+    g+=`<button class="li" data-go="${i}"><b>${i+1}</b><span>${r.t}</span>${d?(isGold(d)?'<em class="st st-gold">🥇 Gold</em>':d.ok?'<em class="st st-ok">✓</em>':'<em class="st st-re">↻ nochmal</em>'):i===nx?'<em class="st st-next">Als Nächstes</em>':''}</button>`});
+  $('gList').innerHTML=g;
   $('todayBox').innerHTML=h;
 }
+$('gList').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){back='home';start(b.dataset.go==='again'?'again':+b.dataset.go)}});
 $('todayBox').addEventListener('click',e=>{const u=e.target.closest('[data-upto]');if(u){const n=+u.dataset.upto;for(let i=0;i<n;i++)if(!S.done[i])S.done[i]={ok:true,date:'vorher'};S.asked=true;save();home();return}
   const b=e.target.closest('[data-go]');if(b)start(b.dataset.go==='again'?'again':+b.dataset.go)});
 
@@ -426,7 +435,7 @@ function show(){
   if(x.card!==undefined){const r=R[x.card],m=r.m;
     st.innerHTML=`<div class="card"><span class="tag">Merk-Karte · Übersicht ${r.s}</span><h2>${r.t}</h2><p class="rule">${m.r}</p><table><thead><tr>${m.h.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${m.tb.map(rw=>`<tr>${rw.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><button class="btn go" id="nx">Verstanden – zu den Übungen</button>`;
     $('nx').onclick=()=>{qi++;show()};$('nx').focus();return}
-  const{r,it,fill}=item(x.k);const tag=x.again?`<span class="tag again">Nochmal · Recap ${r+1}</span>`:x.retry?`<span class="tag again">Zweiter Versuch</span>`:`<span class="tag">Aufgabe</span>`;
+  const{r,it,fill}=item(x.k);const tag=x.again?`<span class="tag again">Nochmal · Training ${r+1}</span>`:x.retry?`<span class="tag again">Zweiter Versuch</span>`:`<span class="tag">Aufgabe</span>`;
   if(fill){const m=fill.m,c=fill.c,two=m.tb.some(rw=>/·/.test(rw[c]));
     st.innerHTML=`<div class="card">${x.again||x.retry?tag:'<span class="tag">Aus dem Kopf</span>'}<p class="q">${fill.pr}</p><form id="f"><table class="fill"><thead><tr>${m.h.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${m.tb.map((rw,ri)=>`<tr>${rw.map((t,ci)=>ci===c?`<td><input type="text" data-r="${ri}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(strip(rw[0]))}"><div class="sol"></div></td>`:`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="hint">Längenstriche (ā, ō …) und Bindestriche musst du nicht tippen.${two?' Wo zwei Formen hingehören, schreib beide hintereinander.':''}</p><button class="btn go" type="submit">Prüfen</button></form></div><div id="fb"></div>`;
     const ins=[...st.querySelectorAll('input')];setTimeout(()=>ins[0].focus(),50);
@@ -466,10 +475,10 @@ function finish(){
   if(!S.days.includes(today))S.days.push(today);
   save();
   const mins=Math.max(1,Math.round((Date.now()-t0)/60000)),wrong=firstWrong.size;
-  let msg=isR?(wrong?`${wrong} ${wrong===1?'Aufgabe kommt':'Aufgaben kommen'} morgen noch einmal dran.`:'Alles beim ersten Mal richtig – dieser Recap sitzt!'):(S.again.length?`Noch ${S.again.length} im Nochmal-Stapel.`:'Der Nochmal-Stapel ist leer!');
+  let msg=isR?(wrong?`${wrong} ${wrong===1?'Aufgabe kommt':'Aufgaben kommen'} morgen noch einmal dran.`:'Alles beim ersten Mal richtig – dieses Training sitzt!'):(S.again.length?`Noch ${S.again.length} im Nochmal-Stapel.`:'Der Nochmal-Stapel ist leer!');
   view('fin');const f=$('fin');
-  f.innerHTML=`<div class="done">${fresh!==undefined?cardHtml(fresh,'bigcd flip'):`<div class="big">${!anyWrong?'🏆':'⭐'}</div>`}<h2 class="rom">${!anyWrong?'Alles richtig!':isR?'Recap geschafft!':'Runde geschafft!'}</h2><p>${mins} ${mins===1?'Minute':'Minuten'} · ${msg}</p>${fresh!==undefined?`<p><b>${newGold?'Gold-Karte freigeschaltet! 🥇':'Neue Sammelkarte für dein Album!'}</b></p>`:''}<button class="btn go" id="back">Zum Album</button></div>`;
-  $('back').onclick=()=>home(fresh);$('back').focus();
+  f.innerHTML=`<div class="done">${fresh!==undefined?cardHtml(fresh,'bigcd flip'):`<div class="big">${!anyWrong?'🏆':'⭐'}</div>`}<h2 class="rom">${!anyWrong?'Alles richtig!':isR?'Training geschafft!':'Runde geschafft!'}</h2><p>${mins} ${mins===1?'Minute':'Minuten'} · ${msg}</p>${fresh!==undefined?`<p><b>${newGold?'Gold-Karte freigeschaltet! 🥇':'Neue Sammelkarte für dein Album!'}</b></p>`:''}<button class="btn go" id="back">${back==='start'?'Zur Startseite':'Zum Album'}</button></div>`;
+  $('back').onclick=()=>goBack(fresh);$('back').focus();
   if(!anyWrong)confetti();
 }
 function confetti(){
@@ -489,17 +498,14 @@ function confetti(){
     if(el<4700)requestAnimationFrame(step);else cv.remove()};
   requestAnimationFrame(step);
 }
-$('quit').onclick=()=>{clearInterval(tick);save();home()};
+$('quit').onclick=()=>{clearInterval(tick);save();goBack()};
 
 // ---------- Listen & Sichern ----------
 const sheet=$('sheet'),panel=$('panel');
 const openSheet=h=>{panel.innerHTML=h+'<div class="gap"></div><button class="btn soft" data-close>Schließen</button>';sheet.classList.remove('hide')};
 sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('[data-close]'))sheet.classList.add('hide');
   const b=e.target.closest('[data-pick]');if(b){sheet.classList.add('hide');start(+b.dataset.pick)}});
-$('openList').onclick=()=>{let h='<h2>Alle Recaps</h2>',wk=0;
-  R.forEach((r,i)=>{if(r.w!==wk){wk=r.w;h+=`<p><b>Woche ${wk}</b></p>`}const d=S.done[i];
-    h+=`<button class="li" data-pick="${i}"><b>${i+1}</b><span>${r.t}</span><em style="color:${d?(d.ok?'var(--ok)':'var(--red)'):'var(--mute)'}">${d?(d.ok?'sitzt':'nochmal'):'offen'}</em></button>`});
-  openSheet(h)};
+
 $('openSet').onclick=()=>{let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}
   openSheet(`<h2>Fortschritt sichern</h2><p>Der Fortschritt wird nur auf diesem Gerät gespeichert. Kopiere den Code und heb ihn auf (z. B. in einer Notiz). Auf einem anderen Gerät kannst du ihn unten einfügen.</p><textarea id="code" readonly>${esc(code)}</textarea><button class="btn soft" id="cp">Code kopieren</button><div class="gap"></div><p>Code von einem anderen Gerät einfügen:</p><textarea id="imp" placeholder="Code hier einfügen"></textarea><button class="btn soft" id="ld">Fortschritt laden</button><p id="msg" role="status"></p><div class="gap"></div><button class="link" id="rs">Alles zurücksetzen</button>`);
   $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('msg').textContent='Kopiert.'}catch(e){$('code').select();$('msg').textContent='Bitte den markierten Code selbst kopieren.'}};
@@ -585,7 +591,7 @@ function dTask(){const s=D[ds.i];let h='';
     <button class="btn go" data-d="c3">Prüfen</button><div class="gap"></div><button class="btn soft" data-d="clr">Neu anfangen</button>${dfb()}`}
   else{const n=ds.err===0?3:ds.err<=2?2:1,t=ds.built.map(k=>s.ch[k][0]).join(' ');
     h=`<div class="done" style="padding-top:0"><h2 class="rom">${n===3?'Fall gelöst!':'Geschafft!'}</h2><p class="solx">${t.charAt(0).toUpperCase()+t.slice(1)}.</p><div class="stars" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div></div>
-    <div class="merke"><b>Merke:</b> ${s.note}</div><button class="btn go" data-d="next">${nextSent()<0?'Zur Startseite':'Nächster Satz'}</button><div class="gap"></div><button class="btn soft" data-d="home">Pause – zur Übersicht</button>`}
+    <div class="merke"><b>Merke:</b> ${s.note}</div><button class="btn go" data-d="next">${nextSent()<0?'Fertig':'Nächster Satz'}</button><div class="gap"></div><button class="btn soft" data-d="home">Pause – zurück</button>`}
   $('dTask').innerHTML=h}
 function dInfo(k){const w=D[ds.i].w[k];$('dInfo').innerHTML=`<b>${w[0]}</b>${w[2]}`}
 function dAct(a){const s=D[ds.i];ds.bad=new Set();
@@ -606,11 +612,11 @@ function dAct(a){const s=D[ds.i];ds.bad=new Set();
       if(!S.days.includes(day()))S.days.push(day());save();if(n===3)confetti()}
     else{ds.err++;ds.fb=['no','Das klingt noch nicht deutsch. Im deutschen Hauptsatz steht das Verb an 2. Stelle, davor genau ein Satzglied.']}}
   else if(a==='clr'){ds.built=[];ds.fb=null}
-  else if(a==='next'){const nx=nextSent();if(nx<0)return dHome();return dStart(nx)}
-  else if(a==='home')return dHome();
+  else if(a==='next'){const nx=nextSent();if(nx<0)return goBack();return dStart(nx)}
+  else if(a==='home')return goBack();
   dRender()}
 $('det').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(b.id==='dQuit')return dHome();
+  if(b.id==='dQuit')return goBack();
   if(b.id==='dLupe'){lupe=!lupe;b.classList.toggle('on',lupe);b.setAttribute('aria-pressed',lupe);if(!lupe)$('dInfo').innerHTML='';else $('dInfo').innerHTML='Tippe ein Wort an. Die Lupe kostet keine Sterne.';dWords();return}
   if(d.w!==undefined){const k=+d.w,s=D[ds.i];
     if(lupe)return dInfo(k);
@@ -625,14 +631,14 @@ $('det').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(d.d)dAct(d.d)});
 function dHome(){view('dhome');const nx=nextSent(),st=starSum(),n=Object.keys(S.det).length;
   $('dStars').textContent=`★ ${st}`;
-  let h=`<section class="dhero"><div class="k">${nx<0?'Alle Sätze geknackt':`Nächster Fall · Satz ${nx+1} von ${D.length}`}</div><h2>${nx<0?'Stark, alles gelöst! 🕵️':'Knack den nächsten Satz! 🔍'}</h2><p>${n} von ${D.length} Sätzen gelöst · ★ ${st} von ${D.length*3}</p>${nx<0?'':`<button class="btn wgo" data-sent="${nx}">Los geht's</button>`}</section>`,lv=0;
+  let h=`<p class="intro">${n} von ${D.length} Sätzen gelöst. Tippe einen Satz an.</p>`,lv=0;
   D.forEach((s,i)=>{if(s.lv!==lv){lv=s.lv;h+=`<div class="lv">Stufe ${lv}</div>`}const k=S.det[i]||0;
-    h+=`<button class="li" data-sent="${i}"><b>${i+1}</b><span class="la">${s.w.map(w=>w[0]).join(' ')}</span><em class="stars">${k?'★'.repeat(k)+'<span style="opacity:.25">'+'★'.repeat(3-k)+'</span>':''}</em></button>`});
+    h+=`<button class="li" data-sent="${i}"><b>${i+1}</b><span class="la">${s.w.map(w=>w[0]).join(' ')}</span>${k?`<em class="stars">${'★'.repeat(k)}<span style="opacity:.25">${'★'.repeat(3-k)}</span></em>`:i===nx?'<em class="st st-next">Als Nächstes</em>':''}</button>`});
   $('dBody').innerHTML=h}
-$('dBody').addEventListener('click',e=>{const b=e.target.closest('[data-sent]');if(b)dStart(+b.dataset.sent)});
-function lat(){view('lat');const nr=Object.keys(S.done).length,nx=nextRecap(),doneToday=Object.values(S.done).some(d=>d.date===day()),nd=Object.keys(S.det).length,st=starSum();
-  $('latBody').innerHTML=`<button class="tile red" data-nav="home"><span class="bg" aria-hidden="true">🏛️</span><h2>Recaps</h2><p>Grammatik in 10 Minuten</p><div class="tbar"><i style="width:${nr/R.length*100}%"></i></div><div class="tfoot"><span>${nr} von ${R.length} geschafft</span><span class="tpill">${doneToday?'✓ Heute erledigt':nx<0?'Alle fertig':`Heute: Recap ${nx+1}`}</span></div></button>
-  <button class="tile teal" data-nav="dhome"><span class="bg" aria-hidden="true">🔍</span><h2>Satz-Detektiv</h2><p>Sätze knacken und übersetzen</p><div class="tbar"><i style="width:${nd/D.length*100}%"></i></div><div class="tfoot"><span>★ ${st} · ${nd} von ${D.length} Sätzen</span><span class="tpill">${S.dd===day()?'✓ Heute erledigt':nextSent()<0?'Alle gelöst':`Satz ${nextSent()+1}`}</span></div></button>`}
+$('dBody').addEventListener('click',e=>{const b=e.target.closest('[data-sent]');if(b){back='dhome';dStart(+b.dataset.sent)}});
+function lat(){view('lat');const nr=Object.keys(S.done).length,nd=Object.keys(S.det).length,st=starSum();
+  $('latBody').innerHTML=`<button class="tile red" data-nav="home"><span class="bg" aria-hidden="true">🏛️</span><h2>Grammatik-Training</h2><p>Merk-Karte + Übungen, 10 Minuten</p><div class="tbar"><i style="width:${nr/R.length*100}%"></i></div><div class="tfoot"><span>${nr} von ${R.length} geschafft</span><span class="tpill">🥇 ${Object.values(S.done).filter(isGold).length} Gold</span></div></button>
+  <button class="tile teal" data-nav="dhome"><span class="bg" aria-hidden="true">🔍</span><h2>Satz-Detektiv</h2><p>Sätze knacken und übersetzen</p><div class="tbar"><i style="width:${nd/D.length*100}%"></i></div><div class="tfoot"><span>${nd} von ${D.length} Sätzen gelöst</span><span class="tpill">★ ${st}</span></div></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;({hub,lat,home,dhome:dHome})[b.dataset.nav]()});
 
 // ---------- Startseite (alle Fächer) ----------
@@ -640,11 +646,11 @@ const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samst
 function hub(){
   view('start');
   const T=[],nx=nextRecap(),ag=S.again.length,doneToday=Object.values(S.done).some(d=>d.date===day());
-  if(!S.asked&&!Object.keys(S.done).length&&!ag)T.push({c:'red',ic:'🏛️',k:'Latein · Recap',t:'Wo bist du stehen geblieben?',m:'Einmal kurz einstellen',a:'lat'});
-  else if(doneToday)T.push({c:'red',ic:'🏛️',k:'Latein · Recap',t:'Recap für heute',m:'Geschafft!',dn:1,a:'lat'});
-  else if(nx<0&&!ag)T.push({c:'red',ic:'🏛️',k:'Latein · Recap',t:'Alle 20 Recaps',m:'Alles fertig!',dn:1,a:'lat'});
+  if(!S.asked&&!Object.keys(S.done).length&&!ag)T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Wo bist du stehen geblieben?',m:'Einmal kurz einstellen',a:'lat'});
+  else if(doneToday)T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Training für heute',m:'Geschafft!',dn:1,a:'lat'});
+  else if(nx<0&&!ag)T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Alle 20 Trainings',m:'Alles fertig!',dn:1,a:'lat'});
   else if(nx<0||(isWeekend()&&ag))T.push({c:'red',ic:'🏛️',k:'Latein · Nochmal-Runde',t:`${ag} ${ag===1?'Aufgabe':'Aufgaben'} wiederholen`,m:'ca. 5 Minuten',a:'again'});
-  else T.push({c:'red',ic:'🏛️',k:`Latein · Recap ${nx+1} von 20`,t:R[nx].t,m:'ca. 5–10 Minuten',a:'r'+nx});
+  else T.push({c:'red',ic:'🏛️',k:`Latein · Grammatik ${nx+1} von 20`,t:R[nx].t,m:'ca. 5–10 Minuten',a:'r'+nx});
   const sn=nextSent();
   if(S.dd===day())T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:'Satz für heute',m:'Geknackt!',dn:1,a:'det'});
   else if(sn<0)T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:'Alle Sätze geknackt',m:`★ ${starSum()} Sterne`,dn:1,a:'det'});
@@ -656,7 +662,7 @@ function hub(){
     ${n===T.length?'<p class="allok">Für heute bist du fertig. Morgen geht es weiter!</p>':''}`;
   scrollTo(0,0);
 }
-$('hubMain').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+$('hubMain').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;back='start';
   if(a==='lat')home();else if(a==='again')start('again');else if(a==='det')dHome();else if(a[0]==='r')start(+a.slice(1));else if(a[0]==='s')dStart(+a.slice(1))});
 $('subLat').onclick=lat;$('hubLogo').onclick=hub;
 
