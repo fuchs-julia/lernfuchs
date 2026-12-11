@@ -13,7 +13,7 @@ Dieses Repository ist **öffentlich**. Keine Namen, keine Gesundheits- oder sons
 ## Aufbau
 - Alles steckt in **einer Datei**: `index.html` (HTML, CSS, JS, Inhalte). Kein Build-Schritt.
 - `manifest.json`, `apple-touch-icon.png`, `icon-512.png`: Home-Bildschirm-App (Name „Lernfuchs“, Fuchs-Symbol).
-- **Startseite** (`#start`, `hub()`): links Fächer-Leiste (iPhone: schmale Icon-Leiste, ab 760 px breit mit Namen), in der Mitte „Heute dran“ mit Fortschrittsring und Serie. Tippt man auf „Latein“, kommt die Latein-Seite (`#home`, `home()`) mit dem Mosaik.
+- **Startseite** (`#start`, `hub()`): links Fächer-Leiste (iPhone: schmale Icon-Leiste, ab 760 px breit mit Namen), in der Mitte „Heute dran“ mit Fortschrittsring und Serie. Tippt man auf „Latein“, kommt die Latein-Übersicht (`#lat`, `lat()`) mit zwei Kacheln: Recaps (`#home`, `home()`, mit Mosaik) und Satz-Detektiv (`#dhome`, `dHome()`, mit Satzliste). Seitenwechsel über `view(id)`.
 - Zwei Bereiche in Latein:
   - **Recaps** (`const R=[…]`): 20 Grammatik-Recaps aus dem Lernplan, je Merk-Karte (`m`), „Aus dem Kopf“-Tabellen (`f`), Zuordnungsfragen (`z`) und Übungen (`i`, `M()` = Auswahl, erste Option richtig; `T()` = Eingabe). Ein Recap pro Tag, Fehler kommen in den Nochmal-Stapel, Wochenende = Nochmal-Runde, Mosaik mit 20 Steinen als Belohnung.
   - **Satz-Detektiv** (`const D=[…]`): Sätze analysieren in 3 Schritten (Prädikat + Person/Tempus → Satzglieder färben → deutschen Satz aus Bausteinen bauen). Deutsche Reihenfolge gilt als richtig, wenn das Verb (Baustein mit `1`) an 2. Stelle steht. Wort-Lupe kostet keine Sterne.
@@ -27,7 +27,7 @@ Dieses Repository ist **öffentlich**. Keine Namen, keine Gesundheits- oder sons
 
 ## Gestaltung (wichtig)
 - Kurze Einheiten (Recap ca. 5–10 Minuten), wenig Text, immer nur **eine Aufgabe pro Bildschirm**, große Knöpfe (min. 44 px), sofortige Rückmeldung, sichtbarer Fortschritt, Belohnung.
-- Farben: Pompeji-Rot, Petrol, Ocker; Titel in Cinzel, Text in Nunito. Hell- und Dunkelmodus.
+- Modern und jugendlich (für Kinder von Grundschule bis Mittelstufe): kräftige Verläufe, runde Karten. Farben: Pompeji-Rot, Petrol, Ocker. Überschriften Nunito 900, Text Nunito; Cinzel nur noch im Logo. Hell- und Dunkelmodus.
 - `prefers-reduced-motion` respektieren.
 
 ## Testen
