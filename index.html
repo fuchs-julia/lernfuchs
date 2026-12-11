@@ -635,7 +635,7 @@ const D=[
 if(!S.det)S.det={};
 const hidSubj=s=>!s.w.some(w=>w[1]==='S');
 let ds=null,lupe=false;
-const GOAL=3,detToday=()=>S.dt&&S.dt.d===day()?S.dt.n:0;
+const GOAL=2,detToday=()=>S.dt&&S.dt.d===day()?S.dt.n:0;
 const nextSent=()=>{for(let i=0;i<D.length;i++)if(!S.det[i])return i;return -1};
 const starSum=()=>Object.values(S.det).reduce((a,b)=>a+b,0);
 function dStart(i){
