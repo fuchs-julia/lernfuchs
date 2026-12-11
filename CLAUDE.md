@@ -11,7 +11,7 @@ Dieses Repository ist **öffentlich**. Keine Namen, keine Gesundheits- oder sons
 - Änderungen auf einem eigenen Branch machen; nach `main` erst nach ihrem Okay (`main` ist sofort live auf dem iPhone).
 
 ## Aufbau
-- App in **einer Datei**: `index.html` (HTML, CSS, JS, Latein-Inhalte). Kein Build-Schritt. Weitere Fächer: Inhalte in `faecher/<fach>.js` (setzt `window.FACH.<id>`), per `<script src>` vor dem Haupt-Skript geladen.
+- App in **einer Datei**: `index.html` (HTML, CSS, JS, Latein-Inhalte). Kein Build-Schritt. Weitere Fächer: Inhalte in `faecher/<fach>.js` (setzt `window.FACH.<id>`), per `<script src>` vor dem Haupt-Skript geladen, mit Versionsnummer (`faecher/musik-3.js?v=3`). **Bei jeder Änderung an einer Fach-Datei die Nummer erhöhen**, sonst lädt das iPhone die alte Datei aus dem Zwischenspeicher.
 - `manifest.json`, `apple-touch-icon.png`, `icon-512.png`: Home-Bildschirm-App (Name „Lernfuchs“, Fuchs-Symbol).
 - **Ablauf:** Startseite (`#start`, `hub()`): links Fächer-Leiste (iPhone: schmale Icon-Leiste, ab 760 px breit mit Namen), in der Mitte „Heute dran“ aus allen Fächern (`todayTasks()`); Tipp darauf startet direkt die Übung. Tipp auf ein Fach → Fach-Seite (`#lat`, `lat()`): oben „Heute in Latein“, darunter die Bereiche als Kacheln: Grammatik-Training (`#home`, `home()`, Album + Liste aller Trainings) und Satz-Detektiv (`#dhome`, `dHome()`, Satzliste).
 - **Navigation:** Seiten-Stapel `STACK` mit `openPage()`, `backPage()`, `goHome()`. Oben links auf jeder Seite der Fuchs (= Startseite) und „‹ Zurück“ (= eine Seite zurück). Nach einer Übung geht es auf die Seite zurück, von der sie gestartet wurde (`goBack()`). Seitenwechsel über `view(id)`.
