@@ -13,7 +13,8 @@ Dieses Repository ist **öffentlich**. Keine Namen, keine Gesundheits- oder sons
 ## Aufbau
 - Alles steckt in **einer Datei**: `index.html` (HTML, CSS, JS, Inhalte). Kein Build-Schritt.
 - `manifest.json`, `apple-touch-icon.png`, `icon-512.png`: Home-Bildschirm-App (Name „Lernfuchs“, Fuchs-Symbol).
-- Zwei Bereiche:
+- **Startseite** (`#start`, `hub()`): links Fächer-Leiste (iPhone: schmale Icon-Leiste, ab 760 px breit mit Namen), in der Mitte „Heute dran“ mit Fortschrittsring und Serie. Tippt man auf „Latein“, kommt die Latein-Seite (`#home`, `home()`) mit dem Mosaik.
+- Zwei Bereiche in Latein:
   - **Recaps** (`const R=[…]`): 20 Grammatik-Recaps aus dem Lernplan, je Merk-Karte (`m`), „Aus dem Kopf“-Tabellen (`f`), Zuordnungsfragen (`z`) und Übungen (`i`, `M()` = Auswahl, erste Option richtig; `T()` = Eingabe). Ein Recap pro Tag, Fehler kommen in den Nochmal-Stapel, Wochenende = Nochmal-Runde, Mosaik mit 20 Steinen als Belohnung.
   - **Satz-Detektiv** (`const D=[…]`): Sätze analysieren in 3 Schritten (Prädikat + Person/Tempus → Satzglieder färben → deutschen Satz aus Bausteinen bauen). Deutsche Reihenfolge gilt als richtig, wenn das Verb (Baustein mit `1`) an 2. Stelle steht. Wort-Lupe kostet keine Sterne.
 - Fortschritt in `localStorage`, Schlüssel `latein-recaps-v1`. **Schlüssel und IDs nicht ändern** (Recap-Nummern, Aufgaben-Reihenfolge, Satz-Nummern), sonst geht der Fortschritt verloren oder zeigt auf falsche Aufgaben. Neue Aufgaben nur hinten anhängen.

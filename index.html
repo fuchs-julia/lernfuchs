@@ -14,7 +14,7 @@
 <title>Lernfuchs</title>
 <meta name="claude:search" content="Eine Lern-App für Latein-Grammatik mit 20 kurzen Recaps und einem Satz-Detektiv zum Übersetzen-Üben zu je etwa zehn Minuten. Jeder Recap zeigt eine kleine Merk-Karte und dann einzelne Übungen mit Auswahlantworten und Eingabefeldern. Fehler kommen am nächsten Tag noch einmal dran, und jeder geschaffte Recap legt einen Stein in ein römisches Mosaik. Ähnlich wie eine Karteikarten- oder Vokabeltrainer-App, aber für Grammatik. Manche Übungen sind Tabellen, die man aus dem Kopf ausfüllt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: freundlich, ruhig, ermutigend – nie viel auf einmal
    IDEA: ein römisches Mosaik, das Stein für Stein wächst
@@ -41,6 +41,57 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 <body>
 
 <style>
+/* Startseite: links Fächer-Leiste, in der Mitte "Heute dran" */
+.hub{display:grid;grid-template-columns:78px minmax(0,1fr);min-height:100dvh}
+.rail{position:sticky;top:0;height:100dvh;background:var(--card);border-right:2px solid var(--line);padding:max(16px,env(safe-area-inset-top)) 8px 16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.logo{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#f08a3a,var(--red));display:grid;place-items:center;font-size:28px;margin-bottom:10px;box-shadow:0 4px 12px rgba(168,50,45,.3)}
+.logo b{display:none}
+.subj{width:62px;min-height:66px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:800;color:var(--mute)}
+.subj .ic{font-size:26px;line-height:1}
+.subj.on{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
+.subj.soon{border:2px dashed var(--line);cursor:default}
+.hmain{padding:max(18px,env(safe-area-inset-top)) max(4vw,14px) 40px;width:100%;max-width:640px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;color:#fff;background:linear-gradient(135deg,#f08a3a 0%,var(--red) 70%);box-shadow:0 10px 24px -10px rgba(168,50,45,.6)}
+.hero::after{content:"🦊";position:absolute;right:-8px;bottom:-14px;font-size:92px;opacity:.22;transform:rotate(-12deg)}
+.hero h1{font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:32px;margin:0;letter-spacing:0}
+.hero .dt{font-weight:700;opacity:.9;margin:2px 0 14px}
+.hrow{display:flex;align-items:center;gap:14px}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.28) 0)}
+.ring span{width:48px;height:48px;border-radius:50%;background:#c4532f;display:grid;place-items:center;font-weight:900;font-size:17px}
+.hrow p{margin:0;font-weight:700;line-height:1.35}
+.hchip{display:inline-block;margin-top:6px;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;font-size:14px;font-weight:800}
+.hh{font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:21px;margin:26px 0 12px}
+.task{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px;min-height:88px;transition:transform .15s}
+.task:active{transform:scale(.98)}
+.tic{width:58px;height:58px;border-radius:18px;flex:none;display:grid;place-items:center;font-size:30px;color:#fff}
+.t-red .tic{background:linear-gradient(135deg,#e0643c,var(--red))}
+.t-teal .tic{background:linear-gradient(135deg,#3b8f9c,var(--teal))}
+.tx{flex:1}
+.tx small{display:block;font-weight:800;font-size:12px;line-height:1.3;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.tx b{display:block;font-size:18px;line-height:1.25;margin:2px 0}
+.tx span{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
+.go2{flex:none;background:var(--red);color:#fff;font-weight:900;border-radius:99px;padding:8px 12px;font-size:15px}
+@media (max-width:420px){.tic{width:50px;height:50px;font-size:26px;border-radius:15px}.task{padding:12px}}
+.t-teal .go2{background:var(--teal)}
+.task.dn{opacity:.75}.task.dn .tx b{text-decoration:line-through;text-decoration-thickness:2px}
+.task.dn .go2{background:var(--ok)}
+.allok{text-align:center;font-weight:800;color:var(--ok);margin:6px 0 0}
+.bk{min-width:44px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:24px;font-weight:800;line-height:1}
+@media (min-width:760px){.hub{grid-template-columns:230px minmax(0,1fr)}.rail{align-items:stretch;padding:24px 14px}
+  .logo{width:auto;height:auto;background:none;box-shadow:none;display:flex;gap:10px;justify-content:flex-start;font-size:30px;padding:0 8px}.logo b{display:inline;font-family:Cinzel,serif;color:var(--red);font-size:22px}
+  .subj{width:100%;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;min-height:56px;font-size:17px}
+  .hmain{padding:32px 40px 48px}}
+</style>
+<div class="hub" id="start">
+  <nav class="rail" aria-label="Fächer">
+    <button class="logo" id="hubLogo" aria-label="Lernfuchs Startseite">🦊<b>Lernfuchs</b></button>
+    <button class="subj on" id="subLat"><span class="ic">🏛️</span>Latein</button>
+    <div class="subj soon" aria-label="Weitere Fächer kommen bald"><span class="ic">＋</span>Bald</div>
+  </nav>
+  <main class="hmain" id="hubMain"></main>
+</div>
+
+<style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
 .top h1{font-size:30px;margin:0;color:var(--red)}
 .chip{font-weight:800;font-size:15px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap}
@@ -58,8 +109,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .num:active{background:var(--ochre)}
 .new{transform-box:fill-box;transform-origin:center;animation:pop .7s .3s both}
 </style>
-<main class="wrap" id="home">
-  <div class="top"><h1>Lernfuchs</h1><span class="chip" id="streak">🔥 0 Tage</span></div>
+<main class="wrap hide" id="home">
+  <div class="top"><button class="bk" id="toHub" aria-label="Zur Startseite">‹</button><h1 style="flex:1">Latein</h1><span class="chip" id="streak">🔥 0 Tage</span></div>
   <div class="mosaic"><svg id="mos" viewBox="0 0 250 200" aria-label="Mosaik: ein Stein pro geschafftem Recap"></svg></div>
   <p class="mcap" id="mcap"></p>
   <section class="today" id="todayBox"></section>
@@ -256,7 +307,7 @@ function drawMosaic(fresh){
 
 // ---------- Startseite ----------
 function home(fresh){
-  ['run','fin','det'].forEach(i=>$(i).classList.add('hide'));$('home').classList.remove('hide');if(typeof detCard==='function')detCard();
+  ['start','run','fin','det'].forEach(i=>$(i).classList.add('hide'));$('home').classList.remove('hide');if(typeof detCard==='function')detCard();
   const st=streak();$('streak').textContent=`🔥 ${st} ${st===1?'Tag':'Tage'}`;
   drawMosaic(fresh);
   const nx=nextRecap(),ag=S.again.length,doneToday=Object.values(S.done).some(d=>d.date===day());if(!S.det)S.det={};let h='';
@@ -284,7 +335,7 @@ function start(which){
     {let nf=0;shuf(S.again.filter(k=>+k.split('.')[0]!==which)).filter(k=>!/\.f/.test(k)||nf++<1).slice(0,3).forEach(k=>Q.push({k,again:true}))}
     shuf(tasks(which)).forEach(k=>Q.push({k}))}
   meta.total=Q.length;
-  $('home').classList.add('hide');$('run').classList.remove('hide');
+  ['start','home'].forEach(x=>$(x).classList.add('hide'));$('run').classList.remove('hide');
   t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();show();
 }
 function clock(){const s=Math.floor((Date.now()-t0)/1000);$('clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
@@ -448,7 +499,7 @@ function dStart(i){
   do{bank=shuf(ids)}while(bank.length>1&&dOk(s,bank));
   ds={i,step:1,sel:new Set(),pOk:false,pers:null,persOk:false,paint:{},hid:false,role:'S',built:[],bank,err:0,bad:new Set(),fb:null,t0:Date.now()};
   lupe=false;$('dLupe').classList.remove('on');$('dInfo').innerHTML='';
-  ['home','run','fin'].forEach(x=>$(x).classList.add('hide'));$('det').classList.remove('hide');dRender();scrollTo(0,0);
+  ['start','home','run','fin'].forEach(x=>$(x).classList.add('hide'));$('det').classList.remove('hide');dRender();scrollTo(0,0);
 }
 function dOk(s,order){if(order.length<s.ch.length)return false;
   if(order.length===2)return s.ch[order[1]][2]===1; // „sie lachen“ / „der Sklave lacht“
@@ -490,7 +541,7 @@ function dAct(a){const s=D[ds.i];ds.bad=new Set();
       if(ds.bad.size||hw){ds.err++;ds.fb=['no',(ds.bad.size?`${ds.bad.size} ${ds.bad.size>1?'Wörter haben':'Wort hat'} die falsche Farbe (gestrichelt). Die Lupe hilft. `:'')+(hw?(hidSubj(s)?'Steht wirklich ein Subjekt im Nominativ da?':'Es gibt ein Subjekt im Satz.'):'')]}
       else{ds.step=3;ds.fb=null}}}
   else if(a==='c3'){if(ds.built.length<s.ch.length)ds.fb=['no','Benutze alle Bausteine.'];
-    else if(dOk(s,ds.built)){ds.step=4;ds.fb=null;const n=ds.err===0?3:ds.err<=2?2:1;S.det[ds.i]=Math.max(S.det[ds.i]||0,n);
+    else if(dOk(s,ds.built)){ds.step=4;ds.fb=null;const n=ds.err===0?3:ds.err<=2?2:1;S.det[ds.i]=Math.max(S.det[ds.i]||0,n);S.dd=day();
       if(!S.days.includes(day()))S.days.push(day());save();if(n===3)confetti()}
     else{ds.err++;ds.fb=['no','Das klingt noch nicht deutsch. Im deutschen Hauptsatz steht das Verb an 2. Stelle, davor genau ein Satzglied.']}}
   else if(a==='clr'){ds.built=[];ds.fb=null}
@@ -518,7 +569,32 @@ function openSentList(){let h='<h2>Alle Sätze</h2>',lv=0;
 $('openSent').onclick=openSentList;
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-sent]');if(b){sheet.classList.add('hide');dStart(+b.dataset.sent)}});
 
-home();
+// ---------- Startseite (alle Fächer) ----------
+const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function hub(){
+  ['home','run','fin','det'].forEach(i=>$(i).classList.add('hide'));$('start').classList.remove('hide');
+  const T=[],nx=nextRecap(),ag=S.again.length,doneToday=Object.values(S.done).some(d=>d.date===day());
+  if(!S.asked&&!Object.keys(S.done).length&&!ag)T.push({c:'red',ic:'🏛️',k:'Latein · Recap',t:'Wo bist du stehen geblieben?',m:'Einmal kurz einstellen',a:'lat'});
+  else if(doneToday)T.push({c:'red',ic:'🏛️',k:'Latein · Recap',t:'Recap für heute',m:'Geschafft!',dn:1,a:'lat'});
+  else if(nx<0&&!ag)T.push({c:'red',ic:'🏛️',k:'Latein · Recap',t:'Alle 20 Recaps',m:'Alles fertig!',dn:1,a:'lat'});
+  else if(nx<0||(isWeekend()&&ag))T.push({c:'red',ic:'🏛️',k:'Latein · Nochmal-Runde',t:`${ag} ${ag===1?'Aufgabe':'Aufgaben'} wiederholen`,m:'ca. 5 Minuten',a:'again'});
+  else T.push({c:'red',ic:'🏛️',k:`Latein · Recap ${nx+1} von 20`,t:R[nx].t,m:'ca. 5–10 Minuten',a:'r'+nx});
+  const sn=nextSent();
+  if(S.dd===day())T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:'Satz für heute',m:'Geknackt!',dn:1,a:'det'});
+  else if(sn<0)T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:'Alle Sätze geknackt',m:`★ ${starSum()} Sterne`,dn:1,a:'det'});
+  else T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:`Satz ${sn+1} von ${D.length}`,m:'Prädikat · Färben · Deutsch',a:'s'+sn});
+  const n=T.filter(x=>x.dn).length,st=streak(),d=new Date();
+  $('hubMain').innerHTML=`<section class="hero"><h1>Hallo! 👋</h1><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p>
+    <div class="hrow"><div class="ring" style="--p:${n/T.length*100}"><span>${n}/${T.length}</span></div><div><p>${n===T.length?'Alles erledigt – stark!':`Heute ${T.length-n===1?'steht noch 1 Sache':`stehen noch ${T.length-n} Sachen`} an.`}</p><span class="hchip">🔥 ${st} ${st===1?'Tag':'Tage'} am Stück</span></div></div></section>
+    <h2 class="hh">Heute dran</h2>${T.map(x=>`<button class="task t-${x.c}${x.dn?' dn':''}" data-act="${x.a}"><span class="tic" aria-hidden="true">${x.ic}</span><span class="tx"><small>${x.k}</small><b>${x.t}</b><span>${x.m}</span></span><span class="go2">${x.dn?'✓':'Los'}</span></button>`).join('')}
+    ${n===T.length?'<p class="allok">Für heute bist du fertig. Morgen geht es weiter!</p>':''}`;
+  scrollTo(0,0);
+}
+$('hubMain').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='lat')home();else if(a==='again')start('again');else if(a==='det')openSentList();else if(a[0]==='r')start(+a.slice(1));else if(a[0]==='s')dStart(+a.slice(1))});
+$('subLat').onclick=()=>home();$('hubLogo').onclick=hub;$('toHub').onclick=hub;
+
+hub();
 }
 </script>
 </body>
