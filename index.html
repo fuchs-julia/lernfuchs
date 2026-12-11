@@ -108,6 +108,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   <nav class="rail" aria-label="Fächer">
     <button class="logo" id="hubLogo" aria-label="Lernfuchs Startseite">🦊<b>Lernfuchs</b></button>
     <button class="subj on" id="subLat"><span class="ic">🏛️</span>Latein</button>
+    <button class="subj on mu" id="subMus"><span class="ic">🎺</span>Musik</button>
     <div class="subj soon" aria-label="Weitere Fächer kommen bald"><span class="ic">＋</span>Bald</div>
   </nav>
   <main class="hmain" id="hubMain"></main>
@@ -243,6 +244,11 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 </style>
 <main class="wrap hide" id="fin"></main>
 <main class="wrap hide" id="pf"></main>
+<main class="wrap hide" id="mus">
+  <div class="nav"><button class="fox" data-nav="hub" aria-label="Zur Startseite">🦊</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button></div>
+  <h1 class="ptitle">Musik</h1>
+  <div id="musBody"></div>
+</main>
 
 <style>
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:5}
@@ -305,6 +311,36 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 
 <div class="sheet hide" id="sheet"><div class="panel" id="panel"></div></div>
 
+<style>
+/* ---------- Musik ---------- */
+.subj.mu.on{background:color-mix(in srgb,var(--ochre) 18%,transparent);color:light-dark(#9a6400,#f3c66a)}
+.t-gold .tic{background:linear-gradient(135deg,#f3c14a,#d08a12)}
+.t-gold .go2{background:#c07a0a}
+.tag.gold{background:linear-gradient(135deg,#f0b93a,#c07a0a)}
+.st-next.mu{background:#c07a0a}
+.card.mu h2{font-size:28px}
+.mic{font-size:58px;line-height:1;margin:4px 0 8px}
+.mq{font-size:23px;font-weight:900;line-height:1.3;margin:0 0 18px}
+.mq .stmt{display:block;font-weight:700;font-size:21px;margin-top:8px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ochre) 14%,var(--card))}
+.mtxt{font-size:19px;line-height:1.5}
+.mtxt ul,.mtxt ol{padding-left:22px;margin:8px 0}.mtxt li{margin:6px 0}
+.mtxt mark,.panel mark{background:color-mix(in srgb,#ffd84d 60%,transparent);color:inherit;border-radius:5px;padding:0 3px}
+.merk{background:color-mix(in srgb,var(--ochre) 16%,var(--card));border-left:5px solid var(--ochre);border-radius:14px;padding:12px 14px}
+.falle{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-left:5px solid var(--bad);border-radius:14px;padding:12px 14px}
+.fam{border-radius:14px;padding:10px 14px;margin:8px 0;font-size:17px;line-height:1.45}
+.fam>b:first-child{display:block;font-size:18px}
+.f1{background:light-dark(#efe7fb,#2a2238)}.f2{background:light-dark(#fdf1d6,#33290f)}.f3{background:light-dark(#e3f4e6,#17301d)}.f4{background:light-dark(#fbe3e1,#3a1c1b)}
+.pill{display:inline-block;background:var(--ink);color:var(--bg);font-size:12px;font-weight:900;border-radius:99px;padding:2px 9px;vertical-align:middle}
+.stairs{display:flex;flex-direction:column;gap:6px}
+.stairs span{display:block;border-radius:12px;padding:8px 12px;font-weight:900;background:color-mix(in srgb,var(--ochre) 16%,var(--card))}
+.stairs span:nth-child(2){margin-left:12%}.stairs span:nth-child(3){margin-left:24%}.stairs span:nth-child(4){margin-left:36%}
+.stairs i{font-style:normal;font-weight:700;color:var(--mute);font-size:14px;margin-left:6px}
+.pz{text-align:center}.pz .mic{font-size:80px}
+.ord{display:flex;align-items:center;gap:12px}
+.onum{width:32px;height:32px;flex:none;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:900}
+.ord.on .onum{background:#c07a0a;border:0;color:#fff}
+.mgo{background:#c07a0a;box-shadow:0 4px 0 light-dark(#8a5600,#7a4d00)}
+</style>
 <style>
 /* ---------- Frische Übungs-Optik ---------- */
 #run,#det{padding-bottom:260px}
@@ -369,6 +405,7 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 .goal.hit{background:linear-gradient(135deg,#3fae6c,#21894a);border:0;animation:pop .6s both}
 .goal.hit b,.goal.hit span{color:#fff}
 </style>
+<script src="faecher/musik-3.js"></script>
 <script>
 {
 // ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
@@ -433,12 +470,12 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const $=id=>document.getElementById(id);
 let STACK=['start'];
-const PAGES={start:()=>hub(),lat:()=>lat(),home:f=>home(f),dhome:()=>dHome()};
+const PAGES={start:()=>hub(),lat:()=>lat(),home:f=>home(f),dhome:()=>dHome(),mus:()=>mus()};
 function openPage(p){STACK.push(p);PAGES[p]()}
 function backPage(){if(STACK.length>1)STACK.pop();PAGES[STACK[STACK.length-1]]()}
 function goHome(){STACK=['start'];hub()}
 const goBack=f=>PAGES[STACK[STACK.length-1]](f);
-const VIEWS=['start','lat','home','dhome','run','fin','det','pf'];
+const VIEWS=['start','lat','home','dhome','run','fin','det','pf','mus'];
 function view(id){VIEWS.forEach(v=>$(v).classList.toggle('hide',v!==id));scrollTo(0,0)}
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[!.?„“"]/g,'').replace(/^-/,'').replace(/\s+/g,' ').trim();
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -748,8 +785,59 @@ function lat(){view('lat');const nr=Object.keys(S.done).length,nd=Object.keys(S.
   <button class="tile teal" data-nav="dhome"><span class="bg" aria-hidden="true">🔍</span><h2>Satz-Detektiv</h2><p>Sätze knacken und übersetzen</p><div class="tbar"><i style="width:${nd/D.length*100}%"></i></div><div class="tfoot"><span>${nd} von ${D.length} Sätzen gelöst</span><span class="tpill">★ ${st}</span></div></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const n=b.dataset.nav;n==='hub'?goHome():n==='back'?backPage():openPage(n)});
 
+// ---------- Musik · Klasse 3 (Inhalte in faecher/musik-3.js) ----------
+const MU=window.FACH&&window.FACH.mus3;
+const muDone=()=>(S.mu||(S.mu={done:{}})).done;
+const PAUSES=['Hüpf 10 Mal wie ein Frosch! 🐸','Renn einmal durchs Zimmer und zurück! 🏃','Mach 10 Hampelmänner! ⭐','Prell 10 Mal einen Ball! ⚽','Streck dich ganz groß – und mach dich ganz klein! 🙆'];
+function muTasks(){if(!MU)return[];const d=muDone(),L=MU.lessons,k='Musik · ';
+  const ti=Object.keys(d).find(i=>d[i].date===day());
+  if(ti!==undefined)return[{c:'gold',ic:L[ti].ic,k:k+'Lerntag '+(+ti+1),t:L[ti].t,m:'Geschafft! '+'★'.repeat(d[ti].st),dn:1,a:'mus'}];
+  const nx=L.findIndex((_,i)=>!d[i]);
+  if(nx<0)return[{c:'gold',ic:'🏆',k:k+'Lernheft',t:'Alles gelernt!',m:'Du bist bereit für die Klassenarbeit 💪',dn:1,a:'mus'}];
+  return[{c:'gold',ic:L[nx].ic,k:k+`Lerntag ${nx+1} von ${L.length}`,t:L[nx].t,m:L[nx].probe?'wie in der Klassenarbeit':'ca. 10 Minuten · mit Bewegungspause',a:'m'+nx}]}
+function mus(){view('mus');const d=muDone(),L=MU.lessons,nx=L.findIndex((_,i)=>!d[i]);
+  $('musBody').innerHTML=`<h2 class="hh" style="margin-top:0">Heute in Musik</h2>${muTasks().map(x=>({...x,k:x.k.replace('Musik · ','')})).map(taskHtml).join('')}
+  <h2 class="hh">Mein Lernplan</h2><p class="intro">${esc(MU.title)} · jeden Tag ein Lerntag</p>${L.map((l,i)=>`<button class="li" data-ml="${i}"><b>${l.ic}</b><span>Tag ${i+1}: ${l.t}</span>${d[i]?`<em class="stars">${'★'.repeat(d[i].st)}<span style="opacity:.25">${'★'.repeat(3-d[i].st)}</span></em>`:i===nx?'<em class="st st-next mu">Als Nächstes</em>':''}</button>`).join('')}
+  <div class="gap"></div><button class="btn soft" data-merk>🗂️ Merk-Karte ansehen</button>
+  <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
+$('musBody').addEventListener('click',e=>{actTask(e);const b=e.target.closest('[data-ml]');if(b)mStart(+b.dataset.ml);
+  if(e.target.closest('[data-merk]'))openSheet(`<div class="mtxt">${MU.merk}</div>`);
+  if(e.target.closest('[data-set]'))$('openSet').click()});
+let mq=null;
+const mNorm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/^(die|der|das)\s+/,'').replace(/[.!?\s]/g,'');
+function mStart(li){mq={li,steps:MU.lessons[li].steps.map(s=>({s})),i:0,err:0};
+  view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
+function mShow(){const st=$('stage');if(mq.i>=mq.steps.length)return mFinish();
+  $('pbar').style.width=Math.min(100,mq.i/mq.steps.length*100)+'%';scrollTo(0,0);
+  const x=mq.steps[mq.i],s=x.s,tag=x.retry?'<span class="tag again">↻ Nochmal</span>':'<span class="tag gold">✏️ Frage</span>',next=()=>{mq.i++;mShow()};
+  if(s[0]==='card'){st.innerHTML=`<div class="card mu"><span class="tag gold">📖 Lies mal</span><div class="mic" aria-hidden="true">${s[1]}</div><h2>${s[2]}</h2><div class="mtxt">${s[3]}</div></div><button class="btn go mgo" id="nx">Verstanden!</button>`;$('nx').onclick=next;return}
+  if(s[0]==='pause'){st.innerHTML=`<div class="card mu pz"><div class="mic" aria-hidden="true">🏃</div><h2>Bewegungspause!</h2><p class="mq">${PAUSES[Math.floor(Math.random()*PAUSES.length)]}</p></div><button class="btn go mgo" id="nx">Fertig – weiter!</button>`;$('nx').onclick=next;return}
+  if(s[0]==='mc'||s[0]==='tf'){const right=s[0]==='tf'?(s[2]?'Stimmt':'Stimmt nicht'):s[2],opts=s[0]==='tf'?['Stimmt','Stimmt nicht']:shuf(s.slice(2));
+    st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[0]==='tf'?'Stimmt das?<br><span class="stmt">'+s[1]+'</span>':s[1]}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div></div><div id="fb"></div>`;
+    st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.querySelector('.opt.right'))return;const ok=opts[+b.dataset.k]===right;
+      st.querySelectorAll('.opt').forEach(c=>{c.disabled=true;if(opts[+c.dataset.k]===right)c.classList.add('right')});if(!ok)b.classList.add('wrong');mAns(ok,right)});return}
+  if(s[0]==='order'){const want=s[2],bank=(()=>{let b;do{b=shuf(want)}while(b.join()===want.join());return b})(),got=[];
+    const draw=()=>{st.querySelector('.ordb').innerHTML=bank.map((o,k)=>{const n=got.indexOf(k);return `<button class="opt ord${n>=0?' on':''}" data-k="${k}"><span class="onum">${n>=0?n+1:''}</span>${o}</button>`}).join('')};
+    st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}</p><div class="opts ordb"></div><p class="hint">Nochmal antippen nimmt es wieder weg.</p></div><div id="fb"></div>`;draw();
+    st.querySelector('.ordb').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.k,n=got.indexOf(k);if(n>=0)got.splice(n,1);else got.push(k);draw();
+      if(got.length===want.length){const ok=got.every((k,i)=>bank[k]===want[i]);st.querySelectorAll('.opt').forEach(c=>{c.disabled=true;c.classList.add(ok?'right':'wrong')});mAns(ok,want.map((w,i)=>`${i+1}. ${w}`).join('<br>'))}};return}
+  if(s[0]==='type'){st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}</p><form id="f"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hier schreiben"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
+    const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(b=>b.classList.add('hide'));mAns(ok,s[2][0].charAt(0).toUpperCase()+s[2][0].slice(1))};
+    $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return inp.focus();done(s[2].some(a=>mNorm(a)===mNorm(inp.value)))};$('idk').onclick=()=>done(false);inp.focus()}}
+function mAns(ok,right){const x=mq.steps[mq.i];if(!ok&&!x.retry){mq.err++;mq.steps.push({s:x.s,retry:true})}
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Noch nicht ganz.'}${ok?'':`<span>Richtig ist: <b>${right}</b>${x.retry?'':'<br>Kommt gleich noch einmal.'}</span>`}</div><button class="btn go" id="nx">Weiter</button>`;
+  const nb=$('nx');nb.onclick=()=>{mq.i++;mShow()};nb.focus()}
+function mFinish(){clearInterval(tick);const li=mq.li,L=MU.lessons[li],n=mq.err===0?3:mq.err<=2?2:1,d=muDone(),today=day();
+  d[li]={st:Math.max(d[li]?d[li].st:0,n),date:today};if(!S.days.includes(today))S.days.push(today);save();
+  const qs=L.steps.filter(s=>s[0]!=='card'&&s[0]!=='pause').length,last=li===MU.lessons.length-1;
+  view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':'Geschafft!'}</h2><div class="stars bigst" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(3-n)}</span></div>
+    <p>${L.probe?`${qs-mq.err} von ${qs} beim ersten Mal richtig.`:mq.err?`${mq.err} ${mq.err===1?'Frage':'Fragen'} hast du beim zweiten Mal gelernt.`:'Alles beim ersten Mal richtig!'}</p>
+    ${last?`<p><b>${n===3?'Du bist bereit für die Klassenarbeit! 💪':'Lies die Merk-Karte noch einmal – dann bist du bereit! 💪'}</b></p>`:'<p><b>Morgen geht es weiter!</b></p>'}<button class="btn go" id="back">Weiter</button></div>`;
+  $('back').onclick=()=>goBack();$('back').focus();if(n===3)confetti()}
+
 // ---------- Startseite (alle Fächer) ----------
 const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function allTasks(){return[...(hasSub('lat')?todayTasks():[]),...(hasSub('mus3')?muTasks():[])]}
 function todayTasks(){
   const T=[],nx=nextRecap(),ag=S.again.length,doneToday=Object.values(S.done).some(d=>d.date===day());
   if(!S.asked&&!Object.keys(S.done).length&&!ag)T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Wo bist du stehen geblieben?',m:'Einmal kurz einstellen',a:'lat'});
@@ -766,8 +854,8 @@ function todayTasks(){
 const taskHtml=x=>`<button class="task t-${x.c}${x.dn?' dn':''}" data-act="${x.a}"><span class="tic" aria-hidden="true">${x.ic}</span><span class="tx"><small>${x.k}</small><b>${x.t}</b><span>${x.m}</span></span><span class="go2">${x.dn?'✓':'Los'}</span></button>`;
 function hub(){
   if(!P)return pfForm('first');
-  view('start');const q=prof(),T=hasSub('lat')?todayTasks():[];
-  $('subLat').classList.toggle('hide',!hasSub('lat'));
+  view('start');const q=prof(),T=allTasks();
+  $('subLat').classList.toggle('hide',!hasSub('lat'));$('subMus').classList.toggle('hide',!hasSub('mus3')||!MU);
   const n=T.filter(x=>x.dn).length,st=streak(),d=new Date();
   if(!T.length){$('hubMain').innerHTML=`<section class="hero"><button class="hav" id="pSw" aria-label="Profil wechseln">${q.av}</button><h1>Hallo, ${esc(q.name)}! 👋</h1><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p><p style="margin:0;font-weight:700">Schön, dass du da bist!</p></section>
     <h2 class="hh">Heute dran</h2><div class="empty"><b>🚀</b>Deine Fächer kommen bald.<br>Dann steht hier jeden Tag, was dran ist.</div>`;scrollTo(0,0);return}
@@ -778,10 +866,10 @@ function hub(){
   scrollTo(0,0);
 }
 function actTask(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
-  if(a==='lat')openPage('home');else if(a==='again')start('again');else if(a==='det')openPage('dhome');else if(a[0]==='r')start(+a.slice(1));else if(a[0]==='s')dStart(+a.slice(1))}
+  if(a==='lat')openPage('home');else if(a==='mus')openPage('mus');else if(a[0]==='m')mStart(+a.slice(1));else if(a==='again')start('again');else if(a==='det')openPage('dhome');else if(a[0]==='r')start(+a.slice(1));else if(a[0]==='s')dStart(+a.slice(1))}
 $('hubMain').addEventListener('click',actTask);$('latBody').addEventListener('click',actTask);
 const AVS=['🦊','🐼','🦁','🐯','🐸','🦉','🐙','🦄','🐲','🐬','🐨','🐧','🚀','⚽','🎨','🎸'];
-const SUBS=[['lat','🏛️','Latein']];
+const SUBS=[['lat','🏛️','Latein · Klasse 7'],['mus3','🎺','Musik · Klasse 3']];
 let pfS=null;
 function pfForm(mode,id){view('pf');const q=id?P.list.find(x=>x.id===id):null;
   if(!pfS||pfS.mode!==mode||pfS.id!==id)pfS={mode,id,name:q?q.name:'',av:q?q.av:'🦊',sub:q?q.sub.slice():mode==='first'?['lat']:[]};
@@ -817,6 +905,7 @@ sheet.addEventListener('click',e=>{
   const r=e.target.closest('[data-prof]');if(r){sheet.classList.add('hide');if(r.dataset.prof!==prof().id){P.cur=r.dataset.prof;savP();location.reload()}return}
   if(e.target.closest('[data-padd]')){sheet.classList.add('hide');pfS=null;pfArmed=false;pfForm('new')}
   if(e.target.closest('[data-pedit]')){sheet.classList.add('hide');pfS=null;pfArmed=false;pfForm('edit',prof().id)}});
+$('subMus').onclick=()=>{STACK=['start'];openPage('mus')};
 $('subLat').onclick=()=>{STACK=['start'];openPage('lat')};$('hubLogo').onclick=goHome;
 
 hub();
