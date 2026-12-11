@@ -809,8 +809,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(
 
 // ---------- Musik · Klasse 3 (Inhalte in faecher/musik-3.js) ----------
 const MU=window.FACH&&window.FACH.mus3;
-const muS=()=>S.mu||(S.mu={done:{}}),muDone=()=>muS().done;
-const PAUSES=['Hüpf 10 Mal wie ein Frosch! 🐸','Renn einmal durchs Zimmer und zurück! 🏃','Mach 10 Hampelmänner! ⭐','Prell 10 Mal einen Ball! ⚽','Streck dich ganz groß – und mach dich ganz klein! 🙆'];
+// v2: Inhalte überarbeitet (Pausen raus, Schritt-Nummern neu) → alte Fehler-Liste verwerfen
+const muS=()=>{const m=S.mu||(S.mu={done:{}});if(m.v!==2){m.wr=[];m.v=2}return m},muDone=()=>muS().done;
 // Lernzeit pro Wochentag (Index = getDay, 0 = Sonntag): 0 frei, 1 kurz (1 Einheit), 2 viel (2 Einheiten)
 const WDN=['So','Mo','Di','Mi','Do','Fr','Sa'],WKM=[['💤','frei'],['⏱️','kurz'],['🔥','viel']];
 const pd=x=>{const[y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)},dAdd=(x,n)=>{const t=pd(x);return day(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n))};
@@ -830,7 +830,7 @@ function muPlan(){const m=muS(),t=day();if(!MU||!m.ex||m.ex<=t)return null;
   return{days,tight,left:dDiff(t,m.ex)}}
 function muTasks(){if(!MU)return[];const m=muS(),d=m.done,L=MU.lessons,t=day(),pl=muPlan();
   if(m.ex===t)return[{c:'gold',ic:'🍀',k:'Musik · Klassenarbeit',t:'Heute ist die Arbeit!',m:'Viel Erfolg – du hast gut gelernt.',dn:1,a:'mus'}];
-  const one=(i,k)=>d[i]&&d[i].date===t?{c:'gold',ic:L[i].ic,k,t:L[i].t,m:'Geschafft! '+'★'.repeat(d[i].st),dn:1,a:'mus'}:{c:'gold',ic:L[i].ic,k,t:L[i].t,m:L[i].probe?'wie in der Klassenarbeit':'ca. 10 Minuten · mit Bewegungspause',a:'m'+i};
+  const one=(i,k)=>d[i]&&d[i].date===t?{c:'gold',ic:L[i].ic,k,t:L[i].t,m:'Geschafft! '+'★'.repeat(d[i].st),dn:1,a:'mus'}:{c:'gold',ic:L[i].ic,k,t:L[i].t,m:L[i].probe?'wie in der Klassenarbeit':'ca. 10 Minuten',a:'m'+i};
   if(pl){const k='Musik · '+(pl.left===1?'Arbeit morgen':`noch ${pl.left} Tage`),u=pl.days[0].u;
     if(!u.length)return[{c:'gold',ic:'💤',k,t:'Heute frei',m:'Morgen geht es weiter.',dn:1,a:'mus'}];
     return u.map(i=>i==='r'?(m.rv===t?{c:'gold',ic:'🔁',k,t:'Wiederholung',m:'Geschafft!',dn:1,a:'mus'}:{c:'gold',ic:'🔁',k,t:'Wiederholung',m:'8 Fragen · ca. 5 Minuten',a:'mr'}):one(i,k))}
@@ -886,7 +886,7 @@ $('musBody').addEventListener('click',e=>{actTask(e);const b=e.target.closest('[
   if(e.target.closest('[data-set]'))$('openSet').click()});
 let mq=null;
 const mNorm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/^(die|der|das)\s+/,'').replace(/[.!?\s]/g,'');
-const isQ=s=>s[0]!=='card'&&s[0]!=='pause',muStep=k=>{const[a,b]=k.split('.');const l=MU.lessons[+a];return l&&l.steps[+b]};
+const isQ=s=>s[0]!=='card',muStep=k=>{const[a,b]=k.split('.');const l=MU.lessons[+a];return l&&l.steps[+b]};
 function mStart(li){mq={li,steps:MU.lessons[li].steps.map((s,si)=>({s,key:li+'.'+si})),i:0,err:0};
   view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
 // Wiederholung: erst Fragen, die schon mal falsch waren, dann zufällige aus gelernten Tagen (8 Fragen)
@@ -899,7 +899,6 @@ function mShow(){const st=$('stage');if(mq.i>=mq.steps.length)return mFinish();
   $('pbar').style.width=Math.min(100,mq.i/mq.steps.length*100)+'%';scrollTo(0,0);
   const x=mq.steps[mq.i],s=x.s,tag=x.retry?'<span class="tag again">↻ Nochmal</span>':'<span class="tag gold">✏️ Frage</span>',next=()=>{mq.i++;mShow()};
   if(s[0]==='card'){st.innerHTML=`<div class="card mu"><span class="tag gold">📖 Lies mal</span><div class="mic" aria-hidden="true">${s[1]}</div><h2>${s[2]}</h2><div class="mtxt">${s[3]}</div></div><button class="btn go mgo" id="nx">Verstanden!</button>`;$('nx').onclick=next;return}
-  if(s[0]==='pause'){st.innerHTML=`<div class="card mu pz"><div class="mic" aria-hidden="true">🏃</div><h2>Bewegungspause!</h2><p class="mq">${PAUSES[Math.floor(Math.random()*PAUSES.length)]}</p></div><button class="btn go mgo" id="nx">Fertig – weiter!</button>`;$('nx').onclick=next;return}
   if(s[0]==='mc'||s[0]==='tf'){const right=s[0]==='tf'?(s[2]?'Stimmt':'Stimmt nicht'):s[2],opts=s[0]==='tf'?['Stimmt','Stimmt nicht']:shuf(s.slice(2));
     st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[0]==='tf'?'Stimmt das?<br><span class="stmt">'+s[1]+'</span>':s[1]}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div></div><div id="fb"></div>`;
     st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.querySelector('.opt.right'))return;const ok=opts[+b.dataset.k]===right;
