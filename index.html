@@ -483,7 +483,7 @@ function start(which){
   if(which==='again'){Q=shuf(S.again).slice(0,10).map(k=>({k,again:true}))}
   else{Q.push({card:which});
     fills(which).forEach(k=>Q.push({k}));
-    {let nf=0;shuf(S.again.filter(k=>+k.split('.')[0]!==which)).filter(k=>!/\.f/.test(k)||nf++<1).slice(0,3).forEach(k=>Q.push({k,again:true}))}
+    if(!S.done[which]){let nf=0;shuf(S.again.filter(k=>+k.split('.')[0]!==which)).filter(k=>!/\.f/.test(k)||nf++<1).slice(0,3).forEach(k=>Q.push({k,again:true}))}
     shuf(tasks(which)).forEach(k=>Q.push({k}))}
   meta.total=Q.length;
   view('run');
