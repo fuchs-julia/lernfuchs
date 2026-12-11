@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lernfuchs">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<title>Latein-Recaps</title>
+<meta name="claude:search" content="Eine Lern-App für Latein-Grammatik mit 20 kurzen Recaps zu je etwa zehn Minuten. Jeder Recap zeigt eine kleine Merk-Karte und dann einzelne Übungen mit Auswahlantworten und Eingabefeldern. Fehler kommen am nächsten Tag noch einmal dran, und jeder geschaffte Recap legt einen Stein in ein römisches Mosaik. Ähnlich wie eine Karteikarten- oder Vokabeltrainer-App, aber für Grammatik. Manche Übungen sind Tabellen, die man aus dem Kopf ausfüllt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, ruhig, ermutigend – nie viel auf einmal
+   IDEA: ein römisches Mosaik, das Stein für Stein wächst
+   PICTURE: das Mosaik oben auf der Startseite, ein Stein pro geschafftem Recap
+   COLOUR and TYPE: Pompeji-Rot, Petrol, Ocker auf Weiß · Cinzel (römische Kapitale) für Titel, Nunito für Text
+   LAYOUT: eine Spalte, max. 560px, eine Aufgabe pro Bildschirm, große Knöpfe */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#14171c);--card:light-dark(#fff,#1d2128);--ink:light-dark(#1d1f24,#eceae4);--mute:light-dark(#6c6f76,#a3a6ad);--line:light-dark(#e6e2da,#30353e);--red:light-dark(#a8322d,#d9574f);--teal:light-dark(#1f5560,#5fa9b5);--ochre:#e3a72f;--ok:light-dark(#2f7d4f,#5cc489);--bad:light-dark(#b23a35,#ef7a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.rom{font-family:Cinzel,Georgia,serif;letter-spacing:.02em;line-height:1.1;text-wrap:balance}
+.wrap{max-width:560px;margin:0 auto;padding:18px max(4vw,16px) 40px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.btn{display:block;width:100%;min-height:56px;border-radius:16px;font-weight:800;font-size:18px;padding:12px 18px}
+.go{background:var(--red);color:#fff;box-shadow:0 4px 0 light-dark(#7a2420,#8f2f2a)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 light-dark(#7a2420,#8f2f2a)}
+.soft{background:var(--card);border:2px solid var(--line)}
+.link{color:var(--teal);font-weight:700;text-decoration:underline;padding:10px 4px;min-height:44px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.top h1{font-size:30px;margin:0;color:var(--red)}
+.chip{font-weight:800;font-size:15px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.mosaic{position:relative;background:var(--teal);border-radius:20px;padding:14px;margin:14px 0 8px;box-shadow:inset 0 0 0 4px light-dark(#174149,#24464d)}
+.mosaic svg{display:block;width:100%;height:auto}
+.mcap{font-size:15px;color:var(--mute);text-align:center;margin:0 0 18px}
+.today{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+.today .k{font-weight:800;color:var(--mute);font-size:15px}
+.today h2{font-size:26px;margin:4px 0 6px}
+.today p{margin:0 0 16px;color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.num{min-height:48px;border-radius:12px;border:2px solid var(--line);font-weight:800;font-size:18px;font-family:Cinzel,serif}
+.num:active{background:var(--ochre)}
+.new{transform-box:fill-box;transform-origin:center;animation:pop .7s .3s both}
+</style>
+<main class="wrap" id="home">
+  <div class="top"><h1>Latein-Recaps</h1><span class="chip" id="streak">🔥 0 Tage</span></div>
+  <div class="mosaic"><svg id="mos" viewBox="0 0 250 200" aria-label="Mosaik: ein Stein pro geschafftem Recap"></svg></div>
+  <p class="mcap" id="mcap"></p>
+  <section class="today" id="todayBox"></section>
+  <div class="row"><button class="link" id="openList">Alle Recaps</button><button class="link" id="openSet">Fortschritt sichern</button></div>
+</main>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.x{width:44px;height:44px;border-radius:12px;font-size:22px;background:var(--card);border:2px solid var(--line);flex:none}
+.prog{flex:1;height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ochre);border-radius:99px;transition:width .35s}
+.time{font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px 20px;margin-bottom:16px}
+.tag{display:inline-block;font-size:14px;font-weight:800;color:#fff;background:var(--teal);border-radius:8px;padding:2px 9px;margin-bottom:10px}
+.tag.again{background:var(--red)}
+.card h2{font-size:24px;margin:0 0 10px}
+.q{font-size:21px;font-weight:800;margin:0 0 18px;line-height:1.35}
+.q .la,.la{color:var(--red);font-weight:800}
+.rule{margin:0 0 14px;font-size:18px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:800}
+td:first-child{font-weight:700;color:var(--mute)}
+.opts{display:grid;gap:10px}
+.opt{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);text-align:left;padding:12px 16px;font-weight:700;font-size:17px}
+.opt.right{border-color:var(--ok);background:light-dark(#e7f5ec,#173525)}
+.opt.wrong{border-color:var(--bad);background:light-dark(#fbe9e8,#3a1c1b)}
+input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 14px}
+.fb{border-radius:16px;padding:14px 16px;margin-bottom:14px;font-weight:700}
+.fb.ok{background:light-dark(#e7f5ec,#173525);color:var(--ok)}
+.fb.no{background:light-dark(#fbe9e8,#3a1c1b);color:var(--bad)}
+.fb span{display:block;color:var(--ink);font-weight:600;margin-top:4px}
+.gap{height:10px}
+.fill td{vertical-align:middle}
+.fill input{font-size:16px;padding:8px 10px;border-radius:10px;min-width:6.5em}
+.fill input.ok{border-color:var(--ok);background:light-dark(#e7f5ec,#173525)}
+.fill input.bad{border-color:var(--bad);background:light-dark(#fbe9e8,#3a1c1b)}
+.sol{color:var(--red);font-weight:800;font-size:15px;margin-top:3px}
+.sol:empty{display:none}
+</style>
+<main class="wrap hide" id="run">
+  <div class="bar"><button class="x" id="quit" aria-label="Pause, zurück zur Startseite">×</button><div class="prog"><i id="pbar"></i></div><span class="time" id="clock">0:00</span></div>
+  <div id="stage"></div>
+</main>
+
+<style>
+.done{text-align:center;padding-top:20px}
+.done h2{font-size:34px;color:var(--red);margin:10px 0}
+.done p{color:var(--mute);margin:0 0 20px}
+.big{font-size:64px;line-height:1}
+</style>
+<main class="wrap hide" id="fin"></main>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px max(4vw,16px) 28px}
+.panel h2{font-size:24px;margin:0 0 12px}
+.li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 6px;border-bottom:1px solid var(--line);min-height:56px}
+.li b{font-family:Cinzel,serif;width:2.2em;flex:none;color:var(--teal)}
+.li span{flex:1}
+.li em{font-style:normal;font-size:14px;font-weight:800;white-space:nowrap}
+.panel textarea{font-size:14px;height:110px;margin:8px 0}
+.panel p{color:var(--mute);font-size:15px}
+</style>
+<div class="sheet hide" id="sheet"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+// ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
+const M=(q,...o)=>({q,o}), T=(q,...a)=>({q,a});
+const R=[
+{t:'Präsens: die Endungen',f:[[2,'Ergänze rogāre'],[3,'Ergänze rīdēre']],w:1,s:'S. 7',m:{r:'Wort = <b>Stamm</b> + <b>Endung</b>. Der Stamm ist verschieden (rogā- / rīdē-), die Personal-Endung danach ist bei allen Konjugationen gleich: rogā-<b>s</b>, rīdē-<b>s</b>.',h:['','Endung','rogāre (a)','rīdēre (e)'],tb:[['ich','-ō','rog-<b>ō</b>','rīde-<b>ō</b>'],['du','-s','rogā-<b>s</b>','rīdē-<b>s</b>'],['er/sie/es','-t','roga-<b>t</b>','rīde-<b>t</b>'],['wir','-mus','rogā-<b>mus</b>','rīdē-<b>mus</b>'],['ihr','-tis','rogā-<b>tis</b>','rīdē-<b>tis</b>'],['sie','-nt','roga-<b>nt</b>','rīde-<b>nt</b>']]},
+ i:[M('<span class=la>rogāmus</span> heißt …','wir bitten','ihr bittet','sie bitten','ich bitte'),T('Lateinisch: <b>ihr lacht</b> (rīdēre)','rīdētis'),M('Welche Person ist <span class=la>rīdent</span>?','3. Person Plural','3. Person Singular','1. Person Plural','2. Person Plural'),M('Endung der 2. Person Singular?','-s','-t','-mus','-tis'),T('Lateinisch: <b>er bittet</b> (rogāre)','rogat'),M('<span class=la>rīdēs</span> heißt …','du lachst','er lacht','ihr lacht','ich lache'),T('Lateinisch: <b>wir lachen</b>','rīdēmus')]},
+{t:'Präsens: i- und kons. Konjugation, Imperativ',f:[[2,'Ergänze die Imperative (Singular · Plural)']],w:1,s:'S. 7',m:{r:'i-Konj.: in der 3. Pl. ein <b>-u-</b> (veni-u-nt). Kons. Konj.: Bindevokal <b>-i-</b> / <b>-u-</b>. Imperativ: Sg. = Stamm, Pl. + <b>-te</b>.',h:['','Formen','Imperativ'],tb:[['venīre','veniunt','venī! · venīte!'],['scrībere','scrībit · scrībunt','scrībe! · scrībite!'],['capere','capiō · capiunt','cape! · capite!']]},
+ i:[M('<span class=la>veniunt</span> heißt …','sie kommen','ihr kommt','er kommt','wir kommen'),M('<span class=la>scrībit</span> heißt …','er schreibt','ihr schreibt','sie schreiben','du schreibst'),T('Imperativ Plural von scrībere: <b>Schreibt!</b>','scrībite'),T('Imperativ Singular von venīre: <b>Komm!</b>','venī'),M('Woran erkennt man die i-Erweiterung (capere)?','an der 1. Pers. Sg.: capiō','am Infinitiv','am Imperativ Plural','an der 3. Pers. Sg.'),T('Lateinisch: <b>sie schreiben</b>','scrībunt'),M('Imperativ Singular von <span class=la>capere</span>?','cape','capi','capie','capite')]},
+{t:'esse, posse, velle im Präsens',f:[[1,'Ergänze esse'],[2,'Ergänze posse'],[3,'Ergänze velle']],w:1,s:'S. 11',m:{r:'Vor Vokal <b>pot-</b>, vor s <b>pos-</b>: pot-est, aber pos-sum.',h:['','esse','posse','velle'],tb:[['ich','sum','possum','volō'],['du','es','potes','vīs'],['er','est','potest','vult'],['wir','sumus','possumus','volumus'],['ihr','estis','potestis','vultis'],['sie','sunt','possunt','volunt']]},
+ i:[T('Lateinisch: <b>wir sind</b>','sumus'),M('<span class=la>potestis</span> heißt …','ihr könnt','wir können','sie können','du kannst'),M('<span class=la>vīs</span> heißt …','du willst','er will','ihr wollt','du bist'),T('Lateinisch: <b>ich kann</b>','possum'),T('Lateinisch: <b>er will</b>','vult'),M('Warum possum, aber potest?','vor s steht pos-, vor Vokal pot-','possum ist Plural','potest ist Imperfekt','das ist Zufall'),T('Lateinisch: <b>sie sind</b>','sunt')]},
+{t:'Imperfekt',f:[[1,'Ergänze das Imperfekt (1. Person Singular)']],w:1,s:'S. 8',m:{r:'Stamm + <b>Tempuszeichen</b> + Endung. <b>-ba-</b> bei a-/e-Konj., <b>-ēba-</b> bei i-/kons. Konj. Die 1. Sg. endet auf <b>-m</b>.',h:['','Imperfekt','deutsch'],tb:[['rogāre','rogā-ba-m','ich bat'],['venīre','veni-ēba-m','ich kam'],['scrībere','scrīb-ēba-m','ich schrieb'],['esse','er-a-m','ich war']]},
+ i:[M('<span class=la>rogābant</span> heißt …','sie baten','sie bitten','sie haben gebeten','ihr batet'),M('<span class=la>veniēbam</span> heißt …','ich kam','ich komme','wir kamen','er kam'),M('<span class=la>erātis</span> heißt …','ihr wart','ihr seid','wir waren','sie waren'),T('Imperfekt: <b>er lachte</b> (rīdēre)','rīdēbat'),M('Tempuszeichen bei i- und kons. Konjugation?','-ēba-','-ba-','-v-','-isse-'),T('Imperfekt: <b>ich schrieb</b> (scrībere)','scrībēbam'),T('Imperfekt: <b>wir konnten</b> (posse)','poterāmus')]},
+{t:'Perfekt: die Endungen',f:[[1,'Ergänze die Perfekt-Endungen'],[2,'Ergänze esse im Perfekt']],w:1,s:'S. 8–9',m:{r:'<b>Perfektstamm</b> + <b>Perfekt-Endung</b>. Der Perfektstamm ist bei jedem Verb anders (fu-, rogāv-, tacu-), die Endung danach ist immer gleich. Infinitiv: <b>-isse</b>.',h:['','Endung','esse'],tb:[['ich','-ī','fu-ī'],['du','-istī','fu-istī'],['er/sie/es','-it','fu-it'],['wir','-imus','fu-imus'],['ihr','-istis','fu-istis'],['sie','-ērunt','fu-ērunt']]},
+ i:[M('<span class=la>rogāvistī</span> heißt …','du hast gebeten','er hat gebeten','ihr habt gebeten','du bittest'),M('<span class=la>fuērunt</span> heißt …','sie sind gewesen / sie waren','sie sind','ihr wart','wir waren'),M('Welche Person ist <span class=la>tacuimus</span>?','1. Person Plural','2. Person Plural','1. Person Singular','3. Person Plural'),T('Perfekt-Endung der <b>2. Person Plural</b>?','istis','-istis'),T('Perfekt von esse: <b>ich bin gewesen</b>','fuī'),T('Perfekt: <b>wir haben gebeten</b> (Stamm rogāv-)','rogāvimus'),M('Infinitiv Perfekt von <span class=la>esse</span>?','fuisse','esse','fuit','fuērunt')]},
+{t:'Perfektstamm: v-, u- und s-Perfekt',f:[[2,'Ergänze die 1. Person Singular Perfekt']],w:2,s:'S. 9',m:{r:'<b>v</b>: die meisten a- und i-Verben. <b>u</b>: die meisten e-Verben. <b>s</b>: Stamm + s, der Stamm kann sich verändern.',h:['Art','Infinitiv','Perfekt'],tb:[['v','rogāre','rogāvī'],['v','audīre','audīvī'],['u','tacēre','tacuī'],['s','manēre','mānsī'],['s','dūcere','dūxī'],['s','scrībere','scrīpsī']]},
+ i:[T('1. Sg. Perfekt von <b>manēre</b>','mānsī'),T('1. Sg. Perfekt von <b>dūcere</b>','dūxī'),T('1. Sg. Perfekt von <b>audīre</b>','audīvī'),M('Welches Perfekt haben die meisten Verben der a- und i-Konjugation?','v-Perfekt','u-Perfekt','s-Perfekt','Dehnungsperfekt'),M('Welches Perfekt haben die meisten Verben der e-Konjugation?','u-Perfekt','v-Perfekt','s-Perfekt','Reduplikation'),T('1. Sg. Perfekt von <b>scrībere</b>','scrīpsī'),T('1. Sg. Perfekt von <b>tacēre</b>','tacuī')]},
+{t:'Perfektstamm: Reduplikation, Dehnung, ohne Veränderung',f:[[2,'Ergänze die 1. Person Singular Perfekt']],w:2,s:'S. 9',m:{r:'<b>Reduplikation</b>: der Anfang wird verdoppelt. <b>Dehnung</b>: der Vokal wird lang. Manchmal bleibt der Stamm <b>gleich</b>.',h:['Art','Infinitiv','Perfekt'],tb:[['Redupl.','cadere','cecidī'],['Redupl.','dare','dedī'],['Redupl.','stāre','stetī'],['Dehnung','vidēre','vīdī'],['Dehnung','venīre','vēnī'],['Dehnung','capere','cēpī'],['gleich','vertere','vertī']]},
+ i:[T('1. Sg. Perfekt von <b>dare</b>','dedī'),T('1. Sg. Perfekt von <b>vidēre</b>','vīdī'),T('1. Sg. Perfekt von <b>capere</b>','cēpī'),M('<span class=la>cecidī</span> (von cadere) ist ein …','Reduplikationsperfekt','Dehnungsperfekt','s-Perfekt','v-Perfekt'),T('1. Sg. Perfekt von <b>venīre</b>','vēnī'),M('<span class=la>vertit</span> kann sein …','Präsens oder Perfekt','nur Präsens','nur Perfekt','Imperfekt'),T('1. Sg. Perfekt von <b>stāre</b>','stetī')]},
+{t:'Imperfekt oder Perfekt? · Komposita',z:[[0,1,'Was bedeutet die Vorsilbe']],w:2,s:'S. 8, 10',m:{r:'<b>Imperfekt</b> = Hintergrund: Zustände, Wiederholungen. <b>Perfekt</b> = Vordergrund: einmalige Ereignisse. Komposita = Vorsilbe + Verb.',h:['Vorsilbe','Bedeutung','Beispiel'],tb:[['ad-','zu, heran','ad-esse: da sein, helfen'],['dē-','weg, herab','dē-esse: fehlen'],['ē- / ex-','heraus','ē-dūcere: herausführen']]},
+ i:[M('<span class=la>intrāvērunt</span> – welches Tempus?','Perfekt','Imperfekt','Präsens','Plusquamperfekt'),M('<span class=la>dēsīderābat</span> – welches Tempus?','Imperfekt','Perfekt','Präsens','Plusquamperfekt'),M('<span class=la>adesse</span> heißt …','da sein, helfen','abwesend sein','herausführen','weggehen'),M('Was erzählt das Perfekt vor allem?','einmalige, abgeschlossene Ereignisse','Zustände im Hintergrund','wiederholte Handlungen','Befehle'),M('Was beschreibt das Imperfekt vor allem?','Hintergrund: Zustände, Wiederholungen','die Hauptereignisse','Befehle','die Zukunft'),M('<span class=la>ēdūcere</span> heißt …','herausführen','heranführen','wegführen','verführen'),M('<span class=la>dēesse</span> heißt …','abwesend sein, fehlen','da sein','helfen','herabsteigen')]},
+{t:'a- und o-Deklination',f:[[1,'Ergänze serva'],[2,'Ergänze servus'],[3,'Ergänze dōnum']],w:2,s:'S. 1–2',m:{r:'Bei den <b>Neutra</b> sind Nominativ und Akkusativ gleich: Sg. <b>-um</b>, Pl. <b>-a</b>.',h:['','serva','servus','dōnum'],tb:[['Nom.','serva','servus','dōnum'],['Gen.','servae','servī','dōnī'],['Dat.','servae','servō','dōnō'],['Akk.','servam','servum','dōnum'],['Abl.','servā','servō','dōnō'],['Nom. Pl.','servae','servī','dōna'],['Gen. Pl.','servārum','servōrum','dōnōrum'],['Dat./Abl. Pl.','servīs','servīs','dōnīs'],['Akk. Pl.','servās','servōs','dōna']]},
+ i:[M('<span class=la>servōrum</span> ist …','Genitiv Plural','Dativ Plural','Akkusativ Plural','Genitiv Singular'),M('<span class=la>dōna</span> kann sein …','Nominativ oder Akkusativ Plural','Nominativ Singular','Ablativ Singular','Genitiv Plural'),M('<span class=la>puerō</span> kann sein …','Dativ oder Ablativ Singular','Dativ Plural','Genitiv Singular','Nominativ Plural'),T('Akkusativ Singular von <b>serva</b>','servam'),T('Dativ Plural von <b>servus</b>','servīs'),T('Genitiv Singular von <b>magister</b>','magistrī'),T('Nominativ Plural von <b>dōnum</b>','dōna')]},
+{t:'Wiederholung: Verben gemischt',f:[[1,'Ergänze die Formen von amāre']],w:2,s:'S. 7–11',m:{r:'Ein Verb, drei Zeiten: <b>amāre</b> (lieben, a-Konj., v-Perfekt).',h:['','Form','deutsch'],tb:[['Präsens','ama-t','er liebt'],['Imperfekt','amā-ba-t','er liebte'],['Perfekt','amā-v-it','er hat geliebt']]},
+ i:[M('<span class=la>amat</span> heißt …','er liebt','er liebte','er hat geliebt','sie lieben'),M('<span class=la>amābat</span> heißt …','er liebte','er liebt','sie liebten','ich liebte'),M('<span class=la>amāvit</span> heißt …','er hat geliebt','er liebt','sie haben geliebt','du hast geliebt'),T('Präsens: <b>sie lieben</b>','amant'),T('Imperfekt: <b>ich liebte</b>','amābam'),T('Perfekt: <b>wir haben geliebt</b>','amāvimus'),M('Welches Tempus ist <span class=la>potuit</span>?','Perfekt','Imperfekt','Präsens','Infinitiv')]},
+{t:'3. Deklination',f:[[1,'Ergänze den Singular von senātor'],[2,'Ergänze den Plural von senātor']],w:3,s:'S. 2–3',m:{r:'Nominativ und Genitiv <b>immer zusammen</b> lernen. Stamm = Genitiv Sg. ohne <b>-is</b>. Alle Gruppen haben dieselben Endungen.',h:['','Singular','Plural'],tb:[['Nom.','senātor','senātōrēs'],['Gen.','senātōris','senātōrum'],['Dat.','senātōrī','senātōribus'],['Akk.','senātōrem','senātōrēs'],['Abl.','senātōre','senātōribus']]},
+ i:[M('<span class=la>senātōrī</span> ist …','Dativ Singular','Genitiv Singular','Nominativ Plural','Ablativ Singular'),M('<span class=la>patrum</span> ist …','Genitiv Plural','Akkusativ Singular','Dativ Plural','Nominativ Singular'),M('Was ist besonders an <span class=la>partium</span>?','Gen. Pl. auf -ium statt -um','es ist ein Neutrum','es ist Singular','es ist ein Vokativ'),M('Wo findet man den Wortstamm?','am Genitiv Singular (-is weg)','am Nominativ Singular','am Dativ Plural','am Vokativ'),T('Akkusativ Singular von <b>senātor</b>','senātōrem'),T('Dativ Plural von <b>pater</b>','patribus'),T('Ablativ Singular von <b>lībertās</b>','lībertāte')]},
+{t:'Die Fälle und Verwechslungsgefahr',z:[[0,1,'Welche Fälle kann die Endung',' sein']],w:3,s:'S. 3–4',m:{r:'Gleiche Endung, mehrere Fälle – erst der Satz zeigt, welcher gemeint ist. Vokativ: <b>serve!</b>, sonst meist wie der Nominativ.',h:['Endung','kann sein'],tb:[['-ae','Gen. Sg. · Dat. Sg. · Nom. Pl.'],['-ī','Gen. Sg. · Nom. Pl. · Dat. Sg. (3. Dekl.)'],['-ō','Dat. Sg. · Abl. Sg.'],['-īs','Dat. Pl. · Abl. Pl.'],['-um','Akk. Sg. · Neutrum · Gen. Pl. (3. Dekl.)'],['-ēs','Nom. Pl. · Akk. Pl. (3. Dekl.)']]},
+ i:[M('Die Endung <span class=la>-īs</span> kann sein …','Dativ oder Ablativ Plural','Genitiv Singular','Nominativ Plural','Akkusativ Singular'),M('Die Endung <span class=la>-ae</span> (a-Dekl.) kann sein …','Gen. Sg., Dat. Sg. oder Nom. Pl.','nur Nom. Pl.','Akk. Sg.','Abl. Pl.'),T('Vokativ von <b>servus</b>','serve'),M('Frage zum Dativ?','wem?','wessen?','wen oder was?','womit?'),M('Frage zum Genitiv?','wessen?','wem?','wer oder was?','wann?'),M('Vokativ von <span class=la>puer</span>?','puer','puere','puerī','puerum'),M('<span class=la>-ēs</span> (3. Dekl.) kann sein …','Nom. oder Akk. Plural','Gen. Singular','Dat. Plural','Abl. Singular')]},
+{t:'Adjektive und KNG-Kongruenz',w:3,s:'S. 5',m:{r:'Das Adjektiv passt sich in <b>K</b>asus, <b>N</b>umerus und <b>G</b>enus an. m wie servus, f wie serva, n wie dōnum.',h:['m','f','n'],tb:[['servus magnus','serva magna','dōnum magnum'],['servō magnō','servam magnam','templa magna']]},
+ i:[T('Setze <b>magnus</b> passend ein: templa ___','magna'),T('Setze <b>magnus</b> passend ein: servō ___','magnō'),T('Setze <b>magnus</b> passend ein: amīcās ___','magnās'),M('KNG heißt: Das Adjektiv passt sich an in …','Kasus, Numerus, Genus','Konjugation, Name, Geschlecht','nur im Genus','nur im Kasus'),M('<span class=la>Servus et serva novī sunt.</span> Warum novī?','bei m + f zusammen → maskuliner Plural','serva ist maskulin','es ist Genitiv','das ist ein Fehler'),T('Femininum (Nom. Sg.) von <b>pulcher</b>','pulchra'),M('<span class=la>Templum novum est.</span> – novum ist …','Prädikatsnomen','Attribut','Objekt','Subjekt'),T('Setze <b>magnus</b> passend ein: dōnō ___','magnō'),T('Setze <b>magnus</b> passend ein: servōs ___','magnōs'),T('Setze <b>magnus</b> passend ein: serva ___','magna'),M('Wo steht <span class=la>magnus</span> (Menge, Maß) meistens?','vor dem Substantiv','hinter dem Substantiv','am Satzende','ganz am Anfang')]},
+{t:'Personalpronomen',f:[[1,'Ergänze ich · wir'],[2,'Ergänze du · ihr']],w:3,s:'S. 6',m:{r:'„mit“ wird <b>angehängt</b>: mēcum, tēcum, nōbīscum, vōbīscum.',h:['','ich · wir','du · ihr'],tb:[['Nom.','ego · nōs','tū · vōs'],['Dat.','mihi · nōbīs','tibi · vōbīs'],['Akk.','mē · nōs','tē · vōs'],['mit …','mēcum · nōbīscum','tēcum · vōbīscum']]},
+ i:[M('<span class=la>mihi</span> heißt …','mir','mich','ich','mit mir'),M('<span class=la>vōbīscum</span> heißt …','mit euch','ohne euch','euch','mit uns'),T('Lateinisch: <b>dich</b>','tē'),T('Lateinisch: <b>mit mir</b>','mēcum'),T('Lateinisch: <b>uns</b> (Dativ)','nōbīs'),M('Wann steht <span class=la>ego</span> im Nominativ?','nur wenn das Subjekt betont wird','immer','nie','nur in Fragen'),M('<span class=la>tibi</span> heißt …','dir','dich','du','mit dir')]},
+{t:'Pronomen is, ea, id',f:[[1,'Ergänze maskulin'],[2,'Ergänze feminin'],[3,'Ergänze neutrum']],w:3,s:'S. 6',m:{r:'<b>is, ea, id</b> = dieser · er, sie, es. <b>eius, eōrum, eārum</b> = sein, ihr.',h:['','m','f','n'],tb:[['Nom.','is','ea','id'],['Gen.','eius','eius','eius'],['Dat.','eī','eī','eī'],['Akk.','eum','eam','id'],['Abl.','eō','eā','eō']]},
+ i:[M('<span class=la>Quis eum videt?</span>','Wer sieht ihn?','Wen sieht er?','Wer sieht sie?','Wer sieht dich?'),M('<span class=la>eius</span> heißt meistens …','sein / ihr','ihn','ihm','diese'),M('<span class=la>eōs</span> ist …','Akkusativ Plural maskulin','Nominativ Plural','Dativ Singular','Akkusativ Singular feminin'),T('Akkusativ Singular <b>feminin</b> von is, ea, id','eam'),T('Akkusativ Singular <b>maskulin</b> von is, ea, id','eum'),M('<span class=la>is servus</span> heißt …','dieser Sklave','sein Sklave','ihr Sklave','die Sklaven'),M('<span class=la>id</span> kann sein …','Nominativ oder Akkusativ Neutrum','Dativ Singular','Genitiv','Ablativ feminin')]},
+{t:'Satzglieder und Objekte',z:[[2,0,'Welches Satzglied ist'],[0,1,'Mit welcher Frage findest du das']],w:4,s:'S. 12',m:{r:'Frag bei jedem Satz: <b>wer? wem? wen?</b>',h:['Satzglied','Frage','Beispiel'],tb:[['Subjekt','wer oder was?','Servus'],['Prädikat','was wird ausgesagt?','praebet'],['Dativobjekt','wem?','dominō'],['Akkusativobjekt','wen oder was?','tabulam']]},
+ i:[M('<span class=la>Servus dominō tabulam praebet.</span> – dominō ist …','Dativobjekt','Akkusativobjekt','Subjekt','Prädikat'),M('<span class=la>Servus dominō tabulam praebet.</span> – tabulam ist …','Akkusativobjekt','Dativobjekt','Subjekt','Attribut'),M('Frage nach dem Dativobjekt?','wem?','wen oder was?','wessen?','wer?'),M('Frage nach dem Subjekt?','wer oder was?','wem?','wen?','womit?'),M('<span class=la>Servī rīdent.</span> Warum steht das Prädikat im Plural?','weil das Subjekt im Plural steht','weil es Imperfekt ist','weil das Objekt Plural ist','Latein nimmt immer Plural'),M('<span class=la>Rīdent.</span> Wo steckt das Subjekt?','in der Verbendung: sie','es fehlt einfach','im Objekt','im Akkusativ'),M('<span class=la>Avus servum monet.</span> – servum ist …','Akkusativobjekt','Dativobjekt','Subjekt','Adverbiale')]},
+{t:'Ablativ und Akkusativ als Adverbiale',z:[[2,0,'Was ist'],[0,1,'Welche Frage gehört zum']],w:4,s:'S. 13–14',m:{r:'Das Adverbiale erklärt das Prädikat genauer.',h:['Name','Frage','Beispiel'],tb:[['Abl. des Mittels','womit?','ventō terrēre'],['Abl. der Zeit','wann?','eā nocte'],['Abl. des Grundes','worüber? weshalb?','auxiliō gaudēre'],['Abl. der Trennung','wovon?','perīculō līberāre'],['Akk. der Ausdehnung','wie lange?','multōs annōs']]},
+ i:[M('<span class=la>eā nocte</span> – welcher Ablativ?','Ablativ der Zeit','Ablativ des Mittels','Ablativ des Grundes','Ablativ der Trennung'),M('<span class=la>ventō terret</span> – welcher Ablativ?','Ablativ des Mittels','Ablativ der Zeit','Ablativ der Trennung','Ablativ des Grundes'),M('Was steht auf die Frage „wie lange?“','Akkusativ der zeitlichen Ausdehnung','Ablativ der Zeit','Dativ','Genitiv'),M('<span class=la>auxiliō gaudēre</span> – welcher Ablativ?','Ablativ des Grundes','Ablativ des Mittels','Ablativ der Zeit','Ablativ der Trennung'),M('<span class=la>perīculō līberāre</span> – welcher Ablativ?','Ablativ der Trennung','Ablativ des Grundes','Ablativ der Zeit','Ablativ des Mittels'),M('Frage zum Ablativ der Zeit?','wann?','womit?','wovon?','wie lange?'),M('<span class=la>multōs annōs</span> heißt …','viele Jahre (lang)','in vielen Jahren','durch viele Jahre','vieler Jahre')]},
+{t:'Präpositionen',w:4,s:'S. 14',m:{r:'<b>in + Akk.</b> = wohin? · <b>in + Abl.</b> = wo?',h:['Fall','Präpositionen'],tb:[['+ Akk.','ad (zu), ante (vor), post (hinter, nach), in (wohin?)'],['+ Abl.','cum (mit), sine (ohne), ē/ex (aus), in (wo?)']]},
+ i:[M('<span class=la>in villam</span> heißt …','in das Haus (wohin?)','im Haus (wo?)','aus dem Haus','zum Haus'),M('<span class=la>in villā</span> heißt …','im Haus (wo?)','in das Haus (wohin?)','vor dem Haus','ohne Haus'),M('Welcher Fall steht nach <span class=la>cum</span>?','Ablativ','Akkusativ','Dativ','Genitiv'),M('<span class=la>post aedificium</span> heißt …','hinter dem Gebäude','vor dem Gebäude','aus dem Gebäude','im Gebäude'),M('Welcher Fall steht nach <span class=la>ad</span>?','Akkusativ','Ablativ','Dativ','Genitiv'),M('<span class=la>sine amīcīs</span> heißt …','ohne Freunde','mit Freunden','zu den Freunden','vor den Freunden'),M('<span class=la>ē silvā</span> heißt …','aus dem Wald','in den Wald','im Wald','zum Wald'),M('<span class=la>ante aedificium</span> heißt …','vor dem Gebäude','hinter dem Gebäude','im Gebäude','aus dem Gebäude'),M('Welcher Fall steht nach <span class=la>sine</span>?','Ablativ','Akkusativ','Dativ','Genitiv'),M('Welcher Fall steht nach <span class=la>ante</span>?','Akkusativ','Ablativ','Dativ','Genitiv'),M('<span class=la>cum amīcīs</span> heißt …','mit Freunden','ohne Freunde','zu den Freunden','aus den Freunden'),M('<span class=la>Servī in villā labōrant.</span>','Die Sklaven arbeiten im Haus.','Die Sklaven eilen in das Haus.','Die Sklaven arbeiten vor dem Haus.','Die Sklaven verlassen das Haus.')]},
+{t:'Akkusativ mit Infinitiv (AcI)',w:4,s:'S. 15',m:{r:'<b>1.</b> A (Akkusativ) und I (Infinitiv) suchen. <b>2.</b> „dass“ einsetzen. <b>3.</b> A wird Subjekt, I wird Prädikat.',h:['',''],tb:[['Latein','Claudia <b>amīcum labōrāre</b> scit.'],['Deutsch','Claudia weiß, dass <b>der Freund arbeitet</b>.']]},
+ i:[M('<span class=la>Claudia amīcum labōrāre scit.</span>','Claudia weiß, dass der Freund arbeitet.','Claudia arbeitet mit dem Freund.','Der Freund weiß, dass Claudia arbeitet.','Claudia wusste, dass der Freund arbeitete.'),M('<span class=la>Servus dominum venīre videt.</span>','Der Sklave sieht, dass der Herr kommt.','Der Herr sieht, dass der Sklave kommt.','Der Sklave kommt zum Herrn.','Der Sklave will den Herrn sehen.'),M('Was wird der Akkusativ im dass-Satz?','das Subjekt','das Prädikat','das Objekt','ein Attribut'),M('Was wird der Infinitiv im dass-Satz?','das Prädikat','das Subjekt','das Objekt','ein Adverbiale'),M('AcI heißt ausgeschrieben …','Accusativus cum Infinitivo','Ablativus cum Imperativo','Accusativus cum Indikativo','Activus cum Infinitivo'),M('Was ist Schritt 1 beim AcI?','A und I suchen und markieren','„weil“ einsetzen','das Prädikat streichen','den Genitiv suchen'),M('Mit welchem Wort übersetzt man den AcI meistens?','dass','weil','obwohl','wenn'),M('<span class=la>Avus servum labōrāre videt.</span>','Der Großvater sieht, dass der Sklave arbeitet.','Der Sklave sieht, dass der Großvater arbeitet.','Der Großvater arbeitet mit dem Sklaven.','Der Großvater will, dass der Sklave arbeitet.'),M('<span class=la>Claudia amīcum venīre scit.</span>','Claudia weiß, dass der Freund kommt.','Der Freund weiß, dass Claudia kommt.','Claudia kommt mit dem Freund.','Claudia will, dass der Freund kommt.'),M('<span class=la>Servus dominum venīre videt.</span> – Wo ist das A?','dominum','servus','venīre','videt'),M('<span class=la>Servus dominum venīre videt.</span> – Wo ist das I?','venīre','videt','dominum','servus')]},
+{t:'Gliedsätze und Methoden',z:[[0,1,'Welche Sinnrichtung hat'],[0,2,'Was heißt']],w:4,s:'S. 15–17',m:{r:'Beim Übersetzen das <b>Prädikat nach vorne</b> ziehen.',h:['Wort','Sinnrichtung','deutsch'],tb:[['dum','Temporalsatz','während, solange, bis'],['quia, quod','Kausalsatz','weil'],['sī','Konditionalsatz','wenn, falls'],['quamquam','Konzessivsatz','obwohl']]},
+ i:[M('<span class=la>quamquam</span> heißt …','obwohl (Konzessivsatz)','weil (Kausalsatz)','wenn (Konditionalsatz)','während (Temporalsatz)'),M('<span class=la>sī</span> heißt …','wenn, falls (Konditionalsatz)','obwohl (Konzessivsatz)','weil (Kausalsatz)','während (Temporalsatz)'),M('<span class=la>dum</span> heißt …','während, solange, bis (Temporalsatz)','weil (Kausalsatz)','obwohl (Konzessivsatz)','wenn (Konditionalsatz)'),M('<span class=la>quia</span> heißt …','weil (Kausalsatz)','obwohl (Konzessivsatz)','wenn (Konditionalsatz)','bis (Temporalsatz)'),M('Wo steht das Prädikat im lateinischen Satz meistens?','am Ende','am Anfang','an zweiter Stelle','in der Mitte'),M('<span class=la>Vīnum bonum habēs.</span> – vīnum ist hier …','Akkusativ Singular','Nominativ Singular','Genitiv Plural','Dativ Singular'),M('<span class=la>senātōrum</span> ist …','Genitiv Plural','Akkusativ Singular','Dativ Plural','Nominativ Singular')]}
+];
+
+// ---------- Speicher (auf diesem Gerät) ----------
+const KEY='latein-recaps-v1';
+let S={done:{},again:[],days:[],extra:0};
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.done)S=Object.assign(S,j)}catch(e){}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const $=id=>document.getElementById(id);
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[!.?„“"]/g,'').replace(/^-/,'').replace(/\s+/g,' ').trim();
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function streak(){const set=new Set(S.days);let n=0,d=new Date();if(!set.has(day(d)))d.setDate(d.getDate()-1);while(set.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
+const nextRecap=()=>{for(let i=0;i<R.length;i++)if(!S.done[i])return i;return -1};
+const isWeekend=()=>[0,6].includes(new Date().getDay());
+
+// ---------- Mosaik ----------
+const COLS=['#e3a72f','#a8322d','#f3e6c8','#c76b3a','#efc56a','#7d2622','#e9d3a1','#b5502e'];
+function drawMosaic(fresh){
+  const n=Object.keys(S.done).length;let h='';
+  for(let i=0;i<20;i++){const x=(i%5)*50,y=Math.floor(i/5)*50,d=S.done[i];
+    if(d){const c=COLS[i%COLS.length],c2=COLS[(i+3)%COLS.length];
+      h+=`<g class="${fresh===i?'new':''}"><rect x="${x+3}" y="${y+3}" width="44" height="44" rx="5" fill="${c}"/>`+
+      (i%2?`<circle cx="${x+25}" cy="${y+25}" r="11" fill="${c2}"/><circle cx="${x+25}" cy="${y+25}" r="4" fill="#fff" opacity=".85"/>`
+          :`<path d="M${x+25} ${y+10}L${x+40} ${y+25}L${x+25} ${y+40}L${x+10} ${y+25}Z" fill="${c2}"/>`)+
+      (d.ok?'':`<circle cx="${x+40}" cy="${y+10}" r="5" fill="#fff"/><text x="${x+40}" y="${y+13.5}" font-size="9" text-anchor="middle" font-weight="800" fill="#a8322d">↻</text>`)+'</g>';}
+    else h+=`<rect x="${x+3}" y="${y+3}" width="44" height="44" rx="5" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="4 4"/><text x="${x+25}" y="${y+30}" font-size="13" text-anchor="middle" fill="rgba(255,255,255,.4)" font-family="Cinzel,serif">${i+1}</text>`}
+  $('mos').innerHTML=h;
+  $('mcap').textContent=n===20?'Das Mosaik ist fertig! Alle 20 Recaps geschafft.':`${n} von 20 Steinen gelegt · ein Stein für jeden Recap`;
+}
+
+// ---------- Startseite ----------
+function home(fresh){
+  ['run','fin'].forEach(i=>$(i).classList.add('hide'));$('home').classList.remove('hide');
+  const st=streak();$('streak').textContent=`🔥 ${st} ${st===1?'Tag':'Tage'}`;
+  drawMosaic(fresh);
+  const nx=nextRecap(),ag=S.again.length,doneToday=S.days.includes(day());let h='';
+  if(!S.asked&&!Object.keys(S.done).length&&!ag){
+    h=`<div class="k">Willkommen</div><h2>Wo bist du stehen geblieben?</h2><p>Tippe auf den letzten Recap, den du schon geschafft hast.</p><div class="nums">${R.map((_,i)=>`<button class="num" data-upto="${i+1}">${i+1}</button>`).join('')}</div><div class="gap"></div><button class="btn soft" data-upto="0">Ich fange ganz neu an</button>`}
+  else if(doneToday){h=`<div class="k">Heute</div><h2>Für heute geschafft! 🎉</h2><p>Morgen geht es weiter. Wenn du Lust hast, kannst du trotzdem noch etwas machen.</p>`;
+    if(ag)h+=`<button class="btn soft" data-go="again">Nochmal-Runde (${ag})</button><div class="gap"></div>`;
+    if(nx>=0)h+=`<button class="btn soft" data-go="${nx}">Extra: Recap ${nx+1}</button>`;}
+  else if(nx<0&&!ag){h=`<div class="k">Alles geschafft</div><h2>Alle 20 Recaps fertig!</h2><p>Unter „Alle Recaps“ kannst du jeden Recap noch einmal machen.</p>`}
+  else if(nx<0||(isWeekend()&&ag)){h=`<div class="k">${isWeekend()?'Wochenende':'Heute'}</div><h2>Nochmal-Runde</h2><p>${ag} ${ag===1?'Aufgabe':'Aufgaben'}, die noch nicht saßen.</p><button class="btn go" data-go="again">Los geht's</button>`;
+    if(nx>=0)h+=`<div class="gap"></div><button class="btn soft" data-go="${nx}">Lieber Recap ${nx+1}</button>`;}
+  else{const r=R[nx];h=`<div class="k">Heute · Recap ${nx+1} von 20</div><h2>${r.t}</h2><p>ca. 5–10 Minuten${ag?` · dazu ${Math.min(3,ag)} zum Wiederholen`:''}</p><button class="btn go" data-go="${nx}">Los geht's</button>`}
+  $('todayBox').innerHTML=h;
+}
+$('todayBox').addEventListener('click',e=>{const u=e.target.closest('[data-upto]');if(u){const n=+u.dataset.upto;for(let i=0;i<n;i++)if(!S.done[i])S.done[i]={ok:true,date:'vorher'};S.asked=true;save();home();return}
+  const b=e.target.closest('[data-go]');if(b)start(b.dataset.go==='again'?'again':+b.dataset.go)});
+
+// ---------- Lernrunde ----------
+let anyWrong=false,Q=[],qi=0,meta=null,t0=0,tick=null,firstWrong=new Set(),retried=new Set(),told=false;
+function start(which){
+  meta={which};anyWrong=false;Q=[];firstWrong=new Set();retried=new Set();qi=0;told=false;
+  if(which==='again'){Q=shuf(S.again).slice(0,10).map(k=>({k,again:true}))}
+  else{Q.push({card:which});
+    fills(which).forEach(k=>Q.push({k}));
+    {let nf=0;shuf(S.again.filter(k=>+k.split('.')[0]!==which)).filter(k=>!/\.f/.test(k)||nf++<1).slice(0,3).forEach(k=>Q.push({k,again:true}))}
+    shuf(tasks(which)).forEach(k=>Q.push({k}))}
+  meta.total=Q.length;
+  $('home').classList.add('hide');$('run').classList.remove('hide');
+  t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();show();
+}
+function clock(){const s=Math.floor((Date.now()-t0)/1000);$('clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  if(s>=600&&!told){told=true;$('clock').textContent+=' ✓'}}
+function bar(){$('pbar').style.width=Math.min(100,qi/Q.length*100)+'%'}
+const strip=s=>String(s).replace(/<[^>]+>/g,'');
+const key=s=>norm(strip(s)).replace(/[^a-z]/g,'');
+function item(k){const p=k.split('.'),r=+p[0],X=R[r];
+  if(p[1][0]==='f'){const[c,pr]=X.f[+p[1].slice(1)];return{r,fill:{c,pr,m:X.m}}}
+  if(p[1][0]==='z'){const[a,b,pr,suf]=X.z[+p[1].slice(1)],tb=X.m.tb,row=tb[+p[2]],right=row[b];
+    const others=[...new Set(tb.map(x=>x[b]).filter(v=>v!==right))];
+    return{r,it:{q:`${pr} <span class=la>${row[a]}</span>${suf||''}?`,o:[right,...others.slice(0,3)]}}}
+  return{r,it:X.i[+p[1]]}}
+function tasks(w){const X=R[w],ks=[];
+  X.i.forEach((_,j)=>ks.push(`${w}.${j}`));
+  (X.z||[]).forEach((_,zi)=>X.m.tb.forEach((_,ri)=>ks.push(`${w}.z${zi}.${ri}`)));
+  return ks}
+function fills(w){return(R[w].f||[]).map((_,i)=>`${w}.f${i}`)}
+function show(){
+  bar();if(qi>=Q.length)return finish();
+  const x=Q[qi],st=$('stage');
+  if(x.card!==undefined){const r=R[x.card],m=r.m;
+    st.innerHTML=`<div class="card"><span class="tag">Merk-Karte · Übersicht ${r.s}</span><h2>${r.t}</h2><p class="rule">${m.r}</p><table><thead><tr>${m.h.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${m.tb.map(rw=>`<tr>${rw.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><button class="btn go" id="nx">Verstanden – zu den Übungen</button>`;
+    $('nx').onclick=()=>{qi++;show()};$('nx').focus();return}
+  const{r,it,fill}=item(x.k);const tag=x.again?`<span class="tag again">Nochmal · Recap ${r+1}</span>`:x.retry?`<span class="tag again">Zweiter Versuch</span>`:`<span class="tag">Aufgabe</span>`;
+  if(fill){const m=fill.m,c=fill.c,two=m.tb.some(rw=>/·/.test(rw[c]));
+    st.innerHTML=`<div class="card">${x.again||x.retry?tag:'<span class="tag">Aus dem Kopf</span>'}<p class="q">${fill.pr}</p><form id="f"><table class="fill"><thead><tr>${m.h.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${m.tb.map((rw,ri)=>`<tr>${rw.map((t,ci)=>ci===c?`<td><input type="text" data-r="${ri}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(strip(rw[0]))}"><div class="sol"></div></td>`:`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="hint">Längenstriche (ā, ō …) und Bindestriche musst du nicht tippen.${two?' Wo zwei Formen hingehören, schreib beide hintereinander.':''}</p><button class="btn go" type="submit">Prüfen</button></form></div><div id="fb"></div>`;
+    const ins=[...st.querySelectorAll('input')];setTimeout(()=>ins[0].focus(),50);
+    $('f').onsubmit=e=>{e.preventDefault();let all=true;
+      ins.forEach(inp=>{const want=m.tb[+inp.dataset.r][c],ok=key(inp.value)===key(want);inp.disabled=true;inp.classList.add(ok?'ok':'bad');
+        if(!ok){all=false;inp.nextElementSibling.innerHTML=want}});
+      $('f').querySelector('button').classList.add('hide');answer(all,null)};
+    return}
+  if(it.o){const ops=shuf(it.o);
+    st.innerHTML=`<div class="card">${tag}<p class="q">${it.q}</p><div class="opts">${ops.map(o=>`<button class="opt">${o}</button>`).join('')}</div></div><div id="fb"></div>`;
+    st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.textContent===it.o[0];
+      st.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.textContent===it.o[0])o.classList.add('right')});
+      if(!ok)b.classList.add('wrong');answer(ok,it.o[0])});
+  }else{
+    st.innerHTML=`<div class="card">${tag}<p class="q">${it.q}</p><form id="f"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Antwort eintippen"><p class="hint">Längenstriche (ā, ō …) musst du nicht tippen.</p><button class="btn go" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
+    const inp=$('inp');setTimeout(()=>inp.focus(),50);
+    const done=ok=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(b=>b.classList.add('hide'));answer(ok,it.a[0])};
+    $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;done(it.a.some(a=>norm(a)===norm(inp.value)))};
+    $('idk').onclick=()=>done(false);
+  }
+}
+const PRAISE=['Richtig!','Super!','Genau!','Stark!','Sitzt!','Prima!'];
+function answer(ok,right){
+  const x=Q[qi];
+  if(x.again){const i=S.again.indexOf(x.k);if(ok&&i>=0)S.again.splice(i,1)}
+  if(!ok){anyWrong=true;if(!x.again&&!x.retry)firstWrong.add(x.k);
+    if(!S.again.includes(x.k))S.again.push(x.k);
+    if(!retried.has(x.k)){retried.add(x.k);Q.push({k:x.k,retry:true})}}
+  save();
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Noch nicht ganz.'}${ok?'':`<span>${right===null?'Die richtigen Formen stehen jetzt rot in der Tabelle. Schau sie dir kurz an.':`Richtig ist: <b class="la">${right}</b>`}${x.retry?'':' Kommt gleich noch einmal.'}</span>`}</div><button class="btn go" id="nx">Weiter</button>`;
+  const nb=$('nx');nb.onclick=()=>{qi++;show()};nb.focus();
+}
+function finish(){
+  clearInterval(tick);const w=meta.which,isR=w!=='again',today=day();let fresh;
+  if(isR){const ok=![...firstWrong].some(k=>+k.split('.')[0]===w);const had=!!S.done[w];
+    if(!had||!S.done[w].ok||ok)S.done[w]={ok,date:today};if(!had)fresh=w}
+  if(!S.days.includes(today))S.days.push(today);
+  save();
+  const mins=Math.max(1,Math.round((Date.now()-t0)/60000)),wrong=firstWrong.size;
+  let msg=isR?(wrong?`${wrong} ${wrong===1?'Aufgabe kommt':'Aufgaben kommen'} morgen noch einmal dran.`:'Alles beim ersten Mal richtig – dieser Recap sitzt!'):(S.again.length?`Noch ${S.again.length} im Nochmal-Stapel.`:'Der Nochmal-Stapel ist leer!');
+  $('run').classList.add('hide');const f=$('fin');f.classList.remove('hide');
+  f.innerHTML=`<div class="done"><div class="big">${!anyWrong?'🏆':isR&&fresh!==undefined?'🧩':'⭐'}</div><h2 class="rom">${!anyWrong?'Alles richtig!':isR?'Recap geschafft!':'Runde geschafft!'}</h2><p>${mins} ${mins===1?'Minute':'Minuten'} · ${msg}</p>${fresh!==undefined?'<p><b>Ein neuer Stein für dein Mosaik!</b></p>':''}<button class="btn go" id="back">Zum Mosaik</button></div>`;
+  $('back').onclick=()=>home(fresh);$('back').focus();
+  if(!anyWrong)confetti();
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d');if(!cx)return;
+  cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10';
+  document.body.appendChild(cv);const dpr=devicePixelRatio||1;let W,H;
+  const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();
+  const C=['#e3a72f','#a8322d','#1f5560','#5fa9b5','#efc56a','#c76b3a','#2f7d4f','#ffffff'];
+  const P=Array.from({length:180},()=>({x:Math.random()*W,y:-20-Math.random()*H*.8,w:6+Math.random()*6,h:8+Math.random()*8,
+    vx:(Math.random()-.5)*2.2,vy:2+Math.random()*3.2,a:Math.random()*6.3,va:(Math.random()-.5)*.25,s:Math.random()*6.3,c:C[Math.floor(Math.random()*C.length)]}));
+  const t0=performance.now();
+  const step=t=>{const el=t-t0;cx.clearRect(0,0,W,H);
+    for(const p of P){p.s+=.05;p.x+=p.vx+Math.sin(p.s)*.8;p.y+=p.vy;p.a+=p.va;
+      cx.save();cx.globalAlpha=el>3500?Math.max(0,1-(el-3500)/1200):1;cx.translate(p.x,p.y);cx.rotate(p.a);cx.scale(1,Math.cos(p.s*1.7));
+      cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+    if(el<4700)requestAnimationFrame(step);else cv.remove()};
+  requestAnimationFrame(step);
+}
+$('quit').onclick=()=>{clearInterval(tick);save();home()};
+
+// ---------- Listen & Sichern ----------
+const sheet=$('sheet'),panel=$('panel');
+const openSheet=h=>{panel.innerHTML=h+'<div class="gap"></div><button class="btn soft" data-close>Schließen</button>';sheet.classList.remove('hide')};
+sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('[data-close]'))sheet.classList.add('hide');
+  const b=e.target.closest('[data-pick]');if(b){sheet.classList.add('hide');start(+b.dataset.pick)}});
+$('openList').onclick=()=>{let h='<h2>Alle Recaps</h2>',wk=0;
+  R.forEach((r,i)=>{if(r.w!==wk){wk=r.w;h+=`<p><b>Woche ${wk}</b></p>`}const d=S.done[i];
+    h+=`<button class="li" data-pick="${i}"><b>${i+1}</b><span>${r.t}</span><em style="color:${d?(d.ok?'var(--ok)':'var(--red)'):'var(--mute)'}">${d?(d.ok?'sitzt':'nochmal'):'offen'}</em></button>`});
+  openSheet(h)};
+$('openSet').onclick=()=>{let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}
+  openSheet(`<h2>Fortschritt sichern</h2><p>Der Fortschritt wird nur auf diesem Gerät gespeichert. Kopiere den Code und heb ihn auf (z. B. in einer Notiz). Auf einem anderen Gerät kannst du ihn unten einfügen.</p><textarea id="code" readonly>${esc(code)}</textarea><button class="btn soft" id="cp">Code kopieren</button><div class="gap"></div><p>Code von einem anderen Gerät einfügen:</p><textarea id="imp" placeholder="Code hier einfügen"></textarea><button class="btn soft" id="ld">Fortschritt laden</button><p id="msg" role="status"></p><div class="gap"></div><button class="link" id="rs">Alles zurücksetzen</button>`);
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('msg').textContent='Kopiert.'}catch(e){$('code').select();$('msg').textContent='Bitte den markierten Code selbst kopieren.'}};
+  $('ld').onclick=()=>{try{const j=JSON.parse(decodeURIComponent(escape(atob($('imp').value.trim()))));if(!j.done)throw 0;S=Object.assign({done:{},again:[],days:[],extra:0},j);S.asked=true;save();sheet.classList.add('hide');home()}catch(e){$('msg').textContent='Der Code passt nicht. Bitte noch einmal kopieren.'}};
+  let armed=false;$('rs').onclick=()=>{if(!armed){armed=true;$('rs').textContent='Wirklich alles löschen? Nochmal tippen.';return}S={done:{},again:[],days:[],extra:0};save();sheet.classList.add('hide');home()};
+};
+
+home();
+}
+</script>
+</body>
+</html>
