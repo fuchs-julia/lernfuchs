@@ -344,8 +344,21 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 .exam em{margin-left:auto;font-style:normal;font-weight:800;color:light-dark(#9a6400,#f3c66a);font-size:15px}
 .exam.add{border-style:dashed}
 .st-next.mu.later{background:transparent;color:light-dark(#9a6400,#f3c66a)!important;border:2px solid currentColor}
-input[type=date]{display:block;width:100%;min-height:56px;font:inherit;font-size:19px;font-weight:700;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:light-dark(#f6f3ee,#171a20);color:var(--ink);-webkit-appearance:none;appearance:none}
-.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.wkd.off{opacity:.6;border-style:dashed}
+.wkd em{font-style:normal;font-size:11px;font-weight:800;color:var(--mute)}.wk .wkd b{font-size:13px}
+.calh{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+.calh b{font-size:17px;font-weight:900}
+.calb{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:24px;font-weight:900;line-height:1}
+.calb:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal i{font-style:normal;text-align:center;font-size:12px;font-weight:900;color:var(--mute);padding:2px 0}
+.cday{min-height:44px;border-radius:12px;border:2px solid transparent;background:var(--card);font-weight:800;font-size:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.cday small{font-size:10px;font-weight:900;color:var(--mute)}
+.cday:disabled{opacity:.3;background:transparent}
+.cday.tod{border-color:var(--line)}
+.cday.sel{background:#c07a0a;color:#fff;border-color:#c07a0a}.cday.sel small{color:#fff}
+.exsel{font-size:17px;margin:12px 0 14px}
 .wkd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:14px;border:2px solid var(--line);background:var(--card);min-height:76px;box-shadow:0 3px 0 var(--line)}
 .wkd b{font-size:14px;font-weight:900}.wkd span{font-size:22px}.wkd small{font-size:11px;font-weight:800;color:var(--mute)}
 .mgo{background:#c07a0a;box-shadow:0 4px 0 light-dark(#8a5600,#7a4d00)}
@@ -796,15 +809,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(
 
 // ---------- Musik · Klasse 3 (Inhalte in faecher/musik-3.js) ----------
 const MU=window.FACH&&window.FACH.mus3;
-const muS=()=>{const m=S.mu||(S.mu={done:{}});if(!m.wk)m.wk=[1,1,1,1,1,1,1];return m},muDone=()=>muS().done;
+const muS=()=>S.mu||(S.mu={done:{}}),muDone=()=>muS().done;
 const PAUSES=['Hüpf 10 Mal wie ein Frosch! 🐸','Renn einmal durchs Zimmer und zurück! 🏃','Mach 10 Hampelmänner! ⭐','Prell 10 Mal einen Ball! ⚽','Streck dich ganz groß – und mach dich ganz klein! 🙆'];
 // Lernzeit pro Wochentag (Index = getDay, 0 = Sonntag): 0 frei, 1 kurz (1 Einheit), 2 viel (2 Einheiten)
-const WKO=[1,2,3,4,5,6,0],WDN=['So','Mo','Di','Mi','Do','Fr','Sa'],WKM=[['💤','frei'],['⏱️','kurz'],['🔥','viel']];
+const WDN=['So','Mo','Di','Mi','Do','Fr','Sa'],WKM=[['💤','frei'],['⏱️','kurz'],['🔥','viel']];
 const pd=x=>{const[y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)},dAdd=(x,n)=>{const t=pd(x);return day(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n))};
 const dDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5),dFmt=x=>pd(x).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
 // Plan bis zur Arbeit: Lerntage nach vorn, Probe-Arbeit auf den letzten Lerntag, freie Tage dazwischen = Wiederholung
 function muPlan(){const m=muS(),t=day();if(!MU||!m.ex||m.ex<=t)return null;
-  const L=MU.lessons,P=L.length-1,d=m.done,days=[];for(let x=t;x<m.ex;x=dAdd(x,1))days.push({d:x,cap:m.wk[pd(x).getDay()],u:[]});
+  const L=MU.lessons,P=L.length-1,d=m.done,days=[];for(let x=t;x<m.ex;x=dAdd(x,1))days.push({d:x,cap:dCap(m,x),u:[]});
   const doneT=L.map((_,i)=>i).filter(i=>d[i]&&d[i].date===t),rest=L.map((_,i)=>i).filter(i=>!d[i]);
   days[0].u.push(...doneT);const free=days.map((x,i)=>i?x.cap:Math.max(0,x.cap-doneT.length)),C=free.reduce((a,b)=>a+b,0);let tight=false;
   if(rest.length){if(C>=rest.length){const pr=rest.includes(P),body=rest.filter(i=>i!==P);let pj=-1;
@@ -837,18 +850,36 @@ function mus(){view('mus');const m=muS(),d=m.done,L=MU.lessons,t=day(),pl=muPlan
   ${nr?`<p class="hint">🔁 Dazu ${nr===1?'1 Tag':nr+' Tage'} Wiederholung vor der Arbeit.</p>`:''}
   <div class="gap"></div><button class="btn soft" data-merk>🗂️ Merk-Karte ansehen</button>
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
-let exW=null;
-const wkBtn=w=>`<button class="wkd" data-wd="${w}" aria-label="${WDN[w]}: ${WKM[exW[w]][1]}"><b>${WDN[w]}</b><span aria-hidden="true">${WKM[exW[w]][0]}</span><small>${WKM[exW[w]][1]}</small></button>`;
-function openExam(){const m=muS();exW=m.wk.slice();
-  openSheet(`<h2>📅 Klassenarbeit</h2><span class="lbl">Wann ist die Arbeit?</span><input type="date" id="exD" min="${dAdd(day(),1)}" value="${m.ex&&m.ex>day()?m.ex:''}">
-  <div class="gap"></div><span class="lbl">Wie viel Zeit hast du an welchem Tag?</span><p class="hint">Tippe auf einen Tag, um ihn zu ändern.</p>
-  <div class="wk" id="wk">${WKO.map(wkBtn).join('')}</div><p class="hint">⏱️ kurz = 1 Lerntag (ca. 10 Min.) · 🔥 viel = 2 Lerntage · 💤 frei</p>
-  <p class="msg" id="exMsg" role="status"></p><button class="btn go mgo" data-exsave>Speichern</button>${m.ex?'<div class="row"><button class="link" data-exdel>Termin löschen</button></div>':''}`)}
-sheet.addEventListener('click',e=>{if(!exW)return;const w=e.target.closest('[data-wd]');
-  if(w){const k=+w.dataset.wd;exW[k]=[1,2,0][exW[k]];w.outerHTML=wkBtn(k);return}
-  if(e.target.closest('[data-exsave]')){const v=$('exD').value;if(!v||v<=day()){$('exMsg').textContent='Bitte ein Datum ab morgen wählen.';return}
-    const m=muS();m.ex=v;m.wk=exW;save();exW=null;sheet.classList.add('hide');mus();return}
-  if(e.target.closest('[data-exdel]')){delete muS().ex;save();exW=null;sheet.classList.add('hide');mus()}});
+// Termin-Blatt: Kalender (deutsch, Mo zuerst) für die Arbeit + Lernzeit für jeden Tag von heute bis zur Arbeit
+let exS=null;
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const dCap=(m,x)=>m.dz&&m.dz[x]!=null?m.dz[x]:m.wk?m.wk[pd(x).getDay()]:1;
+function exHtml(){const t=day(),tm=dAdd(t,1),dw=(pd(t).getDay()+6)%7,st=dAdd(t,exS.off*42-dw),cells=[];
+  for(let i=0;i<42;i++){const x=dAdd(st,i),dd=pd(x),lbl=dd.getDate()===1?`<small>${MON[dd.getMonth()].slice(0,3)}</small>`:'';
+    cells.push(`<button class="cday${x===exS.ex?' sel':''}${x===t?' tod':''}" data-exd="${x}"${x<tm?' disabled':''} aria-label="${dFmt(x)}">${dd.getDate()}${lbl}</button>`)}
+  const a=pd(st),z=pd(dAdd(st,41)),head=a.getMonth()===z.getMonth()?`${MON[a.getMonth()]} ${a.getFullYear()}`:`${MON[a.getMonth()]} – ${MON[z.getMonth()]} ${z.getFullYear()}`;
+  let days='';if(exS.ex){const pre=(pd(t).getDay()+6)%7;days='<span></span>'.repeat(pre);
+    for(let x=t;x<exS.ex;x=dAdd(x,1)){const v=exS.dz[x],dd=pd(x);days+=`<button class="wkd${v===0?' off':''}" data-dz="${x}" aria-label="${dFmt(x)}: ${WKM[v][1]}"><b>${x===t?'heute':WDN[dd.getDay()]}</b><em>${dd.getDate()}.${dd.getMonth()+1}.</em><span aria-hidden="true">${WKM[v][0]}</span><small>${WKM[v][1]}</small></button>`}}
+  return `<h2>📅 Klassenarbeit</h2><span class="lbl">Wann ist die Arbeit?</span>
+  <div class="calh"><button class="calb" data-exo="-1"${exS.off?'':' disabled'} aria-label="Früher">‹</button><b>${head}</b><button class="calb" data-exo="1" aria-label="Später">›</button></div>
+  <div class="cal">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<i>${w}</i>`).join('')}${cells.join('')}</div>
+  ${exS.ex?`<p class="exsel">📝 Arbeit am <b>${pd(exS.ex).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</b></p>
+  <span class="lbl">Wie viel Zeit hast du an welchem Tag?</span><p class="hint">Tippe auf einen Tag, um ihn zu ändern.</p>
+  <div class="wk">${days}</div><p class="hint">⏱️ kurz = 1 Lerntag (ca. 10 Min.) · 🔥 viel = 2 Lerntage · 💤 frei</p>
+  <button class="btn go mgo" data-exsave>Speichern</button>`:'<p class="hint">Tippe im Kalender auf den Tag der Arbeit.</p>'}
+  ${muS().ex?'<div class="row"><button class="link" data-exdel>Termin löschen</button></div>':''}`}
+function exFill(){for(let x=day();exS.ex&&x<exS.ex;x=dAdd(x,1))if(exS.dz[x]==null)exS.dz[x]=dCap(muS(),x)}
+function openExam(){const m=muS(),t=day();exS={ex:m.ex&&m.ex>t?m.ex:'',dz:{...(m.dz||{})},off:0};
+  if(exS.ex)exS.off=Math.max(0,Math.floor((dDiff(dAdd(t,-((pd(t).getDay()+6)%7)),exS.ex))/42));exFill();openSheet(exHtml())}
+const exRe=()=>{const y=panel.scrollTop;openSheet(exHtml());panel.scrollTop=y};
+sheet.addEventListener('click',e=>{if(!exS)return;let b;
+  if(b=e.target.closest('[data-exd]')){exS.ex=b.dataset.exd;exFill();return exRe()}
+  if(b=e.target.closest('[data-exo]')){exS.off=Math.max(0,exS.off+ +b.dataset.exo);return exRe()}
+  if(b=e.target.closest('[data-dz]')){const x=b.dataset.dz;exS.dz[x]=[1,2,0][exS.dz[x]];return exRe()}
+  if(e.target.closest('[data-exsave]')){const m=muS(),t=day();m.ex=exS.ex;m.dz={};for(const x in exS.dz)if(x>=t&&x<exS.ex)m.dz[x]=exS.dz[x];
+    save();exS=null;sheet.classList.add('hide');mus();return}
+  if(e.target.closest('[data-exdel]')){delete muS().ex;save();exS=null;sheet.classList.add('hide');mus();return}
+  if(e.target===sheet||e.target.closest('[data-close]'))exS=null});
 $('musBody').addEventListener('click',e=>{actTask(e);const b=e.target.closest('[data-ml]');if(b)mStart(+b.dataset.ml);
   if(e.target.closest('[data-exam]'))openExam();
   if(e.target.closest('[data-merk]'))openSheet(`<div class="mtxt">${MU.merk}</div>`);
