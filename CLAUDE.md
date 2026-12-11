@@ -1,0 +1,33 @@
+# Lernfuchs – Projektbeschreibung für Claude
+
+Lern-App (Web-App für den iPhone-Home-Bildschirm) für eine Schülerin der 7. Klasse, Gymnasium, Latein im 2. Lernjahr.
+Läuft über GitHub Pages: https://fuchs-julia.github.io/lernfuchs/ (Deploy aus `main`, Ordner `/`).
+
+Dieses Repository ist **öffentlich**. Keine Namen, keine Gesundheits- oder sonstigen persönlichen Angaben über das Kind oder die Familie in Dateien, Commits oder Beschreibungen schreiben.
+
+## Zusammenarbeit
+- Die Besitzerin des Projekts schreibt Deutsch → immer auf Deutsch antworten.
+- Schritt für Schritt arbeiten: keine langen Antworten mit vielen Optionen, immer nur eine Sache zum Ausprobieren.
+- Änderungen auf einem eigenen Branch machen; nach `main` erst nach ihrem Okay (`main` ist sofort live auf dem iPhone).
+
+## Aufbau
+- Alles steckt in **einer Datei**: `index.html` (HTML, CSS, JS, Inhalte). Kein Build-Schritt.
+- `manifest.json`, `apple-touch-icon.png`, `icon-512.png`: Home-Bildschirm-App (Name „Lernfuchs“, Fuchs-Symbol).
+- Zwei Bereiche:
+  - **Recaps** (`const R=[…]`): 20 Grammatik-Recaps aus dem Lernplan, je Merk-Karte (`m`), „Aus dem Kopf“-Tabellen (`f`), Zuordnungsfragen (`z`) und Übungen (`i`, `M()` = Auswahl, erste Option richtig; `T()` = Eingabe). Ein Recap pro Tag, Fehler kommen in den Nochmal-Stapel, Wochenende = Nochmal-Runde, Mosaik mit 20 Steinen als Belohnung.
+  - **Satz-Detektiv** (`const D=[…]`): Sätze analysieren in 3 Schritten (Prädikat + Person/Tempus → Satzglieder färben → deutschen Satz aus Bausteinen bauen). Deutsche Reihenfolge gilt als richtig, wenn das Verb (Baustein mit `1`) an 2. Stelle steht. Wort-Lupe kostet keine Sterne.
+- Fortschritt in `localStorage`, Schlüssel `latein-recaps-v1`. **Schlüssel und IDs nicht ändern** (Recap-Nummern, Aufgaben-Reihenfolge, Satz-Nummern), sonst geht der Fortschritt verloren oder zeigt auf falsche Aufgaben. Neue Aufgaben nur hinten anhängen.
+- Konfetti bei fehlerfreier Runde / 3 Sternen; „Wo bist du stehen geblieben?“ beim ersten Start; Sicherungs-Code unter „Fortschritt sichern“.
+
+## Inhalte
+- Quelle: Grammatik-Übersicht und Lernplan aus dem Lateinbuch, **Stand Lektion 9** (Präsens, Imperfekt, Perfekt; a-, o-, 3. Deklination; Adjektive/KNG; Personalpronomen; is, ea, id; Satzglieder; Ablativ/Akkusativ als Adverbiale; Präpositionen; AcI; Gliedsätze). Nichts verwenden, was später im Buch kommt (z. B. Partizipien, suus).
+- Satz-Detektiv-Sätze stammen aus den Beispielsätzen der Grammatik-Übersicht.
+- Jede Form und jede Lösung gegen die Quelle prüfen. Regeln auf Merk-Karten nicht so verkürzen, dass sie missverständlich werden (Beispiel: „Endungen gleich“ → Stamm + Endung zeigen).
+
+## Gestaltung (wichtig)
+- Kurze Einheiten (Recap ca. 5–10 Minuten), wenig Text, immer nur **eine Aufgabe pro Bildschirm**, große Knöpfe (min. 44 px), sofortige Rückmeldung, sichtbarer Fortschritt, Belohnung.
+- Farben: Pompeji-Rot, Petrol, Ocker; Titel in Cinzel, Text in Nunito. Hell- und Dunkelmodus.
+- `prefers-reduced-motion` respektieren.
+
+## Testen
+Vor jedem Commit: Skript-Syntax prüfen und im Headless-Browser (iPhone-Größe 390×844) durchklicken, ohne Konsolenfehler.
