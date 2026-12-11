@@ -108,7 +108,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
   <nav class="rail" aria-label="Fächer">
     <button class="logo" id="hubLogo" aria-label="Lernfuchs Startseite">🦊<b>Lernfuchs</b></button>
     <button class="subj on" id="subLat"><span class="ic">🏛️</span>Latein</button>
-    <button class="subj on mu" id="subMus"><span class="ic">🎺</span>Musik</button>
+    <span id="subKa" style="display:contents"></span>
     <div class="subj soon" aria-label="Weitere Fächer kommen bald"><span class="ic">＋</span>Bald</div>
   </nav>
   <main class="hmain" id="hubMain"></main>
@@ -344,6 +344,8 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 .stairs span{display:block;border-radius:12px;padding:8px 12px;font-weight:900;background:color-mix(in srgb,var(--ochre) 16%,var(--card))}
 .stairs span:nth-child(2){margin-left:12%}.stairs span:nth-child(3){margin-left:24%}.stairs span:nth-child(4){margin-left:36%}
 .stairs i{font-style:normal;font-weight:700;color:var(--mute);font-size:14px;margin-left:6px}
+.stairs.pyr span{margin-left:auto!important;margin-right:auto;text-align:center}.stairs.pyr span:nth-child(1){width:40%}.stairs.pyr span:nth-child(2){width:55%}.stairs.pyr span:nth-child(3){width:70%}.stairs.pyr span:nth-child(4){width:85%}.stairs.pyr span:nth-child(5){width:100%}.stairs.pyr i{display:block;margin:0}
+.why{font-size:16px;line-height:1.45;color:var(--mute);border-left:4px solid var(--teal);padding:2px 0 2px 10px;margin:0 0 12px}.why i{font-size:14px}
 .pz{text-align:center}.pz .mic{font-size:80px}
 .ord{display:flex;align-items:center;gap:12px}
 .onum{width:32px;height:32px;flex:none;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:900}
@@ -437,6 +439,7 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 .goal.hit b,.goal.hit span{color:#fff}
 </style>
 <script src="faecher/musik-3-blechblaeser.js?v=1"></script>
+<script src="faecher/geschichte-7-aegypten.js?v=1"></script>
 <script>
 {
 // ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
@@ -819,9 +822,9 @@ function lat(){view('lat');const nr=Object.keys(S.done).length,nd=Object.keys(S.
   <button class="tile teal" data-nav="dhome"><span class="bg" aria-hidden="true">🔍</span><h2>Satz-Detektiv</h2><p>Sätze knacken und übersetzen</p><div class="tbar"><i style="width:${nd/D.length*100}%"></i></div><div class="tfoot"><span>${nd} von ${D.length} Sätzen gelöst</span><span class="tpill">★ ${st}</span></div></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const n=b.dataset.nav;n==='hub'?goHome():n==='back'?backPage():openPage(n)});
 
-// ---------- Musik · Klasse 3 (Inhalte in faecher/musik-3.js) ----------
+// ---------- Fächer mit Klassenarbeiten (Inhalte in faecher/<fach>-<klasse>-<thema>.js) ----------
 // Fächer mit Klassenarbeiten (Fach + Klasse = Schlüssel im Profil). Jede Klassenarbeit liegt in faecher/<…>.js (window.KA).
-const FAECHER={mus3:{name:'Musik',kl:3,ic:'🎺'}};
+const FAECHER={mus3:{name:'Musik',kl:3,ic:'🎺'},ges7:{name:'Geschichte',kl:7,ic:'🏺'}};
 const KAS=window.KA||[];
 let MU=null;const useKA=id=>(MU=KAS.find(k=>k.id===id)||null),kasOf=f=>KAS.filter(k=>k.fach===f);
 const kaFaecher=()=>((prof()&&prof().sub)||[]).filter(f=>FAECHER[f]&&kasOf(f).length);
@@ -860,7 +863,7 @@ const kp=()=>`${FAECHER[MU.fach].name} · ${MU.name}`;
 function muTasks(){if(!MU)return[];const m=muS(),d=m.done,L=MU.lessons,t=day(),A='k|'+MU.id,P=kp()+' · ';
   if(m.ex&&m.ex<t)return[];const pl=muPlan();
   if(m.ex===t)return[{c:'gold',ic:'🍀',k:kp(),t:'Heute ist die Arbeit!',m:'Viel Erfolg – du hast gut gelernt.',dn:1,a:A}];
-  const one=(i,k)=>d[i]&&d[i].date===t?{c:'gold',ic:L[i].ic,k,t:L[i].t,m:'Geschafft! '+'★'.repeat(d[i].st),dn:1,a:A}:{c:'gold',ic:L[i].ic,k,t:L[i].t,m:(pl&&pl.late.includes(i)?'⏰ nachholen · ':'')+(L[i].probe?'wie in der Klassenarbeit':'ca. 10 Minuten'),a:A+'|'+i};
+  const one=(i,k)=>d[i]&&d[i].date===t?{c:'gold',ic:L[i].ic,k,t:L[i].t,m:'Geschafft! '+'★'.repeat(d[i].st),dn:1,a:A}:{c:'gold',ic:L[i].ic,k,t:L[i].t,m:(pl&&pl.late.includes(i)?'⏰ nachholen · ':'')+(L[i].probe?'wie in der Klassenarbeit':L[i].min||MU.min||'ca. 10 Minuten'),a:A+'|'+i};
   if(pl){const k=P+(pl.left===1?'Arbeit morgen':`noch ${pl.left} Tage`),u=pl.today;
     if(!u.length)return[{c:'gold',ic:'💤',k,t:'Heute frei',m:'Morgen geht es weiter.',dn:1,a:A}];
     return u.map(i=>i==='r'?(m.rv===t?{c:'gold',ic:'🔁',k,t:'Wiederholung',m:'Geschafft!',dn:1,a:A}:{c:'gold',ic:'🔁',k,t:'Wiederholung',m:'8 Fragen · ca. 5 Minuten',a:A+'|r'}):one(i,k))}
@@ -987,7 +990,7 @@ const taskHtml=x=>`<button class="task t-${x.c}${x.dn?' dn':''}" data-act="${x.a
 function hub(){
   if(!P)return pfForm('first');
   view('start');const q=prof(),T=allTasks();
-  $('subLat').classList.toggle('hide',!hasSub('lat'));$('subMus').classList.toggle('hide',!kaFaecher().some(f=>FAECHER[f].name==='Musik'));
+  $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
   const n=T.filter(x=>x.dn).length,st=streak(),d=new Date();
   if(!T.length){$('hubMain').innerHTML=`<section class="hero"><button class="hav" id="pSw" aria-label="Profil wechseln">${q.av}</button><h1>Hallo, ${esc(q.name)}! 👋</h1><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p><p style="margin:0;font-weight:700">Schön, dass du da bist!</p></section>
     <h2 class="hh">Heute dran</h2><div class="empty">${(q.sub||[]).length?'<b>🎉</b>Heute ist nichts dran.<br>Genieß den freien Tag!':'<b>🚀</b>Deine Fächer kommen bald.<br>Dann steht hier jeden Tag, was dran ist.'}</div>`;scrollTo(0,0);return}
@@ -1002,7 +1005,7 @@ function actTask(e){const b=e.target.closest('[data-act]');if(!b)return;const a=
   if(a==='lat')openPage('home');else if(a==='again')start('again');else if(a==='det')openPage('dhome');else if(a[0]==='r')start(+a.slice(1));else if(a[0]==='s')dStart(+a.slice(1))}
 $('hubMain').addEventListener('click',actTask);$('latBody').addEventListener('click',actTask);
 const AVS=['🦊','🐼','🦁','🐯','🐸','🦉','🐙','🦄','🐲','🐬','🐨','🐧','🚀','⚽','🎨','🎸'];
-const SUBS=[['lat','🏛️','Latein · Klasse 7'],['mus3','🎺','Musik · Klasse 3']];
+const SUBS=[['lat','🏛️','Latein · Klasse 7'],['mus3','🎺','Musik · Klasse 3'],['ges7','🏺','Geschichte · Klasse 7']];
 let pfS=null;
 function pfForm(mode,id){view('pf');const q=id?P.list.find(x=>x.id===id):null;
   if(!pfS||pfS.mode!==mode||pfS.id!==id)pfS={mode,id,name:q?q.name:'',av:q?q.av:'🦊',sub:q?q.sub.slice():mode==='first'?['lat']:[]};
@@ -1038,7 +1041,7 @@ sheet.addEventListener('click',e=>{
   const r=e.target.closest('[data-prof]');if(r){sheet.classList.add('hide');if(r.dataset.prof!==prof().id){P.cur=r.dataset.prof;savP();location.reload()}return}
   if(e.target.closest('[data-padd]')){sheet.classList.add('hide');pfS=null;pfArmed=false;pfForm('new')}
   if(e.target.closest('[data-pedit]')){sheet.classList.add('hide');pfS=null;pfArmed=false;pfForm('edit',prof().id)}});
-$('subMus').onclick=()=>{const f=kaFaecher().find(f=>FAECHER[f].name==='Musik');STACK=['start'];openPage('fach:'+f)};
+$('subKa').onclick=e=>{const b=e.target.closest('[data-fach]');if(!b)return;STACK=['start'];openPage('fach:'+b.dataset.fach)};
 $('subLat').onclick=()=>{STACK=['start'];openPage('lat')};$('hubLogo').onclick=goHome;
 
 hub();
