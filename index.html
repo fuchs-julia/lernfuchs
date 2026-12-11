@@ -280,13 +280,77 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 .merke{border-left:4px solid var(--teal);padding:10px 14px;background:color-mix(in srgb,var(--teal) 8%,var(--card));border-radius:0 12px 12px 0;margin:12px 0 16px}
 </style>
 <main class="wrap hide" id="det">
-  <div class="bar"><button class="x" id="dQuit" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="steps" id="dSteps"></div></div>
+  <div class="bar"><button class="x" id="dQuit" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="steps" id="dSteps"></div><span class="goalc" id="dGoal"></span></div>
   <div class="card grid"><div id="dLat"></div><button class="lupeb" id="dLupe" aria-pressed="false">🔍 Lupe</button><div id="dInfo"></div></div>
   <div class="card" id="dTask" aria-live="polite"></div>
 </main>
 
 <div class="sheet hide" id="sheet"><div class="panel" id="panel"></div></div>
 
+<style>
+/* ---------- Frische Übungs-Optik ---------- */
+#run,#det{padding-bottom:260px}
+.bar{margin-bottom:20px}
+.prog{height:16px;background:light-dark(#ece7dd,#2a2f37)}
+.prog i{background:linear-gradient(90deg,#f3c14a,#e8743f);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.prog i::after{content:"";display:block;height:4px;margin:3px 8px 0;border-radius:99px;background:rgba(255,255,255,.45)}
+.time,.goalc{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:14px;font-weight:900;color:var(--mute);white-space:nowrap}
+.goalc.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.card{border:1px solid light-dark(transparent,var(--line));border-radius:26px;padding:22px 20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 30px -16px rgba(0,0,0,.28)}
+.tag{font-size:13px;font-weight:900;letter-spacing:.02em;border-radius:99px;padding:5px 12px;margin-bottom:12px;background:linear-gradient(135deg,#3b98a5,#1f5560)}
+.tag.again{background:linear-gradient(135deg,#e8743f,#a8322d)}
+.card h2{font-size:27px}
+.q{font-size:22px;font-weight:900;line-height:1.3}
+.rule{background:color-mix(in srgb,var(--ochre) 16%,var(--card));border-left:5px solid var(--ochre);border-radius:14px;padding:12px 14px;font-size:17px}
+.card table:not(.fill){border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.card table:not(.fill) th{background:color-mix(in srgb,var(--teal) 12%,var(--card));color:var(--teal);padding:9px 10px}
+.card table:not(.fill) td{padding:9px 10px}
+.card table:not(.fill) tr:last-child td{border-bottom:0}
+.card table:not(.fill) tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--line) 35%,transparent)}
+.opts{gap:12px}
+.opt{min-height:60px;border-radius:18px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);padding:14px 18px;font-size:18px;transition:transform .08s,box-shadow .08s}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 4px 0 light-dark(#1f5c38,#2f8a57)}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 4px 0 light-dark(#7d2420,#b4504a);animation:shake .4s}
+.opt.right::after{content:" ✓"}.opt.wrong::after{content:" ✗"}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+input[type=text]{min-height:60px;border-radius:16px;font-size:21px;background:light-dark(#f6f3ee,#171a20)}
+input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4px color-mix(in srgb,var(--ochre) 30%,transparent)}
+.fill input[type=text]{min-height:46px;font-size:16px;border-radius:12px}
+.btn.soft{box-shadow:0 4px 0 var(--line)}
+.btn.soft:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+/* Rückmeldung als Feld von unten */
+#fb:has(.fb){position:fixed;left:0;right:0;bottom:0;z-index:4;padding:18px max(4vw,16px) calc(18px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;box-shadow:0 -10px 30px -12px rgba(0,0,0,.3);animation:up .25s ease-out}
+#fb>*{max-width:528px;margin-left:auto;margin-right:auto}
+#fb:has(.fb.ok){background:light-dark(#dcf2e3,#15301f)}
+#fb:has(.fb.no){background:light-dark(#fbe3e1,#3a1a19)}
+#fb .fb{background:none;padding:0 2px;margin-bottom:14px;font-size:22px;font-weight:900}
+#fb .fb.ok::before{content:"🎉 "}#fb .fb.no::before{content:"💡 "}
+#fb .fb span{font-size:17px}
+#fb:has(.fb.ok) .btn.go{background:var(--ok);box-shadow:0 4px 0 light-dark(#1f5c38,#2f8a57)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.fb{border-radius:16px}
+/* Satz-Detektiv */
+.steps{display:flex;gap:6px;flex:1;justify-content:stretch}
+.steps i{flex:1;height:16px;border-radius:99px;background:light-dark(#ece7dd,#2a2f37)}
+.steps i.on{background:linear-gradient(90deg,#3b98a5 50%,light-dark(#ece7dd,#2a2f37) 50%)}
+.steps i.dn{background:linear-gradient(90deg,#3b98a5,#1f5560)}
+.grid{background-image:radial-gradient(color-mix(in srgb,var(--line) 90%,transparent) 1.2px,transparent 1.3px);background-size:18px 18px}
+.lw{border-radius:16px;box-shadow:0 4px 0 var(--line);min-height:62px;padding:8px 16px 5px;transition:transform .08s}
+.lw:active{transform:translateY(3px)}
+.lupeb{border-radius:99px;padding:8px 16px}
+.ch,.pal,.de,.hidb{border-radius:14px;box-shadow:0 3px 0 var(--line)}
+.ch.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ch.wrong{background:var(--bad);color:#fff;border-color:var(--bad);animation:shake .4s}
+.build{border-radius:18px;background:light-dark(#f6f3ee,#171a20)}
+.bigst{font-size:40px;letter-spacing:4px}
+.goal{border-radius:20px;padding:14px 16px;margin:0 0 14px;background:color-mix(in srgb,var(--teal) 12%,var(--card));border:1px solid color-mix(in srgb,var(--teal) 30%,transparent)}
+.goal b{display:block;font-size:18px;font-weight:900;color:var(--teal)}
+.goal span{display:block;color:var(--mute);font-size:15px}
+.goal .dots{display:flex;gap:6px;margin:8px 0 6px}.goal .dots i{width:28px;height:10px;border-radius:99px;background:var(--line)}.goal .dots i.on{background:var(--teal)}
+.goal.hit{background:linear-gradient(135deg,#3fae6c,#21894a);border:0;animation:pop .6s both}
+.goal.hit b,.goal.hit span{color:#fff}
+</style>
 <script>
 {
 // ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
@@ -445,11 +509,11 @@ function show(){
   bar();if(qi>=Q.length)return finish();
   const x=Q[qi],st=$('stage');
   if(x.card!==undefined){const r=R[x.card],m=r.m;
-    st.innerHTML=`<div class="card"><span class="tag">Merk-Karte · Übersicht ${r.s}</span><h2>${r.t}</h2><p class="rule">${m.r}</p><table><thead><tr>${m.h.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${m.tb.map(rw=>`<tr>${rw.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><button class="btn go" id="nx">Verstanden – zu den Übungen</button>`;
+    st.innerHTML=`<div class="card"><span class="tag">📌 Merk-Karte · S. ${r.s.replace(/^S\. ?/,'')}</span><h2>${r.t}</h2><p class="rule">${m.r}</p><table><thead><tr>${m.h.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${m.tb.map(rw=>`<tr>${rw.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><button class="btn go" id="nx">Verstanden – zu den Übungen</button>`;
     $('nx').onclick=()=>{qi++;show()};$('nx').focus();return}
-  const{r,it,fill}=item(x.k);const tag=x.again?`<span class="tag again">Nochmal · Training ${r+1}</span>`:x.retry?`<span class="tag again">Zweiter Versuch</span>`:`<span class="tag">Aufgabe</span>`;
+  const{r,it,fill}=item(x.k);const tag=x.again?`<span class="tag again">↻ Nochmal · Training ${r+1}</span>`:x.retry?`<span class="tag again">↻ Zweiter Versuch</span>`:`<span class="tag">✏️ Aufgabe</span>`;
   if(fill){const m=fill.m,c=fill.c,two=m.tb.some(rw=>/·/.test(rw[c]));
-    st.innerHTML=`<div class="card">${x.again||x.retry?tag:'<span class="tag">Aus dem Kopf</span>'}<p class="q">${fill.pr}</p><form id="f"><table class="fill"><thead><tr>${m.h.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${m.tb.map((rw,ri)=>`<tr>${rw.map((t,ci)=>ci===c?`<td><input type="text" data-r="${ri}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(strip(rw[0]))}"><div class="sol"></div></td>`:`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="hint">Längenstriche (ā, ō …) und Bindestriche musst du nicht tippen.${two?' Wo zwei Formen hingehören, schreib beide hintereinander.':''}</p><button class="btn go" type="submit">Prüfen</button></form></div><div id="fb"></div>`;
+    st.innerHTML=`<div class="card">${x.again||x.retry?tag:`<span class="tag">🧠 Aus dem Kopf</span>`}<p class="q">${fill.pr}</p><form id="f"><table class="fill"><thead><tr>${m.h.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${m.tb.map((rw,ri)=>`<tr>${rw.map((t,ci)=>ci===c?`<td><input type="text" data-r="${ri}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(strip(rw[0]))}"><div class="sol"></div></td>`:`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="hint">Längenstriche (ā, ō …) und Bindestriche musst du nicht tippen.${two?' Wo zwei Formen hingehören, schreib beide hintereinander.':''}</p><button class="btn go" type="submit">Prüfen</button></form></div><div id="fb"></div>`;
     const ins=[...st.querySelectorAll('input')];setTimeout(()=>ins[0].focus(),50);
     $('f').onsubmit=e=>{e.preventDefault();let all=true;
       ins.forEach(inp=>{const want=m.tb[+inp.dataset.r][c],ok=key(inp.value)===key(want);inp.disabled=true;inp.classList.add(ok?'ok':'bad');
@@ -571,12 +635,13 @@ const D=[
 if(!S.det)S.det={};
 const hidSubj=s=>!s.w.some(w=>w[1]==='S');
 let ds=null,lupe=false;
+const GOAL=3,detToday=()=>S.dt&&S.dt.d===day()?S.dt.n:0;
 const nextSent=()=>{for(let i=0;i<D.length;i++)if(!S.det[i])return i;return -1};
 const starSum=()=>Object.values(S.det).reduce((a,b)=>a+b,0);
 function dStart(i){
   const s=D[i];let bank;const ids=s.ch.map((_,k)=>k);
   do{bank=shuf(ids)}while(bank.length>1&&dOk(s,bank));
-  ds={i,step:1,sel:new Set(),pOk:false,pers:null,persOk:false,paint:{},hid:false,role:'S',built:[],bank,err:0,bad:new Set(),fb:null,t0:Date.now()};
+  ds={goal:false,i,step:1,sel:new Set(),pOk:false,pers:null,persOk:false,paint:{},hid:false,role:'S',built:[],bank,err:0,bad:new Set(),fb:null,t0:Date.now()};
   lupe=false;$('dLupe').classList.remove('on');$('dInfo').innerHTML='';
   view('det');dRender();
 }
@@ -584,26 +649,29 @@ function dOk(s,order){if(order.length<s.ch.length)return false;
   if(order.length===2)return s.ch[order[1]][2]===1; // „sie lachen“ / „der Sklave lacht“
   return s.ch[order[1]][2]===1}  // deutsch: Verb an 2. Stelle
 function dRender(){dBar();dWords();dTask()}
-function dBar(){$('dSteps').innerHTML=['1 Prädikat','2 Färben','3 Deutsch'].map((t,k)=>`<span class="${k+1<ds.step?'dn':k+1===ds.step?'on':''}">${t}</span>`).join('')}
+function dBar(){$('dSteps').innerHTML=[1,2,3].map(k=>`<i class="${k<ds.step?'dn':k===ds.step?'on':''}"></i>`).join('');$('dSteps').setAttribute('aria-label',`Schritt ${Math.min(ds.step,3)} von 3`);
+  const g=detToday();$('dGoal').textContent=`🎯 ${Math.min(g,GOAL)}/${GOAL}`;$('dGoal').classList.toggle('ok',g>=GOAL);$('dGoal').setAttribute('aria-label',`Tagesziel: ${g} von ${GOAL} Sätzen`)}
 function dWords(){const s=D[ds.i];$('dLat').className=lupe?'lupe-on':'';
   $('dLat').innerHTML=s.w.map((w,k)=>{let r='';
     if(ds.step===1){if(ds.sel.has(k))r='P'}else if(w[1]==='P')r='P';else if(ds.step>=3)r=w[1];else r=ds.paint[k]||'';
     return `<button class="lw${r?' r-'+r:''}${ds.bad.has(k)?' bad':''}" data-w="${k}">${w[0]}<i>${r}</i></button>`}).join('')}
+const goalBox=()=>{const g=detToday();if(ds.goal)return `<div class="goal hit"><b>🎯 Ziel für heute erreicht!</b><span>${GOAL} Sätze geknackt – super Detektivarbeit!</span></div>`;
+  if(g<GOAL)return `<div class="goal"><b>🎯 Heute ${g} von ${GOAL} Sätzen</b><span class="dots">${Array.from({length:GOAL},(_,k)=>`<i class="${k<g?'on':''}"></i>`).join('')}</span><span>Noch ${GOAL-g} bis zum Tagesziel.</span></div>`;return ''};
 const dfb=()=>ds.fb?`<div class="fb ${ds.fb[0]}">${ds.fb[1]}</div>`:'';
 function dTask(){const s=D[ds.i];let h='';
-  if(ds.step===1&&!ds.pOk){h=`<span class="tag">Schritt 1</span><p class="q">Tippe das Prädikat an.</p><p class="hint">Das Verb steht meist am Ende. Bei <i>esse</i> gehört das Prädikatsnomen dazu.</p><button class="btn go" data-d="c1">Prüfen</button>${dfb()}`}
-  else if(ds.step===1&&!ds.persOk){h=`<span class="tag">Schritt 1</span><p class="q">Welche Person?</p><div class="chs">${Object.entries(PERS).map(([k,v])=>`<button class="ch" data-pers="${k}">${v}</button>`).join('')}</div>${dfb()}`}
-  else if(ds.step===1){h=`<span class="tag">Schritt 1</span><p class="q">Welches Tempus?</p><div class="chs">${['Präsens','Imperfekt','Perfekt'].map(t=>`<button class="ch" data-temp="${t}">${t}</button>`).join('')}</div>${dfb()}`}
-  else if(ds.step===2){h=`<span class="tag">Schritt 2</span><p class="q">Färbe die Satzglieder.</p><p class="hint">Farbe wählen, dann Wörter antippen. Was zusammengehört (KNG, Präposition + Nomen, Genitiv), bekommt dieselbe Farbe.</p>
+  if(ds.step===1&&!ds.pOk){h=`<span class="tag">🔎 Schritt 1 · Prädikat</span><p class="q">Tippe das Prädikat an.</p><p class="hint">Das Verb steht meist am Ende. Bei <i>esse</i> gehört das Prädikatsnomen dazu.</p><button class="btn go" data-d="c1">Prüfen</button>${dfb()}`}
+  else if(ds.step===1&&!ds.persOk){h=`<span class="tag">🔎 Schritt 1 · Person</span><p class="q">Welche Person?</p><div class="chs">${Object.entries(PERS).map(([k,v])=>`<button class="ch" data-pers="${k}">${v}</button>`).join('')}</div>${dfb()}`}
+  else if(ds.step===1){h=`<span class="tag">🔎 Schritt 1 · Tempus</span><p class="q">Welches Tempus?</p><div class="chs">${['Präsens','Imperfekt','Perfekt'].map(t=>`<button class="ch" data-temp="${t}">${t}</button>`).join('')}</div>${dfb()}`}
+  else if(ds.step===2){h=`<span class="tag">🎨 Schritt 2 · Färben</span><p class="q">Färbe die Satzglieder.</p><p class="hint">Farbe wählen, dann Wörter antippen. Was zusammengehört (KNG, Präposition + Nomen, Genitiv), bekommt dieselbe Farbe.</p>
     <div class="chs">${['S','AO','DO','AD','X'].map(r=>`<button class="pal r-${r}${ds.role===r?' on':''}" data-r="${r}">${r==='X'?'Radierer':RN[r]}</button>`).join('')}</div>
     <div class="chs"><button class="hidb${ds.hid?' on':''}" data-d="hid" aria-pressed="${ds.hid}">${ds.hid?'✓ ':''}Das Subjekt steckt im Prädikat</button></div><button class="btn go" data-d="c2">Prüfen</button>${dfb()}`}
   else if(ds.step===3){const chip=(k,c,a)=>`<button class="de r-${s.ch[k][1]}${c}" data-${a}="${k}">${s.ch[k][0]}</button>`;
-    h=`<span class="tag">Schritt 3</span><p class="q">Bau den deutschen Satz.</p><p class="hint">Die Satzglieder sind schon übersetzt.${hidSubj(s)?' Das versteckte Subjekt ist jetzt auch dabei.':''}</p>
+    h=`<span class="tag">🧩 Schritt 3 · Deutsch</span><p class="q">Bau den deutschen Satz.</p><p class="hint">Die Satzglieder sind schon übersetzt.${hidSubj(s)?' Das versteckte Subjekt ist jetzt auch dabei.':''}</p>
     <div class="build">${ds.built.map(k=>chip(k,'','u')).join('')}</div><div class="chs">${ds.bank.map(k=>chip(k,ds.built.includes(k)?' used':'','b')).join('')}</div>
     <button class="btn go" data-d="c3">Prüfen</button><div class="gap"></div><button class="btn soft" data-d="clr">Neu anfangen</button>${dfb()}`}
   else{const n=ds.err===0?3:ds.err<=2?2:1,t=ds.built.map(k=>s.ch[k][0]).join(' ');
-    h=`<div class="done" style="padding-top:0"><h2 class="rom">${n===3?'Fall gelöst!':'Geschafft!'}</h2><p class="solx">${t.charAt(0).toUpperCase()+t.slice(1)}.</p><div class="stars" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div></div>
-    <div class="merke"><b>Merke:</b> ${s.note}</div><button class="btn go" data-d="next">${nextSent()<0?'Fertig':'Nächster Satz'}</button><div class="gap"></div><button class="btn soft" data-d="home">Pause – zurück</button>`}
+    h=`<div class="done" style="padding-top:0"><h2 class="rom">${n===3?'Fall gelöst!':'Geschafft!'}</h2><p class="solx">${t.charAt(0).toUpperCase()+t.slice(1)}.</p><div class="stars bigst" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(3-n)}</span></div></div>
+    ${goalBox()}<div class="merke"><b>Merke:</b> ${s.note}</div><button class="btn go" data-d="next">${nextSent()<0?'Fertig':detToday()>=GOAL?'Weiter üben':'Nächster Satz'}</button><div class="gap"></div><button class="btn soft" data-d="home">${detToday()>=GOAL?'Fertig für heute':'Pause – zurück'}</button>`}
   $('dTask').innerHTML=h}
 function dInfo(k){const w=D[ds.i].w[k];$('dInfo').innerHTML=`<b>${w[0]}</b>${w[2]}`}
 function dAct(a){const s=D[ds.i];ds.bad=new Set();
@@ -620,8 +688,9 @@ function dAct(a){const s=D[ds.i];ds.bad=new Set();
       if(ds.bad.size||hw){ds.err++;ds.fb=['no',(ds.bad.size?`${ds.bad.size} ${ds.bad.size>1?'Wörter haben':'Wort hat'} die falsche Farbe (gestrichelt). Die Lupe hilft. `:'')+(hw?(hidSubj(s)?'Steht wirklich ein Subjekt im Nominativ da?':'Es gibt ein Subjekt im Satz.'):'')]}
       else{ds.step=3;ds.fb=null}}}
   else if(a==='c3'){if(ds.built.length<s.ch.length)ds.fb=['no','Benutze alle Bausteine.'];
-    else if(dOk(s,ds.built)){ds.step=4;ds.fb=null;const n=ds.err===0?3:ds.err<=2?2:1;S.det[ds.i]=Math.max(S.det[ds.i]||0,n);S.dd=day();
-      if(!S.days.includes(day()))S.days.push(day());save();if(n===3)confetti()}
+    else if(dOk(s,ds.built)){ds.step=4;ds.fb=null;const n=ds.err===0?3:ds.err<=2?2:1;S.det[ds.i]=Math.max(S.det[ds.i]||0,n);
+      if(detToday()===0)S.dt={d:day(),n:0};S.dt.n++;ds.goal=S.dt.n===GOAL;
+      if(!S.days.includes(day()))S.days.push(day());save();if(n===3||ds.goal)confetti()}
     else{ds.err++;ds.fb=['no','Das klingt noch nicht deutsch. Im deutschen Hauptsatz steht das Verb an 2. Stelle, davor genau ein Satzglied.']}}
   else if(a==='clr'){ds.built=[];ds.fb=null}
   else if(a==='next'){const nx=nextSent();if(nx<0)return goBack();return dStart(nx)}
@@ -663,9 +732,10 @@ function todayTasks(){
   else if(nx<0||(isWeekend()&&ag))T.push({c:'red',ic:'🏛️',k:'Latein · Nochmal-Runde',t:`${ag} ${ag===1?'Aufgabe':'Aufgaben'} wiederholen`,m:'ca. 5 Minuten',a:'again'});
   else T.push({c:'red',ic:'🏛️',k:`Latein · Grammatik ${nx+1} von 20`,t:R[nx].t,m:'ca. 5–10 Minuten',a:'r'+nx});
   const sn=nextSent();
-  if(S.dd===day())T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:'Satz für heute',m:'Geknackt!',dn:1,a:'det'});
-  else if(sn<0)T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:'Alle Sätze geknackt',m:`★ ${starSum()} Sterne`,dn:1,a:'det'});
-  else T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:`Satz ${sn+1} von ${D.length}`,m:'Prädikat · Färben · Deutsch',a:'s'+sn});
+  const dn=detToday();
+  if(dn>=GOAL)T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:`${GOAL} Sätze für heute`,m:'Ziel erreicht! 🎯',dn:1,a:'det'});
+  else if(sn<0)T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:'Sätze wiederholen',m:`🎯 Heute ${dn} von ${GOAL} Sätzen`,a:'det'});
+  else T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:`Satz ${sn+1} von ${D.length}`,m:`🎯 Heute ${dn} von ${GOAL} Sätzen`,a:'s'+sn});
   return T}
 const taskHtml=x=>`<button class="task t-${x.c}${x.dn?' dn':''}" data-act="${x.a}"><span class="tic" aria-hidden="true">${x.ic}</span><span class="tx"><small>${x.k}</small><b>${x.t}</b><span>${x.m}</span></span><span class="go2">${x.dn?'✓':'Los'}</span></button>`;
 function hub(){
