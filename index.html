@@ -349,6 +349,17 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 .pz{text-align:center}.pz .mic{font-size:80px}
 .ord{display:flex;align-items:center;gap:12px}
 .onum{width:32px;height:32px;flex:none;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-weight:900}
+.bnum{font-size:34px;font-weight:900;letter-spacing:5px;text-align:center;margin:12px 0 6px;font-variant-numeric:tabular-nums;word-break:break-all}.bnum sub{font-size:15px;color:var(--mute);letter-spacing:0;font-weight:800}
+.bpl{display:flex;justify-content:center;gap:4px;margin:0 0 8px}.bpl span{display:flex;flex-direction:column;align-items:center;min-width:38px;border-radius:10px;background:color-mix(in srgb,var(--ochre) 14%,var(--card));padding:4px 2px}.bpl small{color:var(--mute);font-weight:900;font-size:14px}.bpl b{font-size:24px}
+.mq .big{font-size:30px;display:inline-block}
+.kgrid{display:grid;gap:8px;margin:10px 0 4px}.kcard{min-height:84px;border-radius:14px;border:2px dashed var(--line);background:var(--card);color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:6px 2px}
+.kcard b{font-size:21px;color:var(--ink)}.kcard small{font-size:12px;font-weight:800}.kcard i{font-style:normal;font-weight:900;font-size:18px}
+.kcard.on{background:#c07a0a;border:2px solid #c07a0a;color:#fff;box-shadow:0 4px 0 #8a5606}.kcard.on b{color:#fff}
+.agrid{display:grid;gap:4px;justify-content:center;align-items:center;margin:10px 0}.ac{width:40px;height:46px;display:grid;place-items:center;font-size:25px;font-weight:900;font-variant-numeric:tabular-nums;padding:0}
+.ac.op{color:var(--mute)}.ac.in{border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}.ac.cy{height:30px;font-size:16px;color:var(--red);border-style:dashed}
+.ac.okc{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.ac.noc{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.aline{grid-column:1/-1;border-top:3px solid var(--ink);height:0}
+.btab{text-align:center}.card .btab td,.card .btab th{padding:6px 4px!important;font-size:15px}.btab.add td{font-size:20px;font-weight:900;padding:2px 4px!important}.btab.add tr.ue td{color:var(--red);font-size:14px}.btab.add tr.sum td{border-top:3px solid var(--ink)}
 .pre{display:flex;gap:10px;align-items:center;text-align:left}.pre.on{border-color:#c07a0a;background:color-mix(in srgb,var(--ochre) 14%,var(--card))}.pre small{font-weight:600;color:var(--mute)}.pre.on .onum,.ord.on .onum{background:#c07a0a;border:0;color:#fff}
 .exam{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,#f0b93a 26%,var(--card)),var(--card));border:2px solid color-mix(in srgb,#c07a0a 45%,transparent);margin:4px 0 6px;min-height:64px}
 .exam .eic{font-size:30px}.exam b{display:block;font-size:18px;font-weight:900}.exam small{display:block;color:var(--mute);font-size:14px;font-weight:700}
@@ -440,6 +451,7 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 </style>
 <script src="faecher/musik-3-blechblaeser.js?v=1"></script>
 <script src="faecher/geschichte-7-aegypten.js?v=1"></script>
+<script src="faecher/ium-7-binaersystem.js?v=1"></script>
 <script>
 {
 // ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
@@ -824,7 +836,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(
 
 // ---------- Fächer mit Klassenarbeiten (Inhalte in faecher/<fach>-<klasse>-<thema>.js) ----------
 // Fächer mit Klassenarbeiten (Fach + Klasse = Schlüssel im Profil). Jede Klassenarbeit liegt in faecher/<…>.js (window.KA).
-const FAECHER={mus3:{name:'Musik',kl:3,ic:'🎺'},ges7:{name:'Geschichte',kl:7,ic:'🏺'}};
+const FAECHER={mus3:{name:'Musik',kl:3,ic:'🎺'},ges7:{name:'Geschichte',kl:7,ic:'🏺'},ium7:{name:'IuM',kl:7,ic:'💻'}};
 const KAS=window.KA||[];
 let MU=null;const useKA=id=>(MU=KAS.find(k=>k.id===id)||null),kasOf=f=>KAS.filter(k=>k.fach===f);
 const kaFaecher=()=>((prof()&&prof().sub)||[]).filter(f=>FAECHER[f]&&kasOf(f).length);
@@ -837,9 +849,10 @@ const WDN=['So','Mo','Di','Mi','Do','Fr','Sa'],WKM=[['💤','frei'],['⏱️','k
 const pd=x=>{const[y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)},dAdd=(x,n)=>{const t=pd(x);return day(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n))};
 const dDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5),dFmt=x=>pd(x).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'});
 // Plan bis zur Arbeit bauen: Lerntage nach vorn, Probe-Arbeit auf den letzten Lerntag, freie Tage dazwischen = Wiederholung
+const rq=i=>!MU.lessons[i].extra,nReq=k=>k.lessons.filter(l=>!l.extra).length;
 function mkPlan(m,t){
-  const L=MU.lessons,P=L.length-1,d=m.done,days=[];for(let x=t;x<m.ex;x=dAdd(x,1))days.push({d:x,cap:dCap(m,x),u:[]});
-  const doneT=L.map((_,i)=>i).filter(i=>d[i]&&d[i].date===t),rest=L.map((_,i)=>i).filter(i=>!d[i]);
+  const L=MU.lessons,P=L.findIndex(l=>l.probe)<0?L.length-1:L.findIndex(l=>l.probe),d=m.done,days=[];for(let x=t;x<m.ex;x=dAdd(x,1))days.push({d:x,cap:dCap(m,x),u:[]});
+  const doneT=L.map((_,i)=>i).filter(i=>d[i]&&d[i].date===t),rest=L.map((_,i)=>i).filter(i=>!d[i]&&rq(i));
   days[0].u.push(...doneT);const free=days.map((x,i)=>i?x.cap:Math.max(0,x.cap-doneT.length)),C=free.reduce((a,b)=>a+b,0);let tight=false;
   if(rest.length){if(C>=rest.length){const pr=rest.includes(P),body=rest.filter(i=>i!==P);let pj=-1;
       if(pr){for(let j=free.length-1;j>=0;j--)if(free[j]>0){pj=j;free[j]--;break}}
@@ -869,24 +882,24 @@ function muTasks(){if(!MU)return[];const m=muS(),d=m.done,L=MU.lessons,t=day(),A
     return u.map(i=>i==='r'?(m.rv===t?{c:'gold',ic:'🔁',k,t:'Wiederholung',m:'Geschafft!',dn:1,a:A}:{c:'gold',ic:'🔁',k,t:'Wiederholung',m:'8 Fragen · ca. 5 Minuten',a:A+'|r'}):one(i,k))}
   const ti=Object.keys(d).find(i=>d[i].date===t);
   if(ti!==undefined)return[one(+ti,P+'Lerntag '+(+ti+1))];
-  const nx=L.findIndex((_,i)=>!d[i]);
+  const nx=L.findIndex((_,i)=>!d[i]&&rq(i));
   if(nx<0)return[];
-  return[one(nx,P+`Lerntag ${nx+1} von ${L.length}`)]}
+  return[one(nx,P+`Lerntag ${nx+1} von ${nReq(MU)}`)]}
 // Lerntage, die schon vor der App gelernt wurden (date 'vorher'): freiwillig nur die Fragen wiederholen (m.rp[lerntag]=Datum)
 function muRepeat(){const m=muS(),d=m.done,rp=m.rp||{},t=day(),A='k|'+MU.id+'|q';
   return MU.lessons.map((l,i)=>d[i]&&d[i].date==='vorher'?rp[i]===t?{c:'gold',ic:'🔁',k:'Wiederholen · freiwillig',t:`Tag ${i+1}: ${l.t}`,m:'Geschafft!',dn:1,a:A+i}
     :rp[i]?null:{c:'gold',ic:'🔁',k:'Wiederholen · freiwillig',t:`Tag ${i+1}: ${l.t}`,m:`nur die ${l.steps.filter(isQ).length} Fragen, ohne Lies-mal`,a:A+i}:null).filter(Boolean)}
 function kaPage(id){if(!useKA(id))return goHome();mus()}
-function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${FAECHER[MU.fach].name} · Klasse ${FAECHER[MU.fach].kl} · ${MU.title}`;const m=muS(),d=m.done,L=MU.lessons,t=day(),pl=muPlan(),nx=L.findIndex((_,i)=>!d[i]);
+function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${FAECHER[MU.fach].name} · Klasse ${FAECHER[MU.fach].kl} · ${MU.title}`;const m=muS(),d=m.done,L=MU.lessons,t=day(),pl=muPlan(),nx=L.findIndex((_,i)=>!d[i]&&rq(i)),nxa=L.findIndex((_,i)=>!d[i]);
   const when=i=>{if(!pl)return i===nx?'Als Nächstes':'';const x=pl.at[i];return !x?'':x<t?'nachholen':x===t?'heute':x===dAdd(t,1)?'morgen':dFmt(x)};
-  const T=muTasks(),more=nx>=0&&!T.some(x=>!x.dn)&&m.ex!==t?[{c:'gold',ic:'➕',k:'Freiwillig – wenn du Lust hast',t:`Tag ${nx+1}: ${L[nx].t}`,m:'Schon mal vorarbeiten',a:'k|'+MU.id+'|'+nx}]:[];
+  const T=muTasks(),more=nxa>=0&&!T.some(x=>!x.dn)&&m.ex!==t?[{c:'gold',ic:'➕',k:'Freiwillig – wenn du Lust hast',t:`${L[nxa].extra?'Extra':'Tag '+(nxa+1)}: ${L[nxa].t}`,m:L[nxa].extra?'Nur wenn noch Kraft da ist':'Schon mal vorarbeiten',a:'k|'+MU.id+'|'+nxa}]:[];
   const ex=m.ex&&m.ex>=t?`<button class="exam" data-exam><span class="eic" aria-hidden="true">📅</span><span><b>Klassenarbeit</b><small>${dFmt(m.ex)} · ${m.ex===t?'heute – viel Erfolg! 🍀':pl.left===1?'morgen':'noch '+pl.left+' Tage'}</small></span><em>Ändern</em></button>`
     :`<button class="exam add" data-exam><span class="eic" aria-hidden="true">📅</span><span><b>Wann ist die Arbeit?</b><small>Dann verteilt die App die Lerntage für dich.</small></span></button>`;
-  const nr=pl?pl.nr:0,rq=m.ex===t?[]:muRepeat();
+  const nr=pl?pl.nr:0,rpq=m.ex===t?[]:muRepeat();
   $('musBody').innerHTML=`${ex}<h2 class="hh">Heute</h2>${[...T.map(x=>({...x,k:x.k.replace(kp()+' · ','').replace(kp(),'Klassenarbeit')})),...more].map(taskHtml).join('')}
-  ${rq.length?`<h2 class="hh">Wenn du Zeit hast</h2>${rq.map(taskHtml).join('')}`:''}
+  ${rpq.length?`<h2 class="hh">Wenn du Zeit hast</h2>${rpq.map(taskHtml).join('')}`:''}
   <h2 class="hh">Mein Lernplan</h2>${pl?'':'<p class="intro">Jeden Tag ein Lerntag</p>'}${pl&&pl.tight?'<p class="hint">⚡ Es wird knapp – an manchen Tagen sind es 2 Lerntage.</p>':''}
-  ${L.map((l,i)=>{const w=d[i]?'':when(i);return `<button class="li" data-ml="${i}"><b>${l.ic}</b><span>Tag ${i+1}: ${l.t}</span>${d[i]&&!d[i].st?'<em class="st st-next mu later">schon gelernt</em>':d[i]?`<em class="stars">${'★'.repeat(d[i].st)}<span style="opacity:.25">${'★'.repeat(3-d[i].st)}</span></em>`:w?`<em class="st st-next mu${w==='heute'||w==='Als Nächstes'||w==='nachholen'?'':' later'}">${w}</em>`:''}</button>`}).join('')}
+  ${L.map((l,i)=>{const w=d[i]?'':when(i);return `<button class="li" data-ml="${i}"><b>${l.ic}</b><span>${l.extra?'Extra':'Tag '+(i+1)}: ${l.t}</span>${!d[i]&&l.extra?'<em class="st st-next mu later">freiwillig</em>':d[i]&&!d[i].st?'<em class="st st-next mu later">schon gelernt</em>':d[i]?`<em class="stars">${'★'.repeat(d[i].st)}<span style="opacity:.25">${'★'.repeat(3-d[i].st)}</span></em>`:w?`<em class="st st-next mu${w==='heute'||w==='Als Nächstes'||w==='nachholen'?'':' later'}">${w}</em>`:''}</button>`}).join('')}
   ${nr?`<p class="hint">🔁 Dazu ${nr===1?'1 Tag':nr+' Tage'} Wiederholung vor der Arbeit.</p>`:''}
   <div class="gap"></div><button class="btn soft" data-merk>🗂️ Merk-Karte ansehen</button>
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
@@ -894,7 +907,7 @@ function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${
 const kaTasks=f=>kasOf(f).flatMap(k=>{useKA(k.id);return muTasks()});
 function fachPage(f){const F=FAECHER[f];if(!F)return goHome();view('fach');$('fachT').textContent=F.name;$('fachS').textContent='Klasse '+F.kl;
   const t=day(),T=kaTasks(f).map(x=>({...x,k:x.k.replace(F.name+' · ','')})),act=[],old=[];
-  for(const k of kasOf(f)){useKA(k.id);const m=muS(),n=Object.keys(m.done).length,L=k.lessons.length,past=m.ex&&m.ex<t;
+  for(const k of kasOf(f)){useKA(k.id);const m=muS(),n=Object.keys(m.done).filter(i=>k.lessons[i]&&!k.lessons[i].extra).length,L=nReq(k),past=m.ex&&m.ex<t;
     const st=past?'erledigt ✓':m.ex===t?'heute – viel Erfolg! 🍀':m.ex?`${dFmt(m.ex)} · noch ${dDiff(t,m.ex)===1?'1 Tag':dDiff(t,m.ex)+' Tage'}`:'Termin noch nicht eingetragen';
     (past?old:act).push(`<button class="tile gold${past?' past':''}" data-nav="ka:${k.id}"><span class="bg" aria-hidden="true">${k.ic}</span><h2>${esc(k.name)}</h2><p>${esc(k.title)}</p><div class="tbar"><i style="width:${n/L*100}%"></i></div><div class="tfoot"><span>${n} von ${L} Lerntagen</span><span class="tpill">📅 ${st}</span></div></button>`)}
   $('fachBody').innerHTML=`<h2 class="hh" style="margin-top:0">Heute in ${F.name}</h2>${T.length?T.map(taskHtml).join(''):'<p class="intro">Heute ist hier nichts dran. 🎉</p>'}
@@ -964,7 +977,28 @@ function mShow(){const st=$('stage');if(mq.i>=mq.steps.length)return mFinish();
     st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}</p><div class="opts ordb"></div><p class="hint">Nochmal antippen nimmt es wieder weg.</p></div><div id="fb"></div>`;draw();
     st.querySelector('.ordb').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.k,n=got.indexOf(k);if(n>=0)got.splice(n,1);else got.push(k);draw();
       if(got.length===want.length){const ok=got.every((k,i)=>bank[k]===want[i]);st.querySelectorAll('.opt').forEach(c=>{c.disabled=true;c.classList.add(ok?'right':'wrong')});mAns(ok,want.map((w,i)=>`${i+1}. ${w}`).join('<br>'))}};return}
-  if(s[0]==='type'){st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}</p><form id="f"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hier schreiben"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
+  if(s[0]==='b2d'){const v=parseInt(s[2],2),n=s[2].length,pw=[...s[2]].map((c,i)=>[2**(n-1-i),c]);
+    st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}</p><div class="bnum">${s[2]}<sub>b</sub></div><div class="bpl hide" id="bpl">${pw.map(([w,c])=>`<span><small>${w}</small><b>${c}</b></span>`).join('')}</div><div class="row"><button class="link" type="button" id="bh">💡 Stellenwerte zeigen</button></div><form id="f"><input type="text" id="inp" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Dezimalzahl"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button></form></div><div id="fb"></div>`;
+    $('bh').onclick=()=>{$('bpl').classList.remove('hide');$('bh').classList.add('hide')};const inp=$('inp');
+    $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return inp.focus();inp.disabled=true;$('f').querySelector('button').classList.add('hide');$('bpl').classList.remove('hide');$('bh').classList.add('hide');
+      mAns(+inp.value.replace(/\D/g,'')===v,`${s[2]}b = ${pw.filter(x=>x[1]==='1').map(x=>x[0]).join(' + ')} = ${v}d`)};return}
+  if(s[0]==='d2b'){const n=s[3],bt=s[4]==='boot',W=[...Array(n)].map((_,i)=>2**(n-1-i)),on=W.map(()=>0),cols=n<=5?n:Math.ceil(n/2);
+    const bits=()=>on.join(''),draw=()=>{st.querySelector('.kgrid').innerHTML=W.map((w,i)=>`<button class="kcard${on[i]?' on':''}" data-k="${i}" aria-pressed="${!!on[i]}"><b>${w}${bt?'er':''}</b>${bt?`<small>${on[i]?'fährt':'bleibt'}</small>`:''}<i>${on[i]}</i></button>`).join('');st.querySelector('.bnum').innerHTML=`${bits()}<sub>b</sub>`};
+    st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}${/:\s*$/.test(s[1])?` <b class="big">${s[2]}</b>`:''}</p><p class="hint">${bt?'Tippe die Boote an, die fahren.':'Tippe die Kärtchen an, die offen liegen sollen.'}</p><div class="kgrid" style="grid-template-columns:repeat(${cols},1fr)"></div><div class="bnum"></div><button class="btn go mgo" id="kc">Prüfen</button></div><div id="fb"></div>`;draw();
+    st.querySelector('.kgrid').onclick=e=>{const b=e.target.closest('.kcard');if(!b||b.disabled)return;on[+b.dataset.k]^=1;draw()};
+    $('kc').onclick=()=>{const v=parseInt(bits(),2);st.querySelectorAll('.kcard').forEach(c=>c.disabled=true);$('kc').classList.add('hide');const u=W.filter(w=>s[2]&w);
+      mAns(v===s[2],`${s[2]} = ${u.map(w=>w+(bt?'er':'')).join(' + ')} → ${s[2].toString(2).padStart(n,'0')}b`)};return}
+  if(s[0]==='add'){const A=parseInt(s[2],2),B=parseInt(s[3],2),R=(A+B).toString(2),W=Math.max(R.length,s[2].length,s[3].length),pad=x=>x.padStart(W,' ');
+    const res=Array(W).fill(''),cy=Array(W).fill(''),row=(x,c='')=>[...pad(x)].map(ch=>`<span class="ac ${c}">${ch.trim()}</span>`).join('');
+    const draw=()=>{st.querySelector('.agrid').innerHTML=`<span class="ac"></span>${row(s[2])}<span class="ac op">+</span>${row(s[3])}<span class="ac"></span>${cy.map((v,i)=>`<button class="ac in cy" data-c="${i}">${v}</button>`).join('')}<span class="aline"></span><span class="ac"></span>${res.map((v,i)=>`<button class="ac in" data-r="${i}">${v}</button>`).join('')}`};
+    st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]} ${s[2]}b + ${s[3]}b</p><p class="hint">Von rechts nach links. Tippe ein Feld: leer → 0 → 1. Oben klein: die Überträge.</p><div class="agrid" style="grid-template-columns:repeat(${W+1},auto)"></div><button class="btn go mgo" id="ac">Prüfen</button></div><div id="fb"></div>`;draw();
+    const cyc=v=>v===''?'0':v==='0'?'1':'';
+    st.querySelector('.agrid').onclick=e=>{const b=e.target.closest('button.ac');if(!b||b.disabled)return;if(b.dataset.r!=null)res[+b.dataset.r]=cyc(res[+b.dataset.r]);else cy[+b.dataset.c]=cy[+b.dataset.c]?'':'1';draw()};
+    $('ac').onclick=()=>{const f=res.findIndex(v=>v!==''),got=f<0?'':res.slice(f).join(''),full=f>=0&&!res.slice(f).includes(''),ok=full&&parseInt(got,2)===A+B,want=R.padStart(W,'0');
+      $('ac').classList.add('hide');st.querySelectorAll('.agrid button').forEach(b=>b.disabled=true);
+      st.querySelectorAll('[data-r]').forEach(b=>{const i=+b.dataset.r,v=res[i]||'0';b.classList.add(v===want[i]?'okc':'noc')});
+      mAns(ok,`${s[2]}b + ${s[3]}b = ${R}b<br>Probe: ${A} + ${B} = ${A+B}`)};return}
+  if(s[0]==='type'){st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}</p><form id="f"><input type="text" id="inp"${s[2].every(a=>/^\d+$/.test(a))?' inputmode="numeric"':''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hier schreiben"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
     const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(b=>b.classList.add('hide'));mAns(ok,s[2][0].charAt(0).toUpperCase()+s[2][0].slice(1))};
     $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return inp.focus();done(s[2].some(a=>mNorm(a)===mNorm(inp.value)))};$('idk').onclick=()=>done(false);inp.focus()}}
 function mAns(ok,right){const x=mq.steps[mq.i];if(!x.retry&&x.key){const m=muS(),wr=m.wr||(m.wr=[]),n=wr.indexOf(x.key);if(!ok&&n<0)wr.push(x.key);else if(ok&&n>=0&&mq.li<0)wr.splice(n,1)}
@@ -974,7 +1008,7 @@ function mAns(ok,right){const x=mq.steps[mq.i];if(!x.retry&&x.key){const m=muS()
   const nb=$('nx');nb.onclick=()=>{mq.i++;mShow()};nb.focus()}
 function mFinish(){clearInterval(tick);const li=mq.li,n=mq.err===0?3:mq.err<=2?2:1,m=muS(),d=m.done,today=day(),rv=li<0,L=rv?{ic:'🔁'}:MU.lessons[li];
   if(rv)m.rv=today;else if(mq.q)(m.rp||(m.rp={}))[li]=today;if(!rv)d[li]={st:Math.max(d[li]?d[li].st:0,n),date:d[li]?d[li].date:today};if(!S.days.includes(today))S.days.push(today);save();
-  const qs=rv?mq.steps.filter(x=>!x.retry).length:L.steps.filter(isQ).length,last=!rv&&li===MU.lessons.length-1,more=muTasks().some(x=>!x.dn);
+  const qs=rv?mq.steps.filter(x=>!x.retry).length:L.steps.filter(isQ).length,last=!rv&&!!MU.lessons[li].probe,more=muTasks().some(x=>!x.dn);
   const nxt=more?'Für heute steht noch etwas an – gleich weiter!':m.ex===dAdd(today,1)?'Morgen ist die Arbeit – du schaffst das! 💪':'Morgen geht es weiter!';
   view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(3-n)}</span></div>
     <p>${rv||mq.q||L.probe?`${qs-mq.err} von ${qs} beim ersten Mal richtig.`:mq.err?`${mq.err} ${mq.err===1?'Frage':'Fragen'} hast du beim zweiten Mal gelernt.`:'Alles beim ersten Mal richtig!'}</p>
@@ -1016,7 +1050,7 @@ function actTask(e){const b=e.target.closest('[data-act]');if(!b)return;const a=
   if(a==='lat')openPage('home');else if(a==='again')start('again');else if(a==='det')openPage('dhome');else if(a[0]==='r')start(+a.slice(1));else if(a[0]==='s')dStart(+a.slice(1))}
 $('hubMain').addEventListener('click',actTask);$('latBody').addEventListener('click',actTask);
 const AVS=['🦊','🐼','🦁','🐯','🐸','🦉','🐙','🦄','🐲','🐬','🐨','🐧','🚀','⚽','🎨','🎸'];
-const SUBS=[['lat','🏛️','Latein · Klasse 7'],['mus3','🎺','Musik · Klasse 3'],['ges7','🏺','Geschichte · Klasse 7']];
+const SUBS=[['lat','🏛️','Latein · Klasse 7'],['mus3','🎺','Musik · Klasse 3'],['ges7','🏺','Geschichte · Klasse 7'],['ium7','💻','IuM · Klasse 7']];
 let pfS=null;
 function pfForm(mode,id){view('pf');const q=id?P.list.find(x=>x.id===id):null;
   if(!pfS||pfS.mode!==mode||pfS.id!==id)pfS={mode,id,name:q?q.name:'',av:q?q.av:'🦊',sub:q?q.sub.slice():mode==='first'?['lat']:[]};
