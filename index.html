@@ -63,6 +63,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .hprog .segs i{flex:1;height:12px;border-radius:99px;background:var(--line)}
 .hprog .segs i.on{background:var(--ok)}
 .hprog b{color:var(--ink)}
+.hpt{display:flex;justify-content:space-between;align-items:center}
+.hprog .gold{background:color-mix(in srgb,var(--ochre) 22%,transparent);border-radius:99px;padding:2px 10px}
 .hmain{padding:max(18px,env(safe-area-inset-top)) max(4vw,14px) 40px;width:100%;max-width:640px}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;color:#fff;background:linear-gradient(135deg,#f08a3a 0%,var(--red) 70%);box-shadow:0 10px 24px -10px rgba(168,50,45,.6)}
 .hav{position:absolute;top:14px;right:14px;z-index:1;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);font-size:28px;display:grid;place-items:center}
@@ -200,6 +202,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .li span small{display:block;font-size:13px;color:var(--mute);font-weight:600}
 .st{font-style:normal;font-size:13px!important;font-weight:900;border-radius:99px;padding:4px 10px;white-space:nowrap}
 .st-gold{background:color-mix(in srgb,var(--ochre) 25%,transparent);color:light-dark(#8a5a00,#f3c66a)!important}
+.st .stars{font-size:15px;letter-spacing:1px}
 .st-ok{color:var(--ok)!important}
 .st-re{color:var(--red)!important}
 .st-next{background:var(--red);color:#fff!important}
@@ -577,6 +580,14 @@ const CARDS=[
  ['📨','Merkur','Merkur war der Götterbote mit Flügelschuhen. Nach ihm ist der Planet benannt.'],
  ['🔥','Vesta','Im Tempel der Göttin Vesta durfte das heilige Feuer nie ausgehen.']];
 const isGold=d=>d&&d.ok&&d.date!=='vorher';
+// Einheitliche Belohnung für alle Übungen: 1★ = komplett geschafft, 2★ = mind. 80 % beim ersten Mal richtig, 3★ + Gold = alles richtig
+const stars=(n,err)=>err<=0?3:n>0&&(n-err)/n>=.8?2:1;
+const stH=n=>`<span class="stars" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(3-n)}</span></span>`;
+const stG=n=>n===3?`<em class="st st-gold">🥇 ${stH(3)}</em>`:`<em class="st">${stH(n)}</em>`;
+const recSt=d=>!d||d.date==='vorher'?0:d.st||(d.ok?3:1); // alte Einträge ohne st: ohne Fehler = 3, sonst 1
+const goldSum=()=>Object.values(S.done).filter(isGold).length+Object.values(S.det).filter(n=>n===3).length
+  +Object.values(S.ka||{}).reduce((a,k)=>a+Object.values(k.done||{}).filter(x=>x.st===3).length,0);
+const goldBtn=a=>`<button class="btn soft" id="gold" data-again="${a}">🥇 Nochmal – Gold holen</button><div class="gap"></div>`;
 function cardHtml(i,cls=''){const d=S.done[i],c=CARDS[i];
   if(!d)return `<div class="cd lock ${cls}" aria-label="Karte ${i+1}: noch nicht freigeschaltet">${i+1}</div>`;
   return `<button class="cd ${isGold(d)?'gold':'got'} ${cls}" data-card="${i}" aria-label="${c[1]}${isGold(d)?' (Gold)':''}"><span class="e" aria-hidden="true">${c[0]}</span><span class="n">${c[1]}</span>${d.ok?'':'<span class="re" title="kommt nochmal">↻</span>'}</button>`}
@@ -600,7 +611,7 @@ function home(fresh){
   $('todayBox').classList.toggle('hide',!h);
   let g=ag?`<button class="li again" data-go="again"><b>↻</b><span>Nochmal-Stapel<small>${ag} ${ag===1?'Aufgabe':'Aufgaben'}, die noch nicht saßen</small></span><em class="st st-next">Üben</em></button>`:'',wk=0;
   R.forEach((r,i)=>{if(r.w!==wk){wk=r.w;g+=`<div class="lv">Woche ${wk}</div>`}const d=S.done[i];
-    g+=`<button class="li" data-go="${i}"><b>${i+1}</b><span>${r.t}</span>${d?(isGold(d)?'<em class="st st-gold">🥇 Gold</em>':d.ok?'<em class="st st-ok">✓</em>':'<em class="st st-re">↻ nochmal</em>'):i===nx?'<em class="st st-next">Als Nächstes</em>':''}</button>`});
+    g+=`<button class="li" data-go="${i}"><b>${i+1}</b><span>${r.t}</span>${d?(d.date==='vorher'?'<em class="st st-ok">✓</em>':stG(recSt(d))):i===nx?'<em class="st st-next">Als Nächstes</em>':''}</button>`});
   $('gList').innerHTML=g;
   $('todayBox').innerHTML=h;
 }
@@ -677,17 +688,19 @@ function answer(ok,right){
 }
 function finish(){
   clearInterval(tick);const w=meta.which,isR=w!=='again',today=day();let fresh,newGold=false;
-  if(isR){const ok=![...firstWrong].some(k=>+k.split('.')[0]===w);const had=!!S.done[w],wasGold=isGold(S.done[w]);
-    if(!had||!S.done[w].ok||ok)S.done[w]={ok,date:today};if(!had)fresh=w;newGold=!wasGold&&isGold(S.done[w]);if(newGold)fresh=w}
+  const nq=isR?meta.total-1:meta.total,st=stars(nq,firstWrong.size);
+  if(isR){const o=S.done[w],had=!!o,wasGold=isGold(o),best=Math.max(recSt(o),st);
+    // bestes Ergebnis bleibt; Datum bleibt das vom ersten Mal (sonst zählt Nochmal-Üben als Training von heute)
+    S.done[w]={ok:best===3,st:best,date:had&&o.date!=='vorher'?o.date:today};if(!had)fresh=w;newGold=!wasGold&&isGold(S.done[w]);if(newGold)fresh=w}
   if(!isR)S.agd=today;
   if(!S.days.includes(today))S.days.push(today);
   save();
   const mins=Math.max(1,Math.round((Date.now()-t0)/60000)),wrong=firstWrong.size;
   let msg=isR?(wrong?`${wrong} ${wrong===1?'Aufgabe kommt':'Aufgaben kommen'} morgen noch einmal dran.`:'Alles beim ersten Mal richtig – dieses Training sitzt!'):(S.again.length?`Noch ${S.again.length} im Nochmal-Stapel.`:'Der Nochmal-Stapel ist leer!');
   view('fin');const f=$('fin');
-  f.innerHTML=`<div class="done">${fresh!==undefined?cardHtml(fresh,'bigcd flip'):`<div class="big">${!anyWrong?'🏆':'⭐'}</div>`}<h2 class="rom">${!anyWrong?'Alles richtig!':isR?'Training geschafft!':'Runde geschafft!'}</h2><p>${mins} ${mins===1?'Minute':'Minuten'} · ${msg}</p>${fresh!==undefined?`<p><b>${newGold?'Gold-Karte freigeschaltet! 🥇':'Neue Sammelkarte für dein Album!'}</b></p>`:''}<button class="btn go" id="back">${STACK[STACK.length-1]==='home'?'Zum Album':'Weiter'}</button></div>`;
-  $('back').onclick=()=>goBack(fresh);$('back').focus();
-  if(!anyWrong)confetti();
+  f.innerHTML=`<div class="done">${fresh!==undefined?cardHtml(fresh,'bigcd flip'):`<div class="big">${!anyWrong?'🏆':'⭐'}</div>`}<h2 class="rom">${st===3?'Alles richtig!':isR?'Training geschafft!':'Runde geschafft!'}</h2><div class="stars bigst">${stH(st)}</div><p>${nq-firstWrong.size} von ${nq} beim ersten Mal richtig · ${mins} ${mins===1?'Minute':'Minuten'}<br>${msg}</p>${fresh!==undefined?`<p><b>${newGold?'Gold-Karte freigeschaltet! 🥇':'Neue Sammelkarte für dein Album!'}</b></p>`:''}${isR&&!isGold(S.done[w])?goldBtn('r'+w):''}<button class="btn go" id="back">${STACK[STACK.length-1]==='home'?'Zum Album':'Weiter'}</button></div>`;
+  $('back').onclick=()=>goBack(fresh);$('back').focus();if($('gold'))$('gold').onclick=()=>start(w);
+  if(st===3)confetti();
 }
 function confetti(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -801,9 +814,9 @@ function dTask(){const s=D[ds.i];let h='';
     h=`<span class="tag">🧩 Schritt 3 · Deutsch</span><p class="q">Bau den deutschen Satz.</p><p class="hint">Die Satzglieder sind schon übersetzt.${hidSubj(s)?' Das versteckte Subjekt ist jetzt auch dabei.':''}</p>
     <div class="build">${ds.built.map(k=>chip(k,'','u')).join('')}</div><div class="chs">${ds.bank.map(k=>chip(k,ds.built.includes(k)?' used':'','b')).join('')}</div>
     <button class="btn go" data-d="c3">Prüfen</button><div class="gap"></div><button class="btn soft" data-d="clr">Neu anfangen</button>${dfb()}`}
-  else{const n=ds.err===0?3:ds.err<=2?2:1,t=ds.built.map(k=>s.ch[k][0]).join(' ');
+  else{const n=stars(5,ds.err),t=ds.built.map(k=>s.ch[k][0]).join(' ');
     h=`<div class="done" style="padding-top:0"><h2 class="rom">${n===3?'Fall gelöst!':'Geschafft!'}</h2><p class="solx">${t.charAt(0).toUpperCase()+t.slice(1)}.</p><div class="stars bigst" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(3-n)}</span></div></div>
-    ${goalBox()}<div class="merke"><b>Merke:</b> ${s.note}</div><button class="btn go" data-d="next">${nextSent()<0?'Fertig':detToday()>=GOAL?'Weiter üben':'Nächster Satz'}</button><div class="gap"></div><button class="btn soft" data-d="home">${detToday()>=GOAL?'Fertig für heute':'Pause – zurück'}</button>`}
+    ${goalBox()}<div class="merke"><b>Merke:</b> ${s.note}</div>${n<3?'<button class="btn soft" data-d="redo">🥇 Nochmal – Gold holen</button><div class="gap"></div>':''}<button class="btn go" data-d="next">${nextSent()<0?'Fertig':detToday()>=GOAL?'Weiter üben':'Nächster Satz'}</button><div class="gap"></div><button class="btn soft" data-d="home">${detToday()>=GOAL?'Fertig für heute':'Pause – zurück'}</button>`}
   $('dTask').innerHTML=h}
 function dInfo(k){const w=D[ds.i].w[k];$('dInfo').innerHTML=`<b>${w[0]}</b>${w[2]}`}
 function dAct(a){const s=D[ds.i];ds.bad=new Set();
@@ -820,11 +833,12 @@ function dAct(a){const s=D[ds.i];ds.bad=new Set();
       if(ds.bad.size||hw){ds.err++;ds.fb=['no',(ds.bad.size?`${ds.bad.size} ${ds.bad.size>1?'Wörter haben':'Wort hat'} die falsche Farbe (gestrichelt). Die Lupe hilft. `:'')+(hw?(hidSubj(s)?'Steht wirklich ein Subjekt im Nominativ da?':'Es gibt ein Subjekt im Satz.'):'')]}
       else{ds.step=3;ds.fb=null}}}
   else if(a==='c3'){if(ds.built.length<s.ch.length)ds.fb=['no','Benutze alle Bausteine.'];
-    else if(dOk(s,ds.built)){ds.step=4;ds.fb=null;const n=ds.err===0?3:ds.err<=2?2:1;S.det[ds.i]=Math.max(S.det[ds.i]||0,n);
+    else if(dOk(s,ds.built)){ds.step=4;ds.fb=null;const n=stars(5,ds.err);S.det[ds.i]=Math.max(S.det[ds.i]||0,n);
       if(detToday()===0)S.dt={d:day(),n:0};S.dt.n++;ds.goal=S.dt.n===GOAL;
       if(!S.days.includes(day()))S.days.push(day());save();if(n===3||ds.goal)confetti()}
     else{ds.err++;ds.fb=['no','Das klingt noch nicht deutsch. Im deutschen Hauptsatz steht das Verb an 2. Stelle, davor genau ein Satzglied.']}}
   else if(a==='clr'){ds.built=[];ds.fb=null}
+  else if(a==='redo')return dStart(ds.i);
   else if(a==='next'){const nx=nextSent();if(nx<0)return goBack();return dStart(nx)}
   else if(a==='home')return goBack();
   dRender()}
@@ -846,7 +860,7 @@ function dHome(){view('dhome');const nx=nextSent(),st=starSum(),n=Object.keys(S.
   $('dStars').textContent=`★ ${st}`;
   let h=`<p class="intro">${n} von ${D.length} Sätzen gelöst. Tippe einen Satz an.</p>`,lv=0;
   D.forEach((s,i)=>{if(s.lv!==lv){lv=s.lv;h+=`<div class="lv">Stufe ${lv}</div>`}const k=S.det[i]||0;
-    h+=`<button class="li" data-sent="${i}"><b>${i+1}</b><span class="la">${s.w.map(w=>w[0]).join(' ')}</span>${k?`<em class="stars">${'★'.repeat(k)}<span style="opacity:.25">${'★'.repeat(3-k)}</span></em>`:i===nx?'<em class="st st-next">Als Nächstes</em>':''}</button>`});
+    h+=`<button class="li" data-sent="${i}"><b>${i+1}</b><span class="la">${s.w.map(w=>w[0]).join(' ')}</span>${k?stG(k):i===nx?'<em class="st st-next">Als Nächstes</em>':''}</button>`});
   $('dBody').innerHTML=h}
 $('dBody').addEventListener('click',e=>{const b=e.target.closest('[data-sent]');if(b){dStart(+b.dataset.sent)}});
 function lat(){view('lat');const nr=Object.keys(S.done).length,nd=Object.keys(S.det).length,st=starSum(),T=todayTasks().map(x=>({...x,k:x.k.replace('Latein · ','')})),nx=nextRecap();
@@ -908,7 +922,8 @@ function muTasks(){if(!MU)return[];const m=muS(),d=m.done,L=MU.lessons,t=day(),A
   return[one(nx,P+`Lerntag ${nx+1} von ${nReq(MU)}`)]}
 // Lerntage, die schon vor der App gelernt wurden (date 'vorher'): freiwillig nur die Fragen wiederholen (m.rp[lerntag]=Datum)
 function muRepeat(){const m=muS(),d=m.done,rp=m.rp||{},t=day(),A='k|'+MU.id+'|q';
-  return MU.lessons.map((l,i)=>d[i]&&d[i].date==='vorher'?rp[i]===t?{c:'gold',ic:'🔁',k:'Wiederholen · freiwillig',t:`Tag ${i+1}: ${l.t}`,m:'Geschafft!',dn:1,a:A+i}
+  return MU.lessons.map((l,i)=>d[i]&&d[i].date!=='vorher'&&d[i].st<3?{c:'gold',ic:'🥇',k:'Gold holen · freiwillig',t:`Tag ${i+1}: ${l.t}`,m:`${'★'.repeat(d[i].st)} – nur die ${l.steps.filter(isQ).length} Fragen`,a:A+i,...(rp[i]===t?{dn:1,m:'Heute schon geübt'}:{})}
+    :d[i]&&d[i].date==='vorher'?rp[i]===t?{c:'gold',ic:'🔁',k:'Wiederholen · freiwillig',t:`Tag ${i+1}: ${l.t}`,m:'Geschafft!',dn:1,a:A+i}
     :rp[i]?null:{c:'gold',ic:'🔁',k:'Wiederholen · freiwillig',t:`Tag ${i+1}: ${l.t}`,m:`nur die ${l.steps.filter(isQ).length} Fragen, ohne Lies-mal`,a:A+i}:null).filter(Boolean)}
 function kaPage(id){if(!useKA(id))return goHome();mus()}
 function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${FAECHER[MU.fach].name} · Klasse ${FAECHER[MU.fach].kl} · ${MU.title}`;const m=muS(),d=m.done,L=MU.lessons,t=day(),pl=muPlan(),nx=L.findIndex((_,i)=>!d[i]&&rq(i)),nxa=L.findIndex((_,i)=>!d[i]);
@@ -920,7 +935,7 @@ function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${
   $('musBody').innerHTML=`${ex}${taskList([...T.map(x=>({...x,k:x.k.replace(kp()+' · ','').replace(kp(),'Klassenarbeit')})),...more],'Heute')}
   ${rpq.length?`<h2 class="hh">Wenn du Zeit hast</h2>${rpq.map(taskHtml).join('')}`:''}
   <h2 class="hh">Mein Lernplan</h2>${pl?'':'<p class="intro">Jeden Tag ein Lerntag</p>'}${pl&&pl.tight?'<p class="hint">⚡ Es wird knapp – an manchen Tagen sind es 2 Lerntage.</p>':''}
-  ${L.map((l,i)=>{const w=d[i]?'':when(i);return `<button class="li" data-ml="${i}"><b>${l.ic}</b><span>${l.extra?'Extra':'Tag '+(i+1)}: ${l.t}</span>${!d[i]&&l.extra?'<em class="st st-next mu later">freiwillig</em>':d[i]&&!d[i].st?'<em class="st st-next mu later">schon gelernt</em>':d[i]?`<em class="stars">${'★'.repeat(d[i].st)}<span style="opacity:.25">${'★'.repeat(3-d[i].st)}</span></em>`:w?`<em class="st st-next mu${w==='heute'||w==='Als Nächstes'||w==='nachholen'?'':' later'}">${w}</em>`:''}</button>`}).join('')}
+  ${L.map((l,i)=>{const w=d[i]?'':when(i);return `<button class="li" data-ml="${i}"><b>${l.ic}</b><span>${l.extra?'Extra':'Tag '+(i+1)}: ${l.t}</span>${!d[i]&&l.extra?'<em class="st st-next mu later">freiwillig</em>':d[i]&&!d[i].st?'<em class="st st-next mu later">schon gelernt</em>':d[i]?stG(d[i].st):w?`<em class="st st-next mu${w==='heute'||w==='Als Nächstes'||w==='nachholen'?'':' later'}">${w}</em>`:''}</button>`}).join('')}
   ${nr?`<p class="hint">🔁 Dazu ${nr===1?'1 Tag':nr+' Tage'} Wiederholung vor der Arbeit.</p>`:''}
   <div class="gap"></div><button class="btn soft" data-merk>🗂️ Merk-Karte ansehen</button>
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
@@ -1027,14 +1042,15 @@ function mAns(ok,right){const x=mq.steps[mq.i];if(!x.retry&&x.key){const m=muS()
   $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Noch nicht ganz.'}${ok?'':`<span>Richtig ist: <b>${right}</b>${x.retry?'':'<br>Kommt gleich noch einmal.'}</span>`}</div>${!ok&&x.key&&muCard(x.key)?'<button class="btn soft" id="expl">📖 Erklärung lesen</button><div class="gap"></div>':''}<button class="btn go" id="nx">Weiter</button>`;
   if($('expl'))$('expl').onclick=()=>{const c=muCard(x.key);openSheet(`<h2>${c[1]} ${c[2]}</h2><div class="mtxt">${c[3]}</div>`);panel.scrollTop=0};
   const nb=$('nx');nb.onclick=()=>{mq.i++;mShow()};nb.focus()}
-function mFinish(){clearInterval(tick);const li=mq.li,n=mq.err===0?3:mq.err<=2?2:1,m=muS(),d=m.done,today=day(),rv=li<0,L=rv?{ic:'🔁'}:MU.lessons[li];
+function mFinish(){clearInterval(tick);const li=mq.li,m=muS(),d=m.done,today=day(),rv=li<0,L=rv?{ic:'🔁'}:MU.lessons[li];
+  const qs=rv?mq.steps.filter(x=>!x.retry).length:L.steps.filter(isQ).length,n=stars(qs,mq.err);
   if(rv)m.rv=today;else if(mq.q)(m.rp||(m.rp={}))[li]=today;if(!rv)d[li]={st:Math.max(d[li]?d[li].st:0,n),date:d[li]?d[li].date:today};if(!S.days.includes(today))S.days.push(today);save();
-  const qs=rv?mq.steps.filter(x=>!x.retry).length:L.steps.filter(isQ).length,last=!rv&&!!MU.lessons[li].probe,more=muTasks().some(x=>!x.dn);
+  const last=!rv&&!!MU.lessons[li].probe,more=muTasks().some(x=>!x.dn);
   const nxt=more?'Für heute steht noch etwas an – gleich weiter!':m.ex===dAdd(today,1)?'Morgen ist die Arbeit – du schaffst das! 💪':'Morgen geht es weiter!';
-  view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(3-n)}</span></div>
-    <p>${rv||mq.q||L.probe?`${qs-mq.err} von ${qs} beim ersten Mal richtig.`:mq.err?`${mq.err} ${mq.err===1?'Frage':'Fragen'} hast du beim zweiten Mal gelernt.`:'Alles beim ersten Mal richtig!'}</p>
-    ${last?`<p><b>${n===3?'Du bist bereit für die Klassenarbeit! 💪':'Lies die Merk-Karte noch einmal – dann bist du bereit! 💪'}</b></p>`:`<p><b>${nxt}</b></p>`}<button class="btn go" id="back">Weiter</button></div>`;
-  $('back').onclick=()=>goBack();$('back').focus();if(n===3)confetti()}
+  view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
+    <p>${qs-mq.err} von ${qs} beim ersten Mal richtig.</p>
+    ${last?`<p><b>${n===3?'Du bist bereit für die Klassenarbeit! 💪':'Lies die Merk-Karte noch einmal – dann bist du bereit! 💪'}</b></p>`:`<p><b>${nxt}</b></p>`}${!rv&&d[li].st<3?goldBtn(li):''}<button class="btn go" id="back">Weiter</button></div>`;
+  $('back').onclick=()=>goBack();$('back').focus();if($('gold'))$('gold').onclick=()=>mStart(li,mq.q?1:0);if(n===3)confetti()}
 
 // ---------- Startseite (alle Fächer) ----------
 const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -1067,12 +1083,12 @@ function hub(){
   if(!P)return pfForm('first');
   view('start');const q=prof(),T=allTasks();
   $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
-  const n=T.filter(x=>x.dn).length,d=new Date();
+  const n=T.filter(x=>x.dn).length,g=goldSum(),d=new Date();
   $('meAv').textContent=q.av;$('meNm').textContent=q.name;
   const head=`<section class="greet"><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p><h1>Hallo, ${esc(q.name)}! 👋</h1>`;
   if(!T.length){$('hubMain').innerHTML=`${head}</section>
     <h2 class="hh">Heute dran</h2><div class="empty">${(q.sub||[]).length?'<b>🎉</b>Heute ist nichts dran.<br>Genieß den freien Tag!':'<b>🚀</b>Deine Fächer kommen bald.<br>Dann steht hier jeden Tag, was dran ist.'}</div>`;scrollTo(0,0);return}
-  $('hubMain').innerHTML=`${head}<div class="hprog" role="img" aria-label="${n} von ${T.length} geschafft">${n===T.length?'🎉 <b>Alles geschafft!</b>':`<b>${n} von ${T.length}</b> geschafft`}<div class="segs">${T.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div></div></section>
+  $('hubMain').innerHTML=`${head}<div class="hprog"><div class="hpt"><span role="img" aria-label="${n} von ${T.length} geschafft">${n===T.length?'🎉 <b>Alles geschafft!</b>':`<b>${n} von ${T.length}</b> geschafft`}</span><span class="gold" aria-label="${g} Gold">🥇 <b>${g}</b></span></div><div class="segs">${T.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div></div></section>
     ${taskList(T,'Noch zu tun')}`;
   scrollTo(0,0);
 }
