@@ -510,6 +510,8 @@ const savP=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
 const hasSub=k=>{const q=prof();return !q||q.sub.includes(k)};
 const KEY=prof()?pKey(prof().id):'latein-recaps-v1';
 let S={done:{},again:[],days:[],extra:0};
+// Nochmal-Stapel von gestern und früher (heute falsch Gemachtes kommt erst morgen dran)
+const oldAgain=()=>S.again.filter(k=>(S.agt||{})[k]!==day());
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.done)S=Object.assign(S,j)}catch(e){}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -591,10 +593,9 @@ $('todayBox').addEventListener('click',e=>{const u=e.target.closest('[data-upto]
 let anyWrong=false,Q=[],qi=0,meta=null,t0=0,tick=null,firstWrong=new Set(),retried=new Set(),told=false;
 function start(which){
   meta={which};anyWrong=false;Q=[];firstWrong=new Set();retried=new Set();qi=0;told=false;
-  if(which==='again'){Q=shuf(S.again).slice(0,10).map(k=>({k,again:true}))}
+  if(which==='again'){const o=oldAgain();Q=shuf(o.length?o:S.again).slice(0,10).map(k=>({k,again:true}))}
   else{Q.push({card:which});
     fills(which).forEach(k=>Q.push({k}));
-    if(!S.done[which]){let nf=0;shuf(S.again.filter(k=>+k.split('.')[0]!==which)).filter(k=>!/\.f/.test(k)||nf++<1).slice(0,3).forEach(k=>Q.push({k,again:true}))}
     shuf(tasks(which)).forEach(k=>Q.push({k}))}
   meta.total=Q.length;
   view('run');
@@ -647,9 +648,9 @@ function show(){
 const PRAISE=['Richtig!','Super!','Genau!','Stark!','Sitzt!','Prima!'];
 function answer(ok,right){
   const x=Q[qi];
-  if(x.again){const i=S.again.indexOf(x.k);if(ok&&i>=0)S.again.splice(i,1)}
+  if(x.again){const i=S.again.indexOf(x.k);if(ok&&i>=0){S.again.splice(i,1);if(S.agt)delete S.agt[x.k]}}
   if(!ok){anyWrong=true;if(!x.again&&!x.retry)firstWrong.add(x.k);
-    if(!S.again.includes(x.k))S.again.push(x.k);
+    if(!S.again.includes(x.k)){S.again.push(x.k);(S.agt||(S.agt={}))[x.k]=day()}
     if(!retried.has(x.k)){retried.add(x.k);Q.push({k:x.k,retry:true})}}
   save();
   $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Noch nicht ganz.'}${ok?'':`<span>${right===null?'Die richtigen Formen stehen jetzt rot in der Tabelle. Schau sie dir kurz an.':`Richtig ist: <b class="la">${right}</b>`}${x.retry?'':' Kommt gleich noch einmal.'}</span>`}</div><button class="btn go" id="nx">Weiter</button>`;
@@ -659,6 +660,7 @@ function finish(){
   clearInterval(tick);const w=meta.which,isR=w!=='again',today=day();let fresh,newGold=false;
   if(isR){const ok=![...firstWrong].some(k=>+k.split('.')[0]===w);const had=!!S.done[w],wasGold=isGold(S.done[w]);
     if(!had||!S.done[w].ok||ok)S.done[w]={ok,date:today};if(!had)fresh=w;newGold=!wasGold&&isGold(S.done[w]);if(newGold)fresh=w}
+  if(!isR)S.agd=today;
   if(!S.days.includes(today))S.days.push(today);
   save();
   const mins=Math.max(1,Math.round((Date.now()-t0)/60000)),wrong=firstWrong.size;
@@ -829,7 +831,7 @@ function dHome(){view('dhome');const nx=nextSent(),st=starSum(),n=Object.keys(S.
   $('dBody').innerHTML=h}
 $('dBody').addEventListener('click',e=>{const b=e.target.closest('[data-sent]');if(b){dStart(+b.dataset.sent)}});
 function lat(){view('lat');const nr=Object.keys(S.done).length,nd=Object.keys(S.det).length,st=starSum(),T=todayTasks().map(x=>({...x,k:x.k.replace('Latein · ','')})),nx=nextRecap();
-  if(nx>=0&&Object.values(S.done).some(d=>d.date===day()))T.splice(1,0,{c:'red',ic:'➕',k:'Freiwillig – wenn du Lust hast',t:`Grammatik ${nx+1}: ${R[nx].t}`,m:'Zählt nicht als Pflicht',a:'r'+nx});
+  if(nx>=0&&Object.values(S.done).some(d=>d.date===day()))T.splice(T.filter(x=>x.c==='red').length,0,{c:'red',ic:'➕',k:'Freiwillig – wenn du Lust hast',t:`Grammatik ${nx+1}: ${R[nx].t}`,m:'Zählt nicht als Pflicht',a:'r'+nx});
   $('latBody').innerHTML=`<h2 class="hh" style="margin-top:0">Heute in Latein</h2>${T.map(taskHtml).join('')}<h2 class="hh">Alles in Latein</h2><button class="tile red" data-nav="home"><span class="bg" aria-hidden="true">🏛️</span><h2>Grammatik-Training</h2><p>Merk-Karte + Übungen, 10 Minuten</p><div class="tbar"><i style="width:${nr/R.length*100}%"></i></div><div class="tfoot"><span>${nr} von ${R.length} geschafft</span><span class="tpill">🥇 ${Object.values(S.done).filter(isGold).length} Gold</span></div></button>
   <button class="tile teal" data-nav="dhome"><span class="bg" aria-hidden="true">🔍</span><h2>Satz-Detektiv</h2><p>Sätze knacken und übersetzen</p><div class="tbar"><i style="width:${nd/D.length*100}%"></i></div><div class="tfoot"><span>${nd} von ${D.length} Sätzen gelöst</span><span class="tpill">★ ${st}</span></div></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const n=b.dataset.nav;n==='hub'?goHome():n==='back'?backPage():openPage(n)});
@@ -1019,12 +1021,17 @@ function mFinish(){clearInterval(tick);const li=mq.li,n=mq.err===0?3:mq.err<=2?2
 const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 function allTasks(){return[...(hasSub('lat')?todayTasks():[]),...kaFaecher().flatMap(kaTasks)]}
 function todayTasks(){
-  const T=[],nx=nextRecap(),ag=S.again.length,doneToday=Object.values(S.done).some(d=>d.date===day());
-  if(!S.asked&&!Object.keys(S.done).length&&!ag)T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Wo bist du stehen geblieben?',m:'Einmal kurz einstellen',a:'lat'});
-  else if(doneToday)T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Training für heute',m:'Geschafft!',dn:1,a:'lat'});
-  else if(nx<0&&!ag)T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Alle 20 Trainings',m:'Alles fertig!',dn:1,a:'lat'});
-  else if(nx<0||(isWeekend()&&ag))T.push({c:'red',ic:'🏛️',k:'Latein · Nochmal-Runde',t:`${ag} ${ag===1?'Aufgabe':'Aufgaben'} wiederholen`,m:'ca. 5 Minuten',a:'again'});
-  else T.push({c:'red',ic:'🏛️',k:`Latein · Grammatik ${nx+1} von 20`,t:R[nx].t,m:'ca. 5–10 Minuten',a:'r'+nx});
+  const T=[],nx=nextRecap(),ag=S.again.length,og=oldAgain().length,agDone=S.agd===day(),doneToday=Object.values(S.done).some(d=>d.date===day());
+  if(!S.asked&&!Object.keys(S.done).length&&!ag){T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Wo bist du stehen geblieben?',m:'Einmal kurz einstellen',a:'lat'})}
+  else{
+    // 1) Wiederholung (Fehler von gestern und früher) – eigene Aufgabe
+    if(agDone)T.push({c:'red',ic:'🔁',k:'Latein · Wiederholung',t:'Fehler von gestern',m:'Geschafft!',dn:1,a:'again'});
+    else if(og)T.push({c:'red',ic:'🔁',k:'Latein · Wiederholung',t:`${og} ${og===1?'Aufgabe':'Aufgaben'} von gestern`,m:'ca. 5 Minuten',a:'again'});
+    // 2) Neues Training – eigene Aufgabe (Wochenende: nur Wiederholung, wenn es etwas zu wiederholen gibt)
+    if(doneToday)T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Training für heute',m:'Geschafft!',dn:1,a:'lat'});
+    else if(nx<0){if(!og&&!agDone)T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Alle 20 Trainings',m:'Alles fertig!',dn:1,a:'lat'})}
+    else if(!(isWeekend()&&(og||agDone)))T.push({c:'red',ic:'🏛️',k:`Latein · Grammatik ${nx+1} von 20`,t:R[nx].t,m:'ca. 5–10 Minuten',a:'r'+nx});
+  }
   const sn=nextSent();
   const dn=detToday();
   if(dn>=GOAL)T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:`${GOAL} Sätze für heute`,m:'Ziel erreicht! 🎯',dn:1,a:'det'});
