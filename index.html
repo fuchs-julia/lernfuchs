@@ -112,7 +112,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .allok{text-align:center;font-weight:800;color:var(--ok);margin:6px 0 0}
 .nav{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .nav .chip{margin-left:auto}
-.fox{width:46px;height:46px;border-radius:15px;flex:none;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#f08a3a,#a8322d);box-shadow:0 4px 12px -4px rgba(168,50,45,.7)}
+.fox{height:46px;flex:none;display:inline-flex;align-items:center;gap:6px;padding:0 16px 0 12px;border-radius:99px;background:var(--red);color:#fff;font-weight:900;font-size:16px;box-shadow:0 4px 12px -4px rgba(168,50,45,.6)}.fox span{font-size:22px;line-height:1}
 .backb{display:inline-flex;align-items:center;gap:2px;height:46px;padding:0 18px 0 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:16px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 16px -8px rgba(0,0,0,.25)}
 .fox:active,.backb:active,.x:active{transform:scale(.94)}
 .ptitle{font-size:34px;margin:6px 0 16px}
@@ -167,7 +167,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .new{transform-box:fill-box;transform-origin:center;animation:pop .7s .3s both}
 </style>
 <main class="wrap hide" id="home">
-  <div class="nav"><button class="fox" data-nav="hub" aria-label="Zur Startseite">🦊</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button><span class="chip" id="streak">🔥 0 Tage</span></div>
+  <div class="nav"><button class="fox" data-nav="hub" aria-label="Home – zur Startseite"><span aria-hidden="true">🏠</span>Home</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button><span class="chip" id="streak">🔥 0 Tage</span></div>
   <h1 class="ptitle">Grammatik-Training</h1>
   <section class="today" id="todayBox"></section>
   <section class="album"><div class="ahead"><b>Dein Album</b><span id="acap"></span></div><div class="agrid" id="agrid"></div></section>
@@ -207,14 +207,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .intro{color:var(--mute);margin:0 0 6px}
 </style>
 <main class="wrap hide" id="lat">
-  <div class="nav"><button class="fox" data-nav="hub" aria-label="Zur Startseite">🦊</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button></div>
+  <div class="nav"><button class="fox" data-nav="hub" aria-label="Home – zur Startseite"><span aria-hidden="true">🏠</span>Home</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button></div>
   <h1 class="ptitle">Latein</h1>
   <div id="latBody"></div>
   <div class="row"><button class="link" id="openSet">Fortschritt sichern</button></div>
 </main>
 
 <main class="wrap hide" id="dhome">
-  <div class="nav"><button class="fox" data-nav="hub" aria-label="Zur Startseite">🦊</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button><span class="chip" id="dStars">★ 0</span></div>
+  <div class="nav"><button class="fox" data-nav="hub" aria-label="Home – zur Startseite"><span aria-hidden="true">🏠</span>Home</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button><span class="chip" id="dStars">★ 0</span></div>
   <h1 class="ptitle">Satz-Detektiv</h1>
   <div id="dBody"></div>
 </main>
@@ -268,12 +268,12 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 <main class="wrap hide" id="fin"></main>
 <main class="wrap hide" id="pf"></main>
 <main class="wrap hide" id="fach">
-  <div class="nav"><button class="fox" data-nav="hub" aria-label="Zur Startseite">🦊</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button></div>
+  <div class="nav"><button class="fox" data-nav="hub" aria-label="Home – zur Startseite"><span aria-hidden="true">🏠</span>Home</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button></div>
   <h1 class="ptitle" id="fachT">Musik</h1><p class="psub" id="fachS"></p>
   <div id="fachBody"></div>
 </main>
 <main class="wrap hide" id="mus">
-  <div class="nav"><button class="fox" data-nav="hub" aria-label="Zur Startseite">🦊</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button></div>
+  <div class="nav"><button class="fox" data-nav="hub" aria-label="Home – zur Startseite"><span aria-hidden="true">🏠</span>Home</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button></div>
   <h1 class="ptitle" id="kaT">Klassenarbeit</h1><p class="psub" id="kaS"></p>
   <div id="musBody"></div>
 </main>
