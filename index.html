@@ -150,7 +150,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .new{transform-box:fill-box;transform-origin:center;animation:pop .7s .3s both}
 </style>
 <main class="wrap hide" id="home">
-  <div class="nav"><button class="fox" data-nav="hub" aria-label="Home – zur Startseite"><span aria-hidden="true">🏠</span>Home</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button><span class="chip" id="streak">🔥 0 Tage</span></div>
+  <div class="nav"><button class="fox" data-nav="hub" aria-label="Home – zur Startseite"><span aria-hidden="true">🏠</span>Home</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button></div>
   <h1 class="ptitle">Grammatik-Training</h1>
   <section class="today" id="todayBox"></section>
   <div id="gList"></div>
@@ -197,7 +197,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 </main>
 
 <main class="wrap hide" id="dhome">
-  <div class="nav"><button class="fox" data-nav="hub" aria-label="Home – zur Startseite"><span aria-hidden="true">🏠</span>Home</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button><span class="chip" id="dStars">★ 0</span></div>
+  <div class="nav"><button class="fox" data-nav="hub" aria-label="Home – zur Startseite"><span aria-hidden="true">🏠</span>Home</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button></div>
   <h1 class="ptitle">Satz-Detektiv</h1>
   <div id="dBody"></div>
 </main>
@@ -550,7 +550,6 @@ const goldBtn=a=>`<button class="btn soft" id="gold" data-again="${a}">🥇 Noch
 // ---------- Startseite ----------
 function home(fresh){
   view('home');
-  const st=streak();$('streak').textContent=`🔥 ${st} ${st===1?'Tag':'Tage'}`;
   const nx=nextRecap(),ag=S.again.length;let h='';
   if(!S.asked&&!Object.keys(S.done).length&&!ag){
     h=`<div class="k">Willkommen</div><h2>Wo bist du stehen geblieben?</h2><p>Tippe auf das letzte Training, das du schon geschafft hast.</p><div class="nums">${R.map((_,i)=>`<button class="num" data-upto="${i+1}">${i+1}</button>`).join('')}</div><div class="gap"></div><button class="btn soft" data-upto="0">Ich fange ganz neu an</button>`}
@@ -802,7 +801,6 @@ $('det').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(d.u!==undefined&&ds.step===3){const k=+d.u;ds.built=ds.built.filter(x=>x!==k);ds.fb=null;dTask();return}
   if(d.d)dAct(d.d)});
 function dHome(){view('dhome');const nx=nextSent(),st=starSum(),n=Object.keys(S.det).length;
-  $('dStars').textContent=`★ ${st}`;
   let h=`<p class="intro">${n} von ${D.length} Sätzen gelöst. Tippe einen Satz an.</p>`,lv=0;
   D.forEach((s,i)=>{if(s.lv!==lv){lv=s.lv;h+=`<div class="lv">Stufe ${lv}</div>`}const k=S.det[i]||0;
     h+=`<button class="li" data-sent="${i}"><b>${i+1}</b><span class="la">${s.w.map(w=>w[0]).join(' ')}</span>${k?stG(k):i===nx?'<em class="st st-next">Als Nächstes</em>':''}</button>`});
