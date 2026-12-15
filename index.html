@@ -90,8 +90,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .go2{flex:none;background:var(--red);color:#fff;font-weight:900;border-radius:99px;padding:8px 12px;font-size:15px}
 @media (max-width:420px){.tic{width:50px;height:50px;font-size:26px;border-radius:15px}.task{padding:12px}}
 .t-teal .go2{background:var(--teal)}
-.task.dn{opacity:.75}.task.dn .tx b{text-decoration:line-through;text-decoration-thickness:2px}
-.task.dn .go2{background:var(--ok)}
+.task.dn{min-height:56px;padding:8px 12px;margin-bottom:8px;border-radius:18px;background:transparent;border-style:dashed}
+.task.dn .tic{width:40px;height:40px;font-size:21px;border-radius:13px;opacity:.85}
+.task.dn .tx b{font-size:16px;margin:0}.task.dn .tx span{display:none}
+.task.dn .go2{background:var(--ok);width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:16px}
+.hh .cnt{display:inline-block;vertical-align:3px;margin-left:6px;background:var(--red);color:#fff;border-radius:99px;padding:1px 9px;font-size:14px}
+.hh.dnh{color:var(--ok);font-size:18px}.hh.dnh .cnt{background:var(--ok)}
 .allok{text-align:center;font-weight:800;color:var(--ok);margin:6px 0 0}
 .nav{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .nav .chip{margin-left:auto}
@@ -831,8 +835,8 @@ function dHome(){view('dhome');const nx=nextSent(),st=starSum(),n=Object.keys(S.
   $('dBody').innerHTML=h}
 $('dBody').addEventListener('click',e=>{const b=e.target.closest('[data-sent]');if(b){dStart(+b.dataset.sent)}});
 function lat(){view('lat');const nr=Object.keys(S.done).length,nd=Object.keys(S.det).length,st=starSum(),T=todayTasks().map(x=>({...x,k:x.k.replace('Latein · ','')})),nx=nextRecap();
-  if(nx>=0&&Object.values(S.done).some(d=>d.date===day()))T.splice(T.filter(x=>x.c==='red').length,0,{c:'red',ic:'➕',k:'Freiwillig – wenn du Lust hast',t:`Grammatik ${nx+1}: ${R[nx].t}`,m:'Zählt nicht als Pflicht',a:'r'+nx});
-  $('latBody').innerHTML=`<h2 class="hh" style="margin-top:0">Heute in Latein</h2>${T.map(taskHtml).join('')}<h2 class="hh">Alles in Latein</h2><button class="tile red" data-nav="home"><span class="bg" aria-hidden="true">🏛️</span><h2>Grammatik-Training</h2><p>Merk-Karte + Übungen, 10 Minuten</p><div class="tbar"><i style="width:${nr/R.length*100}%"></i></div><div class="tfoot"><span>${nr} von ${R.length} geschafft</span><span class="tpill">🥇 ${Object.values(S.done).filter(isGold).length} Gold</span></div></button>
+  if(nx>=0&&Object.values(S.done).some(d=>d.date===day()))T.splice(T.filter(x=>x.c==='red').length,0,{c:'red',ic:'➕',fw:1,k:'Freiwillig – wenn du Lust hast',t:`Grammatik ${nx+1}: ${R[nx].t}`,m:'Zählt nicht als Pflicht',a:'r'+nx});
+  $('latBody').innerHTML=`${taskList(T,'Heute in Latein',1)}<h2 class="hh">Alles in Latein</h2><button class="tile red" data-nav="home"><span class="bg" aria-hidden="true">🏛️</span><h2>Grammatik-Training</h2><p>Merk-Karte + Übungen, 10 Minuten</p><div class="tbar"><i style="width:${nr/R.length*100}%"></i></div><div class="tfoot"><span>${nr} von ${R.length} geschafft</span><span class="tpill">🥇 ${Object.values(S.done).filter(isGold).length} Gold</span></div></button>
   <button class="tile teal" data-nav="dhome"><span class="bg" aria-hidden="true">🔍</span><h2>Satz-Detektiv</h2><p>Sätze knacken und übersetzen</p><div class="tbar"><i style="width:${nd/D.length*100}%"></i></div><div class="tfoot"><span>${nd} von ${D.length} Sätzen gelöst</span><span class="tpill">★ ${st}</span></div></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const n=b.dataset.nav;n==='hub'?goHome():n==='back'?backPage():openPage(n)});
 
@@ -894,11 +898,11 @@ function muRepeat(){const m=muS(),d=m.done,rp=m.rp||{},t=day(),A='k|'+MU.id+'|q'
 function kaPage(id){if(!useKA(id))return goHome();mus()}
 function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${FAECHER[MU.fach].name} · Klasse ${FAECHER[MU.fach].kl} · ${MU.title}`;const m=muS(),d=m.done,L=MU.lessons,t=day(),pl=muPlan(),nx=L.findIndex((_,i)=>!d[i]&&rq(i)),nxa=L.findIndex((_,i)=>!d[i]);
   const when=i=>{if(!pl)return i===nx?'Als Nächstes':'';const x=pl.at[i];return !x?'':x<t?'nachholen':x===t?'heute':x===dAdd(t,1)?'morgen':dFmt(x)};
-  const T=muTasks(),more=nxa>=0&&!T.some(x=>!x.dn)&&m.ex!==t?[{c:'gold',ic:'➕',k:'Freiwillig – wenn du Lust hast',t:`${L[nxa].extra?'Extra':'Tag '+(nxa+1)}: ${L[nxa].t}`,m:L[nxa].extra?'Nur wenn noch Kraft da ist':'Schon mal vorarbeiten',a:'k|'+MU.id+'|'+nxa}]:[];
+  const T=muTasks(),more=nxa>=0&&!T.some(x=>!x.dn)&&m.ex!==t?[{c:'gold',ic:'➕',fw:1,k:'Freiwillig – wenn du Lust hast',t:`${L[nxa].extra?'Extra':'Tag '+(nxa+1)}: ${L[nxa].t}`,m:L[nxa].extra?'Nur wenn noch Kraft da ist':'Schon mal vorarbeiten',a:'k|'+MU.id+'|'+nxa}]:[];
   const ex=m.ex&&m.ex>=t?`<button class="exam" data-exam><span class="eic" aria-hidden="true">📅</span><span><b>Klassenarbeit</b><small>${dFmt(m.ex)} · ${m.ex===t?'heute – viel Erfolg! 🍀':pl.left===1?'morgen':'noch '+pl.left+' Tage'}</small></span><em>Ändern</em></button>`
     :`<button class="exam add" data-exam><span class="eic" aria-hidden="true">📅</span><span><b>Wann ist die Arbeit?</b><small>Dann verteilt die App die Lerntage für dich.</small></span></button>`;
   const nr=pl?pl.nr:0,rpq=m.ex===t?[]:muRepeat();
-  $('musBody').innerHTML=`${ex}<h2 class="hh">Heute</h2>${[...T.map(x=>({...x,k:x.k.replace(kp()+' · ','').replace(kp(),'Klassenarbeit')})),...more].map(taskHtml).join('')}
+  $('musBody').innerHTML=`${ex}${taskList([...T.map(x=>({...x,k:x.k.replace(kp()+' · ','').replace(kp(),'Klassenarbeit')})),...more],'Heute')}
   ${rpq.length?`<h2 class="hh">Wenn du Zeit hast</h2>${rpq.map(taskHtml).join('')}`:''}
   <h2 class="hh">Mein Lernplan</h2>${pl?'':'<p class="intro">Jeden Tag ein Lerntag</p>'}${pl&&pl.tight?'<p class="hint">⚡ Es wird knapp – an manchen Tagen sind es 2 Lerntage.</p>':''}
   ${L.map((l,i)=>{const w=d[i]?'':when(i);return `<button class="li" data-ml="${i}"><b>${l.ic}</b><span>${l.extra?'Extra':'Tag '+(i+1)}: ${l.t}</span>${!d[i]&&l.extra?'<em class="st st-next mu later">freiwillig</em>':d[i]&&!d[i].st?'<em class="st st-next mu later">schon gelernt</em>':d[i]?`<em class="stars">${'★'.repeat(d[i].st)}<span style="opacity:.25">${'★'.repeat(3-d[i].st)}</span></em>`:w?`<em class="st st-next mu${w==='heute'||w==='Als Nächstes'||w==='nachholen'?'':' later'}">${w}</em>`:''}</button>`}).join('')}
@@ -912,7 +916,7 @@ function fachPage(f){const F=FAECHER[f];if(!F)return goHome();view('fach');$('fa
   for(const k of kasOf(f)){useKA(k.id);const m=muS(),n=Object.keys(m.done).filter(i=>k.lessons[i]&&!k.lessons[i].extra).length,L=nReq(k),past=m.ex&&m.ex<t;
     const st=past?'erledigt ✓':m.ex===t?'heute – viel Erfolg! 🍀':m.ex?`${dFmt(m.ex)} · noch ${dDiff(t,m.ex)===1?'1 Tag':dDiff(t,m.ex)+' Tage'}`:'Termin noch nicht eingetragen';
     (past?old:act).push(`<button class="tile gold${past?' past':''}" data-nav="ka:${k.id}"><span class="bg" aria-hidden="true">${k.ic}</span><h2>${esc(k.name)}</h2><p>${esc(k.title)}</p><div class="tbar"><i style="width:${n/L*100}%"></i></div><div class="tfoot"><span>${n} von ${L} Lerntagen</span><span class="tpill">📅 ${st}</span></div></button>`)}
-  $('fachBody').innerHTML=`<h2 class="hh" style="margin-top:0">Heute in ${F.name}</h2>${T.length?T.map(taskHtml).join(''):'<p class="intro">Heute ist hier nichts dran. 🎉</p>'}
+  $('fachBody').innerHTML=`${T.length?taskList(T,'Heute in '+F.name,1):`<h2 class="hh" style="margin-top:0">Heute in ${F.name}</h2><p class="intro">Heute ist hier nichts dran. 🎉</p>`}
   <h2 class="hh">Klassenarbeiten</h2>${act.join('')||'<p class="intro">Gerade keine Klassenarbeit.</p>'}${old.length?`<h2 class="hh">Erledigt</h2>${old.join('')}`:''}
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
 $('fachBody').addEventListener('click',e=>{actTask(e);if(e.target.closest('[data-set]'))$('openSet').click()});
@@ -1039,6 +1043,11 @@ function todayTasks(){
   else T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:`Satz ${sn+1} von ${D.length}`,m:`🎯 Heute ${dn} von ${GOAL} Sätzen`,a:'s'+sn});
   return T}
 const taskHtml=x=>`<button class="task t-${x.c}${x.dn?' dn':''}" data-act="${x.a}"><span class="tic" aria-hidden="true">${x.ic}</span><span class="tx"><small>${x.k}</small><b>${x.t}</b><span>${x.m}</span></span><span class="go2">${x.dn?'✓':'Los'}</span></button>`;
+// Heute-Liste: offene Aufgaben oben, erledigte getrennt darunter (kompakt)
+// Freiwillige Aufgaben (fw) zählen nicht mit und stehen nach den Pflicht-Aufgaben.
+function taskList(T,head,first){const o=T.filter(x=>!x.dn&&!x.fw),f=T.filter(x=>x.fw&&!x.dn),d=T.filter(x=>x.dn),mt=first?' style="margin-top:0"':'';
+  return(o.length?`<h2 class="hh"${mt}>${head} <span class="cnt">${o.length}</span></h2>${o.map(taskHtml).join('')}`:`<h2 class="hh"${mt}>${head}</h2><p class="allok" style="margin:0 0 12px">🎉 Alles erledigt! Morgen geht es weiter.</p>`)+f.map(taskHtml).join('')
+    +(d.length?`<h2 class="hh dnh">Schon erledigt <span class="cnt">${d.length}</span></h2>${d.map(taskHtml).join('')}`:'')}
 function hub(){
   if(!P)return pfForm('first');
   view('start');const q=prof(),T=allTasks();
@@ -1048,8 +1057,7 @@ function hub(){
     <h2 class="hh">Heute dran</h2><div class="empty">${(q.sub||[]).length?'<b>🎉</b>Heute ist nichts dran.<br>Genieß den freien Tag!':'<b>🚀</b>Deine Fächer kommen bald.<br>Dann steht hier jeden Tag, was dran ist.'}</div>`;scrollTo(0,0);return}
   $('hubMain').innerHTML=`<section class="hero"><button class="hav" id="pSw" aria-label="Profil wechseln">${q.av}</button><h1>Hallo, ${esc(q.name)}! 👋</h1><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p>
     <div class="hrow"><div class="ring" style="--p:${n/T.length*100}"><span>${n}/${T.length}</span></div><div><p>${n===T.length?'Alles erledigt – stark!':`Heute ${T.length-n===1?'steht noch 1 Sache':`stehen noch ${T.length-n} Sachen`} an.`}</p><span class="hchip">🔥 ${st} ${st===1?'Tag':'Tage'} am Stück</span></div></div></section>
-    <h2 class="hh">Heute dran</h2>${T.map(taskHtml).join('')}
-    ${n===T.length?'<p class="allok">Für heute bist du fertig. Morgen geht es weiter!</p>':''}`;
+    ${taskList(T,'Noch zu tun')}`;
   scrollTo(0,0);
 }
 function actTask(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
