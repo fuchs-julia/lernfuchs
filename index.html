@@ -50,6 +50,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .subj .ic{font-size:26px;line-height:1}
 .subj.on{background:color-mix(in srgb,var(--red) 13%,transparent);color:var(--red)}
 .subj.soon{border:2px dashed var(--line);cursor:default}
+.subj.home{color:var(--ink,inherit)}.subj.home.cur{background:var(--red);color:#fff;box-shadow:0 4px 12px -4px rgba(168,50,45,.6)}
+.rsep{width:36px;height:2px;border-radius:2px;background:var(--line);margin:2px 0}
+.me{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:3px;width:62px;min-height:66px;font-size:12px;font-weight:800;color:var(--mute)}
+.me .pa{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:var(--bg,transparent);border:2px solid var(--line);box-shadow:0 0 0 3px color-mix(in srgb,var(--ochre) 35%,transparent)}
+.me span:last-child{max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me:active{transform:scale(.94)}
+.greet .dt{margin:0;font-weight:800;font-size:14px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.greet h1{font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:30px;margin:2px 0 12px;letter-spacing:0}
+.prog{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--mute)}
+.prog .bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f08a3a,var(--red))}
+.prog .bar i.full{background:var(--ok)}
 .hmain{padding:max(18px,env(safe-area-inset-top)) max(4vw,14px) 40px;width:100%;max-width:640px}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;color:#fff;background:linear-gradient(135deg,#f08a3a 0%,var(--red) 70%);box-shadow:0 10px 24px -10px rgba(168,50,45,.6)}
 .hav{position:absolute;top:14px;right:14px;z-index:1;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6);font-size:28px;display:grid;place-items:center}
@@ -106,14 +118,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @media (min-width:760px){.hub{grid-template-columns:230px minmax(0,1fr)}.rail{align-items:stretch;padding:24px 14px}
   .logo{width:auto;height:auto;background:none;box-shadow:none;display:flex;gap:10px;justify-content:flex-start;font-size:30px;padding:0 8px}.logo b{display:inline;font-family:Cinzel,serif;color:var(--red);font-size:22px}
   .subj{width:100%;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;min-height:56px;font-size:17px}
+  .rsep{width:100%}.me{width:100%;flex-direction:row;gap:12px;padding:0 8px;font-size:17px;color:inherit}.me span:last-child{max-width:none}
   .hmain{padding:32px 40px 48px}}
 </style>
 <div class="hub" id="start">
   <nav class="rail" aria-label="Fächer">
-    <button class="logo" id="hubLogo" aria-label="Lernfuchs Startseite">🦊<b>Lernfuchs</b></button>
+    <button class="subj home cur" id="hubLogo" aria-label="Heute – Startseite" aria-current="page"><span class="ic">🏠</span>Heute</button>
+    <div class="rsep" aria-hidden="true"></div>
     <button class="subj on" id="subLat"><span class="ic">🏛️</span>Latein</button>
     <span id="subKa" style="display:contents"></span>
     <div class="subj soon" aria-label="Weitere Fächer kommen bald"><span class="ic">＋</span>Bald</div>
+    <button class="me" id="pSw" aria-label="Profil wechseln"><span class="pa" id="meAv"></span><span id="meNm"></span></button>
   </nav>
   <main class="hmain" id="hubMain"></main>
 </div>
@@ -1053,10 +1068,11 @@ function hub(){
   view('start');const q=prof(),T=allTasks();
   $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
   const n=T.filter(x=>x.dn).length,st=streak(),d=new Date();
-  if(!T.length){$('hubMain').innerHTML=`<section class="hero"><button class="hav" id="pSw" aria-label="Profil wechseln">${q.av}</button><h1>Hallo, ${esc(q.name)}! 👋</h1><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p><p style="margin:0;font-weight:700">Schön, dass du da bist!</p></section>
+  $('meAv').textContent=q.av;$('meNm').textContent=q.name;
+  const head=`<section class="greet"><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p><h1>Hallo, ${esc(q.name)}! 👋</h1>`;
+  if(!T.length){$('hubMain').innerHTML=`${head}</section>
     <h2 class="hh">Heute dran</h2><div class="empty">${(q.sub||[]).length?'<b>🎉</b>Heute ist nichts dran.<br>Genieß den freien Tag!':'<b>🚀</b>Deine Fächer kommen bald.<br>Dann steht hier jeden Tag, was dran ist.'}</div>`;scrollTo(0,0);return}
-  $('hubMain').innerHTML=`<section class="hero"><button class="hav" id="pSw" aria-label="Profil wechseln">${q.av}</button><h1>Hallo, ${esc(q.name)}! 👋</h1><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p>
-    <div class="hrow"><div class="ring" style="--p:${n/T.length*100}"><span>${n}/${T.length}</span></div><div><p>${n===T.length?'Alles erledigt – stark!':`Heute ${T.length-n===1?'steht noch 1 Sache':`stehen noch ${T.length-n} Sachen`} an.`}</p><span class="hchip">🔥 ${st} ${st===1?'Tag':'Tage'} am Stück</span></div></div></section>
+  $('hubMain').innerHTML=`${head}<div class="prog" role="img" aria-label="${n} von ${T.length} geschafft"><div class="bar"><i class="${n===T.length?'full':''}" style="width:${n/T.length*100}%"></i></div><span>${n}/${T.length}</span><span>🔥 ${st}</span></div></section>
     ${taskList(T,'Noch zu tun')}`;
   scrollTo(0,0);
 }
@@ -1096,7 +1112,7 @@ $('pf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 function openProfiles(){const q=prof();
   openSheet(`<h2>Wer lernt?</h2>${P.list.map(x=>`<button class="prow${x.id===q.id?' cur':''}" data-prof="${x.id}"><span class="pa" aria-hidden="true">${x.av}</span>${esc(x.name)}${x.id===q.id?'<em>✓ aktiv</em>':''}</button>`).join('')}
   <div class="gap"></div><button class="btn soft" data-padd>＋ Neues Profil</button><div class="gap"></div><button class="btn soft" data-pedit>✏️ ${esc(q.name)} bearbeiten</button>`)}
-$('hubMain').addEventListener('click',e=>{if(e.target.closest('#pSw'))openProfiles()});
+$('pSw').onclick=openProfiles;
 sheet.addEventListener('click',e=>{
   const r=e.target.closest('[data-prof]');if(r){sheet.classList.add('hide');if(r.dataset.prof!==prof().id){P.cur=r.dataset.prof;savP();location.reload()}return}
   if(e.target.closest('[data-padd]')){sheet.classList.add('hide');pfS=null;pfArmed=false;pfForm('new')}
