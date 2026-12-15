@@ -90,12 +90,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .go2{flex:none;background:var(--red);color:#fff;font-weight:900;border-radius:99px;padding:8px 12px;font-size:15px}
 @media (max-width:420px){.tic{width:50px;height:50px;font-size:26px;border-radius:15px}.task{padding:12px}}
 .t-teal .go2{background:var(--teal)}
-.task.dn{min-height:56px;padding:8px 12px;margin-bottom:8px;border-radius:18px;background:transparent;border-style:dashed}
-.task.dn .tic{width:40px;height:40px;font-size:21px;border-radius:13px;opacity:.85}
-.task.dn .tx b{font-size:16px;margin:0}.task.dn .tx span{display:none}
+.task.dn{min-height:56px;padding:8px 12px;margin-bottom:8px;border-radius:18px;background:transparent;border-style:dashed;opacity:.6}
+.task.dn .tic{width:40px;height:40px;font-size:21px;border-radius:13px;filter:grayscale(1)}
+.task.dn .tx b{font-size:16px;margin:0;color:var(--mute)}.task.dn .tx span{display:none}
 .task.dn .go2{background:var(--ok);width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:16px}
 .hh .cnt{display:inline-block;vertical-align:3px;margin-left:6px;background:var(--red);color:#fff;border-radius:99px;padding:1px 9px;font-size:14px}
-.hh.dnh{color:var(--ok);font-size:18px}.hh.dnh .cnt{background:var(--ok)}
+.hh.dnh{color:var(--mute);font-size:18px}.hh.dnh .cnt{background:var(--mute)}
 .allok{text-align:center;font-weight:800;color:var(--ok);margin:6px 0 0}
 .nav{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .nav .chip{margin-left:auto}
