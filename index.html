@@ -451,9 +451,37 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 .goal.hit{background:linear-gradient(135deg,#3fae6c,#21894a);border:0;animation:pop .6s both}
 .goal.hit b,.goal.hit span{color:#fff}
 </style>
+<style>
+/* ---------- Englisch: Zeitformen ---------- */
+.subj.en.on{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+#run.en .tag.gold{background:linear-gradient(135deg,#3b98a5,#1f5560)}
+#run.en .mgo{background:var(--teal);box-shadow:0 4px 0 light-dark(#123840,#2f6f79)}
+.zh{font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--teal);margin:14px 0 6px}
+.zbau{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.zbau span{background:color-mix(in srgb,var(--teal) 14%,var(--card));border-radius:10px;padding:4px 10px;font-weight:800}
+.zbau i{font-style:normal;color:var(--mute);font-weight:900}
+.zsm{font-size:16px;color:var(--mute);margin:4px 0}.zsm b{color:var(--ink)}
+.zsig{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.zsig span{border:2px solid var(--teal);color:var(--teal);border-radius:99px;padding:1px 10px;font-weight:800;font-size:15px}
+.zx li{margin:4px 0}.zx small{color:var(--mute)}
+.mtxt .falle{margin-top:14px;font-size:17px}
+.zvs{display:grid;gap:10px;margin:10px 0}.zvs>div{border-radius:14px;padding:10px 12px;background:color-mix(in srgb,var(--teal) 9%,var(--card))}.zvs>div+div{background:color-mix(in srgb,var(--ochre) 14%,var(--card))}
+.zvs b{display:block;font-size:18px}.zvs>div>span{font-size:15px;color:var(--mute);font-weight:700}.zvs ul{margin:6px 0;font-size:16px}
+.zgap{display:inline-block;min-width:3.4em;border-bottom:3px solid var(--teal);color:var(--teal);text-align:center;font-weight:900;padding:0 4px}
+.zgap.ok{color:var(--ok);border-color:var(--ok)}
+.zq{font-weight:900;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.04em;margin:16px 0 8px}
+.zfix{font-weight:800;margin:0 0 10px}
+.bbank{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.bbank .ch,.build .ch{font-size:17px}
+.build .ch:not(.right):not(.wrong){border-color:var(--teal);color:var(--teal)}
+.ch.used{opacity:.25;pointer-events:none}
+.kz{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);margin:0 0 8px;min-height:60px}
+.kz>span:first-child{font-size:26px}.kz b{display:block;font-size:17px}.kz small{display:block;color:var(--mute);font-weight:700;font-size:14px}
+.kzh{font-weight:900;font-size:15px;margin:16px 0 8px;color:var(--teal)}
+</style>
 <script src="faecher/musik-3-blechblaeser.js?v=1"></script>
 <script src="faecher/geschichte-7-aegypten.js?v=1"></script>
 <script src="faecher/ium-7-binaersystem.js?v=1"></script>
+<script src="faecher/englisch-7-zeitformen.js?v=1"></script>
 <script>
 {
 // ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
@@ -814,7 +842,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(
 
 // ---------- Fächer mit Klassenarbeiten (Inhalte in faecher/<fach>-<klasse>-<thema>.js) ----------
 // Fächer mit Klassenarbeiten (Fach + Klasse = Schlüssel im Profil). Jede Klassenarbeit liegt in faecher/<…>.js (window.KA).
-const FAECHER={mus3:{name:'Musik',kl:3,ic:'🎺'},ges7:{name:'Geschichte',kl:7,ic:'🏺'},ium7:{name:'IuM',kl:7,ic:'💻'}};
+const FAECHER={eng7:{name:'Englisch',kl:7,ic:'🇬🇧',lang:1},mus3:{name:'Musik',kl:3,ic:'🎺'},ges7:{name:'Geschichte',kl:7,ic:'🏺'},ium7:{name:'IuM',kl:7,ic:'💻'}};
 const KAS=window.KA||[];
 let MU=null;const useKA=id=>(MU=KAS.find(k=>k.id===id)||null),kasOf=f=>KAS.filter(k=>k.fach===f);
 const kaFaecher=()=>((prof()&&prof().sub)||[]).filter(f=>FAECHER[f]&&kasOf(f).length);
@@ -882,9 +910,39 @@ function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${
   ${nr?`<p class="hint">🔁 Dazu ${nr===1?'1 Tag':nr+' Tage'} Wiederholung vor der Arbeit.</p>`:''}
   <div class="gap"></div><button class="btn soft" data-merk>🗂️ Merk-Karte ansehen</button>
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
+// ---------- Englisch (Sprache): Zeitformen-Training (Inhalte in faecher/englisch-7-zeitformen.js → window.EN) ----------
+// Nutzt die Übungs-Maschine der Klassenarbeiten (MU=EN). Fortschritt in S.ka['eng7-zf']: done[lerntag]={st,date}, wr = Fehler, rv = Datum Zeitformen-Mix.
+// Jeden Tag: ⏱️ Zeitformen-Mix (5 Fragen aus allen Lerntagen, frühere Fehler zuerst) + ein Lerntag (am Wochenende nur der Mix). Nichts läuft auf.
+const EN=window.EN||null,useEN=()=>(MU=EN),hasEN=()=>!!EN&&hasSub('eng7'),MIXN=5;
+function enTasks(){if(!hasEN())return[];useEN();const m=muS(),d=m.done,L=EN.lessons,t=day(),K='Englisch · ',T=[];
+  T.push(m.rv===t?{c:'teal',ic:'⏱️',k:K+'Zeitformen-Mix',t:`${MIXN} Fragen`,m:'Geschafft!',dn:1,a:'e|m'}:{c:'teal',ic:'⏱️',k:K+'Zeitformen-Mix',t:`${MIXN} Fragen aus allen Zeitformen`,m:'ca. 3 Minuten',a:'e|m'});
+  const ti=Object.keys(d).find(i=>d[i].date===t);
+  if(ti!==undefined)T.push({c:'teal',ic:L[ti].ic,k:K+'Zeitformen '+(+ti+1),t:L[ti].t,m:'Geschafft! '+'★'.repeat(d[ti].st),dn:1,a:'e'});
+  else{const nx=L.findIndex((_,i)=>!d[i]);if(nx>=0&&!isWeekend())T.push({c:'teal',ic:L[nx].ic,k:K+`Zeitformen ${nx+1} von ${L.length}`,t:L[nx].t,m:'Merk-Karte + Übungen · ca. 7 Minuten',a:'e|'+nx})}
+  return T}
+function enMix(){useEN();const m=muS(),all=EN.lessons.flatMap((l,li)=>l.steps.map((s,si)=>s[0]==='zf'?li+'.'+si:null).filter(Boolean)),wr=(m.wr||[]).filter(k=>all.includes(k));
+  const keys=shuf([...shuf(wr).slice(0,3),...shuf(all.filter(k=>!wr.includes(k)))].slice(0,MIXN));
+  mq={li:-1,mix:1,steps:keys.map(k=>({s:muStep(k),key:k})),i:0,err:0};
+  view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
+function enPage(){view('fach');useEN();$('fachT').textContent='Englisch';$('fachS').textContent='Klasse 7';const m=muS(),d=m.done,L=EN.lessons,t=day(),nx=L.findIndex((_,i)=>!d[i]);
+  const T=enTasks().map(x=>({...x,k:x.k.replace('Englisch · ','')}));
+  if(nx>=0&&!T.some(x=>!x.dn&&x.a!=='e|m'))T.push({c:'teal',ic:'➕',fw:1,k:'Freiwillig – wenn du Lust hast',t:`Zeitformen ${nx+1}: ${L[nx].t}`,m:'Zählt nicht als Pflicht',a:'e|'+nx});
+  const n=Object.keys(d).length,g=Object.values(d).filter(x=>x.st===3).length;
+  $('fachBody').innerHTML=`${taskList(T,'Heute in Englisch',1)}
+  <h2 class="hh">Alles in Englisch</h2><button class="tile teal" data-kompass><span class="bg" aria-hidden="true">🧭</span><h2>Zeitformen-Kompass</h2><p>Alle Zeitformen auf einen Blick: Bauplan, wann, Signalwörter</p><div class="tfoot"><span>${EN.K.reduce((a,k)=>a+k[2].length,0)} Zeitformen</span><span class="tpill">Ansehen</span></div></button>
+  <h2 class="hh">Zeitformen-Training</h2><p class="intro">${n} von ${L.length} geschafft · 🥇 ${g} Gold</p>
+  ${L.map((l,i)=>`<button class="li" data-enl="${i}"><b>${l.ic}</b><span>${i+1}. ${l.t}</span>${d[i]?stG(d[i].st):i===nx?'<em class="st st-next" style="background:var(--teal)">Als Nächstes</em>':''}</button>`).join('')}
+  <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
+function openKompass(){openSheet(`<h2>🧭 Zeitformen-Kompass</h2><p>Tippe eine Zeitform an – dann siehst du ihre Merk-Karte.</p>${EN.K.map(([ic,h,ids])=>`<div class="kzh">${ic} ${h}</div>${ids.map(id=>{const z=EN.Z[id];return `<button class="kz" data-kz="${id}"><span aria-hidden="true">${z.ic}</span><span><b>${z.n}</b><small>${z.kurz}</small></span></button>`}).join('')}`).join('')}
+  <div class="kzh">🔀 if-Sätze</div><p class="zsm"><b>Typ 1</b> (wahrscheinlich): if + simple present → will future<br><b>Typ 2</b> (eher unwahrscheinlich): if + simple past → would / could + Grundform</p>`);panel.scrollTop=0}
+sheet.addEventListener('click',e=>{const b=e.target.closest('[data-kz]');if(b){const c=EN.card(b.dataset.kz);openSheet(`<h2>${c[1]} ${c[2]}</h2><div class="mtxt">${c[3]}</div><div class="gap"></div><button class="btn soft" data-kback>‹ Zurück zum Kompass</button>`);panel.scrollTop=0;return}
+  if(e.target.closest('[data-kback]'))openKompass()});
+// Englische Antworten vergleichen: Groß/klein, Satzzeichen und Kurzformen egal (isn't = is not, 's = is / has, 'll = will …)
+const eN=s=>(' '+s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.!?,"“”„]/g,' ')+' ').replace(/won't/g,'will not').replace(/can't/g,'cannot').replace(/n't/g,' not').replace(/'ll/g,' will').replace(/'ve/g,' have').replace(/'m/g,' am').replace(/'re/g,' are').replace(/'d/g,' would').replace(/\s+/g,' ').trim();
+const eOk=(a,list)=>{const g=eN(a),v=[g,g.replace(/'s\b/g,' is'),g.replace(/'s\b/g,' has')].map(x=>x.replace(/\s+/g,' ').trim());return list.some(w=>v.includes(eN(w)))};
 // Fach-Seite (z. B. Musik · Klasse 3): heute fällig aus allen Klassenarbeiten + Kacheln der Klassenarbeiten
 const kaTasks=f=>kasOf(f).flatMap(k=>{useKA(k.id);return muTasks()});
-function fachPage(f){const F=FAECHER[f];if(!F)return goHome();view('fach');$('fachT').textContent=F.name;$('fachS').textContent='Klasse '+F.kl;
+function fachPage(f){const F=FAECHER[f];if(!F)return goHome();if(F.lang)return hasEN()?enPage():goHome();view('fach');$('fachT').textContent=F.name;$('fachS').textContent='Klasse '+F.kl;
   const t=day(),T=kaTasks(f).map(x=>({...x,k:x.k.replace(F.name+' · ','')})),act=[],old=[];
   for(const k of kasOf(f)){useKA(k.id);const m=muS(),n=Object.keys(m.done).filter(i=>k.lessons[i]&&!k.lessons[i].extra).length,L=nReq(k),past=m.ex&&m.ex<t;
     const st=past?'erledigt ✓':m.ex===t?'heute – viel Erfolg! 🍀':m.ex?`${dFmt(m.ex)} · noch ${dDiff(t,m.ex)===1?'1 Tag':dDiff(t,m.ex)+' Tage'}`:'Termin noch nicht eingetragen';
@@ -892,7 +950,7 @@ function fachPage(f){const F=FAECHER[f];if(!F)return goHome();view('fach');$('fa
   $('fachBody').innerHTML=`${T.length?taskList(T,'Heute in '+F.name,1):`<h2 class="hh" style="margin-top:0">Heute in ${F.name}</h2><p class="intro">Heute ist hier nichts dran. 🎉</p>`}
   <h2 class="hh">Klassenarbeiten</h2>${act.join('')||'<p class="intro">Gerade keine Klassenarbeit.</p>'}${old.length?`<h2 class="hh">Erledigt</h2>${old.join('')}`:''}
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
-$('fachBody').addEventListener('click',e=>{actTask(e);if(e.target.closest('[data-set]'))$('openSet').click()});
+$('fachBody').addEventListener('click',e=>{actTask(e);if(e.target.closest('[data-set]'))$('openSet').click();if(e.target.closest('[data-kompass]'))openKompass();const l=e.target.closest('[data-enl]');if(l){useEN();mStart(+l.dataset.enl)}});
 // Termin-Blatt: Kalender (deutsch, Mo zuerst) für die Arbeit + Lernzeit für jeden Tag von heute bis zur Arbeit
 let exS=null;
 const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -943,7 +1001,7 @@ function mReview(){const m=muS(),d=m.done,wr=(m.wr||[]).filter(k=>{const s=muSte
   const keys=shuf([...shuf(wr).slice(0,8),...pool].slice(0,8));if(!keys.length)return openPage('mus');
   mq={li:-1,steps:keys.map(k=>({s:muStep(k),key:k})),i:0,err:0};
   view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
-function mShow(){const st=$('stage');if(mq.i>=mq.steps.length)return mFinish();
+function mShow(){const st=$('stage');$('run').classList.toggle('en',MU===EN);if(mq.i>=mq.steps.length)return mFinish();
   $('pbar').style.width=Math.min(100,mq.i/mq.steps.length*100)+'%';scrollTo(0,0);
   const x=mq.steps[mq.i],s=x.s,tag=x.retry?'<span class="tag again">↻ Nochmal</span>':'<span class="tag gold">✏️ Frage</span>',next=()=>{mq.i++;mShow()};
   if(s[0]==='card'){st.innerHTML=`<div class="card mu"><span class="tag gold">📖 Lies mal</span><div class="mic" aria-hidden="true">${s[1]}</div><h2>${s[2]}</h2><div class="mtxt">${s[3]}</div></div><button class="btn go mgo" id="nx">Verstanden!</button>`;$('nx').onclick=next;return}
@@ -977,27 +1035,44 @@ function mShow(){const st=$('stage');if(mq.i>=mq.steps.length)return mFinish();
       $('ac').classList.add('hide');st.querySelectorAll('.agrid button').forEach(b=>b.disabled=true);
       st.querySelectorAll('[data-r]').forEach(b=>{const i=+b.dataset.r,v=res[i]||'0';b.classList.add(v===want[i]?'okc':'noc')});
       mAns(ok,`${s[2]}b + ${s[3]}b = ${R}b<br>Probe: ${A} + ${B} = ${A+B}`)};return}
+  if(s[0]==='zf'){const[,sent,tz,conf,ans,why]=s,opts=shuf([tz,...conf]),Zn=k=>EN.Z[k].n;let ok1=null;
+    st.innerHTML=`<div class="card mu">${tag}<p class="mq">${sent.replace('___','<span class="zgap" id="zg">___</span>')}</p><p class="zq">1 · Welche Zeitform passt?</p><div class="opts" id="zo">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${Zn(o)}</button>`).join('')}</div><div id="z2"></div></div><div id="fb"></div>`;
+    $('zo').onclick=e=>{const b=e.target.closest('.opt');if(!b||ok1!==null)return;ok1=opts[+b.dataset.k]===tz;
+      $('zo').querySelectorAll('.opt').forEach(c=>{c.disabled=true;if(opts[+c.dataset.k]===tz)c.classList.add('right')});if(!ok1)b.classList.add('wrong');
+      $('z2').innerHTML=`<p class="zq">2 · Schreib die Form</p>${ok1?'':`<p class="zfix">Richtig ist das <b>${Zn(tz)}</b> – schreib die Form damit.</p>`}<form id="f"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Form eintippen"><p class="hint">Kurzformen (’s, ’ll, n’t …) zählen auch.</p><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form>`;
+      const inp=$('inp'),done=ok2=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(x=>x.classList.add('hide'));$('zg').textContent=ans[0];$('zg').classList.toggle('ok',ok2);
+        mAns(ok1&&ok2,`${Zn(tz)} → ${ans[0]}`,why)};
+      $('f').onsubmit=ev=>{ev.preventDefault();if(!inp.value.trim())return inp.focus();const pre=(sent.split('___')[0].trim().split(' ').pop()||'').replace(/[^A-Za-z’']/g,'');done(eOk(inp.value,ans)||!!pre&&eOk(inp.value,ans.map(x=>pre+' '+x)))};$('idk').onclick=()=>done(false);setTimeout(()=>{inp.focus();$('z2').scrollIntoView({block:'nearest',behavior:'smooth'})},50)};return}
+  if(s[0]==='bau'){const[,q,want,dis,why]=s,bank=shuf([...want,...dis]),got=[];
+    const draw=()=>{$('bb').innerHTML=got.map(k=>`<button class="ch" data-u="${k}">${esc(bank[k])}</button>`).join('');$('bk').innerHTML=bank.map((w,k)=>`<button class="ch${got.includes(k)?' used':''}" data-b="${k}">${esc(w)}</button>`).join('');$('bc').disabled=!got.length};
+    st.innerHTML=`<div class="card mu">${tag}<p class="mq">${q}</p><div class="build" id="bb"></div><div class="bbank" id="bk"></div><p class="hint">Antippen fügt an, im Satz antippen nimmt es wieder weg. Nicht alle Bausteine passen.</p><button class="btn go mgo" id="bc">Prüfen</button></div><div id="fb"></div>`;draw();
+    st.querySelector('.card').onclick=e=>{const b=e.target.closest('[data-b],[data-u]');if(!b||$('bc').classList.contains('hide'))return;if(b.dataset.b!=null)got.push(+b.dataset.b);else got.splice(got.indexOf(+b.dataset.u),1);draw()};
+    $('bc').onclick=()=>{if(!got.length)return;const ok=got.map(k=>bank[k]).join(' ')===want.join(' ');$('bc').classList.add('hide');st.querySelectorAll('.ch').forEach(c=>c.disabled=true);$('bb').querySelectorAll('.ch').forEach(c=>c.classList.add(ok?'right':'wrong'));
+      mAns(ok,want.join(' '),why)};return}
+  if(s[0]==='form'){const[,q,ans,why]=s;st.innerHTML=`<div class="card mu">${tag}<p class="mq">${q.replace('___','<span class="zgap" id="zg">___</span>')}</p><form id="f"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hier schreiben"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
+    const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(b=>b.classList.add('hide'));if($('zg')){$('zg').textContent=ans[0];$('zg').classList.toggle('ok',ok)}mAns(ok,ans[0],why)};
+    $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return inp.focus();done(eOk(inp.value,ans))};$('idk').onclick=()=>done(false);inp.focus();return}
   if(s[0]==='type'){st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}</p><form id="f"><input type="text" id="inp"${s[2].every(a=>/^\d+$/.test(a))?' inputmode="numeric"':''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hier schreiben"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
     const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(b=>b.classList.add('hide'));mAns(ok,s[2][0].charAt(0).toUpperCase()+s[2][0].slice(1))};
     $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return inp.focus();done(s[2].some(a=>mNorm(a)===mNorm(inp.value)))};$('idk').onclick=()=>done(false);inp.focus()}}
-function mAns(ok,right){const x=mq.steps[mq.i];if(!x.retry&&x.key){const m=muS(),wr=m.wr||(m.wr=[]),n=wr.indexOf(x.key);if(!ok&&n<0)wr.push(x.key);else if(ok&&n>=0&&mq.li<0)wr.splice(n,1)}
+function mAns(ok,right,why){const x=mq.steps[mq.i];if(!x.retry&&x.key){const m=muS(),wr=m.wr||(m.wr=[]),n=wr.indexOf(x.key);if(!ok&&n<0)wr.push(x.key);else if(ok&&n>=0&&mq.li<0)wr.splice(n,1)}
   if(!ok&&!x.retry){mq.err++;mq.steps.push({s:x.s,key:x.key,retry:true})}
-  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Noch nicht ganz.'}${ok?'':`<span>Richtig ist: <b>${right}</b>${x.retry?'':'<br>Kommt gleich noch einmal.'}</span>`}</div>${!ok&&x.key&&muCard(x.key)?'<button class="btn soft" id="expl">📖 Erklärung lesen</button><div class="gap"></div>':''}<button class="btn go" id="nx">Weiter</button>`;
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Noch nicht ganz.'}${ok?(why?`<span>${why}</span>`:''):`<span>Richtig ist: <b>${right}</b>${why?'<br>'+why:''}${x.retry?'':'<br>Kommt gleich noch einmal.'}</span>`}</div>${!ok&&x.key&&muCard(x.key)?'<button class="btn soft" id="expl">📖 Erklärung lesen</button><div class="gap"></div>':''}<button class="btn go" id="nx">Weiter</button>`;
   if($('expl'))$('expl').onclick=()=>{const c=muCard(x.key);openSheet(`<h2>${c[1]} ${c[2]}</h2><div class="mtxt">${c[3]}</div>`);panel.scrollTop=0};
   const nb=$('nx');nb.onclick=()=>{mq.i++;mShow()};nb.focus()}
-function mFinish(){clearInterval(tick);const li=mq.li,m=muS(),d=m.done,today=day(),rv=li<0,L=rv?{ic:'🔁'}:MU.lessons[li];
+function mFinish(){clearInterval(tick);const li=mq.li,m=muS(),d=m.done,today=day(),rv=li<0,L=rv?{ic:mq.mix?'⏱️':'🔁'}:MU.lessons[li];
   const qs=rv?mq.steps.filter(x=>!x.retry).length:L.steps.filter(isQ).length,n=stars(qs,mq.err);
   if(rv)m.rv=today;else if(mq.q)(m.rp||(m.rp={}))[li]=today;if(!rv)d[li]={st:Math.max(d[li]?d[li].st:0,n),date:d[li]?d[li].date:today};if(!S.days.includes(today))S.days.push(today);save();
-  const last=!rv&&!!MU.lessons[li].probe,more=muTasks().some(x=>!x.dn);
+  const last=!rv&&!!MU.lessons[li].probe,more=(MU===EN?enTasks():muTasks()).some(x=>!x.dn);
   const nxt=more?'Für heute steht noch etwas an – gleich weiter!':m.ex===dAdd(today,1)?'Morgen ist die Arbeit – du schaffst das! 💪':'Morgen geht es weiter!';
-  view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
+  view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':mq.mix?'Mix geschafft!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
     <p>${qs-mq.err} von ${qs} beim ersten Mal richtig.</p>
     ${last?`<p><b>${n===3?'Du bist bereit für die Klassenarbeit! 💪':'Lies die Merk-Karte noch einmal – dann bist du bereit! 💪'}</b></p>`:`<p><b>${nxt}</b></p>`}${!rv&&d[li].st<3?goldBtn(li):''}<button class="btn go" id="back">Weiter</button></div>`;
   $('back').onclick=()=>goBack();$('back').focus();if($('gold'))$('gold').onclick=()=>mStart(li,mq.q?1:0);if(n===3)confetti()}
 
 // ---------- Startseite (alle Fächer) ----------
 const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-function allTasks(){return[...(hasSub('lat')?todayTasks():[]),...kaFaecher().flatMap(kaTasks)]}
+function allTasks(){return[...(hasSub('lat')?todayTasks():[]),...enTasks(),...kaFaecher().flatMap(kaTasks)]}
 function todayTasks(){
   const T=[],nx=nextRecap(),ag=S.again.length,og=oldAgain().length,agDone=S.agd===day(),doneToday=Object.values(S.done).some(d=>d.date===day());
   if(!S.asked&&!Object.keys(S.done).length&&!ag){T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Wo bist du stehen geblieben?',m:'Einmal kurz einstellen',a:'lat'})}
@@ -1025,7 +1100,7 @@ function taskList(T,head,first){const o=T.filter(x=>!x.dn&&!x.fw),f=T.filter(x=>
 function hub(){
   if(!P)return pfForm('first');
   view('start');const q=prof(),T=allTasks();
-  $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
+  $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=(hasEN()?'<button class="subj on en" data-fach="eng7"><span class="ic">🇬🇧</span>Englisch</button>':'')+kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
   const n=T.filter(x=>x.dn).length,g=goldSum(),d=new Date();
   $('meAv').textContent=q.av;$('meNm').textContent=q.name;
   const head=`<section class="greet"><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p><h1>Hallo, ${esc(q.name)}! 👋</h1>`;
@@ -1036,11 +1111,12 @@ function hub(){
   scrollTo(0,0);
 }
 function actTask(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='e')return openPage('fach:eng7');if(a.startsWith('e|')){useEN();const x=a.slice(2);return x==='m'?enMix():mStart(+x)}
   if(a.startsWith('k|')){const[,id,x]=a.split('|');if(!useKA(id))return;return x===undefined?openPage('ka:'+id):x==='r'?mReview():x[0]==='q'?mStart(+x.slice(1),1):mStart(+x)}
   if(a==='lat')openPage('home');else if(a==='again')start('again');else if(a==='det')openPage('dhome');else if(a[0]==='r')start(+a.slice(1));else if(a[0]==='s')dStart(+a.slice(1))}
 $('hubMain').addEventListener('click',actTask);$('latBody').addEventListener('click',actTask);
 const AVS=['🦊','🐼','🦁','🐯','🐸','🦉','🐙','🦄','🐲','🐬','🐨','🐧','🚀','⚽','🎨','🎸'];
-const SUBS=[['lat','🏛️','Latein · Klasse 7'],['mus3','🎺','Musik · Klasse 3'],['ges7','🏺','Geschichte · Klasse 7'],['ium7','💻','IuM · Klasse 7']];
+const SUBS=[['lat','🏛️','Latein · Klasse 7'],['eng7','🇬🇧','Englisch · Klasse 7'],['mus3','🎺','Musik · Klasse 3'],['ges7','🏺','Geschichte · Klasse 7'],['ium7','💻','IuM · Klasse 7']];
 let pfS=null;
 function pfForm(mode,id){view('pf');const q=id?P.list.find(x=>x.id===id):null;
   if(!pfS||pfS.mode!==mode||pfS.id!==id)pfS={mode,id,name:q?q.name:'',av:q?q.av:'🦊',sub:q?q.sub.slice():mode==='first'?['lat']:[]};
