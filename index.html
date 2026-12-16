@@ -912,16 +912,23 @@ function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
 // ---------- Englisch (Sprache): Zeitformen-Training (Inhalte in faecher/englisch-7-zeitformen.js → window.EN) ----------
 // Nutzt die Übungs-Maschine der Klassenarbeiten (MU=EN). Fortschritt in S.ka['eng7-zf']: done[lerntag]={st,date}, wr = Fehler, rv = Datum Zeitformen-Mix.
-// Jeden Tag: ⏱️ Zeitformen-Mix (5 Fragen aus allen Lerntagen, frühere Fehler zuerst) + ein Lerntag (am Wochenende nur der Mix). Nichts läuft auf.
+// Jeden Tag: ⏱️ Zeitformen-Mix (5 gemischte Aufgaben aus den Kapiteln, die vor heute geschafft wurden, frühere Fehler zuerst) + ein Lerntag (am Wochenende nur der Mix). Nichts läuft auf.
 const EN=window.EN||null,useEN=()=>(MU=EN),hasEN=()=>!!EN&&hasSub('eng7'),MIXN=5;
+// Mix-Pool: alle Aufgaben (nicht die Merk-Karten) aus Kapiteln, die vor heute geschafft wurden – heute Gelerntes kommt erst ab morgen in den Mix
+const enPool=()=>{const d=muS().done,t=day();return EN.lessons.flatMap((l,li)=>d[li]&&d[li].date!==t?l.steps.map((s,si)=>s[0]!=='card'?li+'.'+si:null).filter(Boolean):[])};
+const enMixCh=()=>{const d=muS().done,t=day(),c=EN.lessons.map((_,i)=>i).filter(i=>d[i]&&d[i].date!==t).map(i=>i+1);return c.length===1?'Kapitel '+c[0]:c.length?'Kapitel '+c.join(', ').replace(/, (\d+)$/,' und $1'):''};
 function enTasks(){if(!hasEN())return[];useEN();const m=muS(),d=m.done,L=EN.lessons,t=day(),K='Englisch · ',T=[];
-  T.push(m.rv===t?{c:'teal',ic:'⏱️',k:K+'Zeitformen-Mix',t:`${MIXN} Fragen`,m:'Geschafft!',dn:1,a:'e|m'}:{c:'teal',ic:'⏱️',k:K+'Zeitformen-Mix',t:`${MIXN} Fragen aus allen Zeitformen`,m:'ca. 3 Minuten',a:'e|m'});
+  if(m.rv===t)T.push({c:'teal',ic:'⏱️',k:K+'Zeitformen-Mix',t:`${MIXN} gemischte Aufgaben`,m:'Geschafft!',dn:1,a:'e|m'});
+  else if(enPool().length)T.push({c:'teal',ic:'⏱️',k:K+'Zeitformen-Mix',t:`${MIXN} gemischte Aufgaben`,m:`aus ${enMixCh()} · ca. 3 Minuten`,a:'e|m'});
   const ti=Object.keys(d).find(i=>d[i].date===t);
   if(ti!==undefined)T.push({c:'teal',ic:L[ti].ic,k:K+'Zeitformen '+(+ti+1),t:L[ti].t,m:'Geschafft! '+'★'.repeat(d[ti].st),dn:1,a:'e'});
   else{const nx=L.findIndex((_,i)=>!d[i]);if(nx>=0&&!isWeekend())T.push({c:'teal',ic:L[nx].ic,k:K+`Zeitformen ${nx+1} von ${L.length}`,t:L[nx].t,m:'Merk-Karte + Übungen · ca. 7 Minuten',a:'e|'+nx})}
   return T}
-function enMix(){useEN();const m=muS(),all=EN.lessons.flatMap((l,li)=>l.steps.map((s,si)=>s[0]==='zf'?li+'.'+si:null).filter(Boolean)),wr=(m.wr||[]).filter(k=>all.includes(k));
-  const keys=shuf([...shuf(wr).slice(0,3),...shuf(all.filter(k=>!wr.includes(k)))].slice(0,MIXN));
+// Mix: bis zu 2 frühere Fehler, Rest abwechselnd nach Aufgabenart (Zeitform wählen, Satz bauen, Form schreiben, Auswahl)
+function enMix(){useEN();const m=muS(),all=enPool();if(!all.length)return openPage('fach:eng7');const wr=shuf((m.wr||[]).filter(k=>all.includes(k))).slice(0,2);
+  const G={};shuf(all.filter(k=>!wr.includes(k))).forEach(k=>{const ty=muStep(k)[0];(G[ty]||(G[ty]=[])).push(k)});
+  const rr=[],gs=shuf(Object.values(G));for(let r=0;rr.length<all.length-wr.length;r++)gs.forEach(g=>{if(g[r])rr.push(g[r])});
+  const keys=shuf([...wr,...rr].slice(0,MIXN));
   mq={li:-1,mix:1,steps:keys.map(k=>({s:muStep(k),key:k})),i:0,err:0};
   view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
 function enPage(){view('fach');useEN();$('fachT').textContent='Englisch';$('fachS').textContent='Klasse 7';const m=muS(),d=m.done,L=EN.lessons,t=day(),nx=L.findIndex((_,i)=>!d[i]);
