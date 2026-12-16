@@ -1,6 +1,6 @@
 // Englisch · Klasse 7 – Zeitformen- und Grammatik-Training (Sprache: durchgehender Kurs, keine Klassenarbeit)
 // Quelle: Grammatik-Übersichten Englisch Klasse 5 (G14, G16–G18, G22, G28), Klasse 6 (G1–G3, G6, G8, G12, Liste der unregelmäßigen Verben),
-// Klasse 7 (G1–G5). Grammatik: Kl. 5 G23–G27, Kl. 6 G4, G5, G7, Nebensätze, G10–G12, Kl. 7 G3.
+// Klasse 7 (G1–G5). Grammatik: Kl. 5 G23–G27, Grundlagen Kl. 5 G1–G21, Kl. 6 G4, G5, G7, Nebensätze, G10–G12, Kl. 7 G3.
 // Reihenfolge der Lerntage und der Schritte NICHT ändern (Fortschritt und Fehler-Liste zeigen auf 'lerntag.schritt'). Neues nur hinten anhängen.
 // Schritte: ['card',ic,titel,html] · ['mc',frage,richtig,...falsch] · ['form',frage,[antworten],warum]
 //   ['zf',satz mit ___,zeitform,[andere zeitformen],[antworten],warum]  → 1. Zeitform antippen, 2. Form schreiben
@@ -327,6 +327,111 @@ L.push(
   ['mc','Welcher Satz ist richtig?','After I spoke to my friend, I felt much better.','After I to my friend spoke, I felt much better.','After I spoke to my friend I felt much better.'],
   ['mc','Lauren wrote to an agony aunt … because she had a problem. – Komma?','kein Komma (der Hauptsatz steht vorne)','Komma vor because'],
   ['bau','Bau den Satz: <b>Nachdem ich mit meinem Freund gesprochen hatte, fühlte ich mich viel besser.</b>',['After','I spoke','to my friend,','I felt','much better.'],['spoke I','felt I'],'Auch im Nebensatz: Subjekt – Verb – Objekt. Nebensatz vorne → Komma.']]}
+);
+
+// ---------- Grundlagen aus Klasse 5 (g:2) – hinten angehängt. Reihenfolge NICHT ändern. ----------
+L.push(
+{g:2,t:'be: am, is, are',ic:'👋',steps:[['card','👋','be: am, is, are',
+  '<table><thead><tr><th></th><th>Langform</th><th>Kurzform</th><th>verneint</th></tr></thead><tbody><tr><td>I</td><td>am</td><td>I’m</td><td>I’m not</td></tr><tr><td>you</td><td>are</td><td>you’re</td><td>you aren’t</td></tr><tr><td>he / she / it</td><td>is</td><td>he’s …</td><td>he isn’t …</td></tr><tr><td>we / you / they</td><td>are</td><td>we’re …</td><td>we aren’t …</td></tr></tbody></table>'
+  +'<div class="zh">Fragen und Kurzantworten</div><p>Subjekt und Verb tauschen die Plätze: <i>Luke is from Greenwich. → <mark>Is Luke</mark> from Greenwich?</i></p><p><i>Yes, he <b>is</b>.</i> (mit yes: Langform) · <i>No, he <b>isn’t</b>.</i> (mit no: Kurzform)</p>'
+  +'<div class="falle">❗ Bei am geht keine Kurzform mit not: <i>I’m not English.</i><br>❗ Sachen und Tiere sind <b>it</b> – kennst du das Tier beim Namen, nimmst du he oder she: <i>This is Sherlock. <b>He’s</b> a nice dog.</i></div>'],
+  ['mc','Kurzform von „I am not“?',"I'm not","I amn't","I'm n't"],
+  ['mc',G('She ___ here. (ist nicht)'),"isn't","aren't","not is"],
+  ['form','We ___ from Greenwich. (sind)',['are'],'we → <b>are</b>'],
+  ['mc','Is he from Greenwich? – Ja.','Yes, he is.',"Yes, he's.",'Yes, is he.'],
+  ['mc','Are they your friends? – Nein.',"No, they aren't.",'No, they not are.',"No, they isn't."],
+  ['bau','Frag auf Englisch: <b>Ist Luke aus Greenwich?</b>',['Is','Luke','from Greenwich?'],['Does','are'],'Frage mit be: Verb und Subjekt tauschen die Plätze.'],
+  ['mc',G('This is Sherlock, our dog. ___ a nice dog.'),"He's","It's","Its"]]},
+{g:2,t:'Fragen mit Fragewörtern und do / does',ic:'❓',steps:[['card','❓','Fragen mit Fragewörtern',
+  '<table><tbody><tr><td><b>Where …?</b></td><td>Wo …? / Woher …? (where … from)</td></tr><tr><td><b>Who …?</b></td><td>Wer …?</td></tr><tr><td><b>What …?</b></td><td>Was …?</td></tr><tr><td><b>When …?</b></td><td>Wann …?</td></tr><tr><td><b>Why …?</b></td><td>Warum …?</td></tr><tr><td><b>How …? / How old …?</b></td><td>Wie …? / Wie alt …?</td></tr></tbody></table>'
+  +'<div class="zh">Mit anderen Verben als be, can, have got</div><div class="zbau"><span>Fragewort</span><i>+</i><span>do / does</span><i>+</i><span>Subjekt</span><i>+</i><span>Vollverb</span></div><p><i>When <mark>does</mark> Olivia <mark>go</mark> to sax lessons?</i></p>'
+  +'<div class="falle">❗ where heißt nicht „wer“, who heißt nicht „wo“.<br>❗ Fragst du nach dem <b>Subjekt</b>, kein do: <i>Who likes you?</i> (Wer mag dich?) – aber: <i>Who do you like?</i> (Wen magst du?)<br>❗ Nie do / does mit be oder can: <i>Are you in the kitchen?</i> · <i>Can she play tennis?</i></div>'],
+  ['mc','„Wer ist immer ruhig?“','Who is always quiet?','Where is always quiet?','Who does is always quiet?'],
+  ['mc',G("___ are you from? – I'm from Greenwich."),'Where','Who','What'],
+  ['mc',G("___ old are you, Dave? – I'm eleven."),'How','What','Who'],
+  ['bau','Frag auf Englisch: <b>Wann geht Olivia zum Saxofonunterricht?</b>',['When','does','Olivia','go','to sax lessons?'],['goes','do'],'Fragewort + <b>does</b> + Subjekt + <b>Grundform</b>.'],
+  ['mc','„Wer mag dich?“','Who likes you?','Who does like you?','Who do you like?'],
+  ['mc','„Wen magst du?“','Who do you like?','Who likes you?','Who you like?'],
+  ['mc','Welche Frage ist richtig?','Are you in the kitchen?','Do you be in the kitchen?','Does you are in the kitchen?'],
+  ['mc','Welche Frage ist richtig?','Can she play tennis?','Does she can play tennis?','Do she can play tennis?']]},
+{g:2,t:'my, your, his … und Luke’s',ic:'🏷️',steps:[['card','🏷️','Possessivbegleiter und s-Genitiv',
+  '<table><tbody><tr><td>I</td><td><b>my</b></td><td>mein</td></tr><tr><td>you</td><td><b>your</b></td><td>dein</td></tr><tr><td>he</td><td><b>his</b></td><td>sein</td></tr><tr><td>she</td><td><b>her</b></td><td>ihr</td></tr><tr><td>it</td><td><b>its</b></td><td>sein</td></tr><tr><td>we</td><td><b>our</b></td><td>unser</td></tr><tr><td>you</td><td><b>your</b></td><td>euer / Ihr</td></tr><tr><td>they</td><td><b>their</b></td><td>ihr</td></tr></tbody></table>'
+  +'<p class="zsm">Nur eine Form: my sister – my brother – my parents. Nicht immer wie im Deutschen: <i>Das Mädchen … Seine Familie …</i> = <i><b>Her</b> family …</i></p>'
+  +'<div class="zh">s-Genitiv</div><ul><li><b>’s</b>: Luke’s house, the girl’s house</li><li>Nomen auf -s: nur <b>’</b>: the Elliots’ house, the girls’ house</li><li>mehrere Namen: ’s nur beim letzten: Luke and Dave’s teacher</li></ul>'
+  +'<div class="falle">❗ <b>you’re</b> (= you are) ≠ <b>your</b> · <b>it’s</b> (= it is) ≠ <b>its</b><br><i>It’s a nice house. Its door is green.</i></div>'],
+  ['mc',G('This is Pia. ___ name is Pia.'),'Her','His',"She's"],
+  ['mc',G('Sherlock is ___ dog, Luke and Jamie. (euer)'),'your','their','our'],
+  ['mc',G("It's a nice house. ___ door is green."),'Its',"It's"],
+  ['mc',G('___ a nice dog. (Du bist)'),"You're",'Your'],
+  ['mc','„Das Mädchen ist nett. Seine Familie ist in London.“','The girl is nice. Her family is in London.','The girl is nice. Its family is in London.','The girl is nice. His family is in London.'],
+  ['form','das Haus von Luke: ___ house',["Luke's"],'Name + <b>’s</b>'],
+  ['form','das Haus der Elliots: the ___ house',["Elliots'"],'Nomen auf -s: nur ein Apostroph <b>’</b>'],
+  ['mc','„Mr Swindon ist der Lehrer von Luke und Dave.“',"Mr Swindon is Luke and Dave's teacher.","Mr Swindon is Luke and Daves teacher.","Mr Swindon is the teacher's Luke and Dave."]]},
+{g:2,t:'me, him, her, us, them',ic:'👉',steps:[['card','👉','Objektformen der Personalpronomen',
+  '<table><thead><tr><th>Subjekt</th><th>Objekt</th></tr></thead><tbody><tr><td>I</td><td><b>me</b></td></tr><tr><td>you</td><td><b>you</b></td></tr><tr><td>he</td><td><b>him</b></td></tr><tr><td>she</td><td><b>her</b></td></tr><tr><td>it</td><td><b>it</b></td></tr><tr><td>we</td><td><b>us</b></td></tr><tr><td>you</td><td><b>you</b></td></tr><tr><td>they</td><td><b>them</b></td></tr></tbody></table>'
+  +'<p>Die Objektform brauchst du, wenn das Pronomen Objekt ist (Wem? Wen oder was?): <i>I love rabbits. – Rabbits love <mark>me</mark>.</i></p>'
+  +'<div class="falle">❗ Nur eine Objektform: <i>Can you help me?</i> (mir) · <i>Look at me.</i> (mich)<br>❗ Deutsches „sie / Sie“: she · it (die Katze) · her · you (Höflichkeit) · them</div>'],
+  ['form','Rabbits love ___. (mich)',['me'],'I → <b>me</b>'],
+  ['form','I like ___. (ihn)',['him'],'he → <b>him</b>'],
+  ['form','Can I talk to ___? (mit ihr)',['her'],'she → <b>her</b>'],
+  ['form','Holly can come with ___. (uns)',['us'],'we → <b>us</b>'],
+  ['form','You can see ___ in the park. (sie – mehrere)',['them'],'they → <b>them</b>'],
+  ['mc','„Kannst du mir helfen?“','Can you help me?','Can you help I?','Can you help my?'],
+  ['mc',G('This is a cat. ___ is black. (Sie)'),'It','She','Her'],
+  ['mc',G("I can't hear ___, Mr Swindon. (Sie)"),'you','them','her']]},
+{g:2,t:'have got',ic:'🎒',steps:[['card','🎒','have got',
+  '<div class="zbau"><span>I / you / we / they</span><i>+</i><span>have got (’ve got)</span></div><div class="zbau"><span>he / she / it</span><i>+</i><span><b>has</b> got (’s got)</span></div>'
+  +'<p class="zsm">Verneint: not steht <b>zwischen</b> have und got: <i>Holly <b>hasn’t got</b> her lucky charm.</i><br>Frage: <b>Have / Has</b> + Subjekt + <b>got</b>: <i>Has she got a blue school uniform? – Yes, she has. / No, she hasn’t.</i></p>'
+  +'<div class="falle">❗ Nicht: <i>We’ven’t got a pet.</i> Richtig: <i>We <b>haven’t got</b> a pet.</i><br>❗ have got: <i>Have you got time today?</i> · have als Vollverb mit do: <i>Do you have fun at school?</i></div>'],
+  ['form','She ___ two guinea pigs. (hat – have got)',['has got'],'she → <b>has got</b>'],
+  ['mc',G('We ___ a pet.'),"haven't got","'ven't got","don't have got"],
+  ['bau','Verneine: <b>Holly has got her lucky charm.</b>',['Holly',"hasn't got",'her lucky charm.'],["haven't got","doesn't"],'he / she / it → <b>hasn’t got</b>.'],
+  ['bau','Frag auf Englisch: <b>Hat er einen Bruder?</b>',['Has','he','got','a brother?'],['Does','have'],'<b>Has</b> + Subjekt + <b>got</b>?'],
+  ['mc','Have you got a pen? – Ja.','Yes, I have.','Yes, I have got.',"Yes, I've."],
+  ['mc','Has she got green pens? – Nein.',"No, she hasn't.","No, she haven't.","No, she doesn't."]]},
+{g:2,t:'Plural und there is / there are',ic:'🐭',steps:[['card','🐭','Plural und there is / there are',
+  '<div class="zh">Plural</div><p>Fast immer <b>+ s</b>: a dog – two dog<b>s</b>.<br>Ausnahmen: a family – two famil<b>ies</b>, a hobby – two hobb<b>ies</b>. Unregelmäßig: mouse – <b>mice</b>.</p>'
+  +'<div class="zh">there is / there are</div><p>= es gibt, da ist / da sind</p><table><tbody><tr><td>Singular</td><td><i>There <b>is</b> a mouse under the chair.</i><br><i><b>Is there</b> a mouse …? – Yes, there is. / No, there isn’t.</i></td></tr><tr><td>Plural</td><td><i>There <b>are</b> two mice.</i><br><i><b>Are there</b> two mice …? – Yes, there are. / No, there aren’t.</i></td></tr></tbody></table>'],
+  ['form','Plural von <b>family</b>',['families'],'Konsonant + y → <b>ies</b>'],
+  ['form','Plural von <b>mouse</b>',['mice'],'Unregelmäßig: mouse – <b>mice</b>'],
+  ['form','Plural von <b>hobby</b>',['hobbies'],'Konsonant + y → <b>ies</b>'],
+  ['mc',G('There ___ two mice under the chair.'),'are','is'],
+  ['mc',G('There ___ a mouse under the chair.'),'is','are'],
+  ['mc','Is there a mouse under the chair? – Nein.',"No, there isn't.","No, it isn't.","No, there aren't."],
+  ['bau','Frag auf Englisch: <b>Sind da zwei Mäuse unter dem Stuhl?</b>',['Are','there','two mice','under the chair?'],['Is','mouses'],'Plural: <b>Are there</b> …?']]},
+{g:2,t:'Wortstellung und always, often, never',ic:'🧱',steps:[['card','🧱','Wortstellung und Häufigkeitsadverbien',
+  '<p>😎 <b>S – V – O</b> – das steht fast immer so! Danach Ort und Zeit: zuerst der <b>Ort</b>, dann die <b>Zeit</b> (O vor Z, wie im Alphabet).</p>'
+  +'<p><i>Olivia goes to Art Club on Mondays.</i> · Zeit auch am Anfang: <i>On Mondays Olivia goes to Art Club.</i></p>'
+  +'<div class="zh">always, usually, often, sometimes, never</div><ul><li>vor dem Vollverb: <i>I <mark>always</mark> go to school by bike.</i></li><li>nach be: <i>Olivia and Holly are <mark>never</mark> late for school.</i></li><li>bei have got dazwischen: <i>Olivia has <mark>never</mark> got time.</i></li><li>bei can zwischen can und Vollverb: <i>They can <mark>usually</mark> eat lunch at school.</i></li><li>sometimes in verneinten Sätzen vor dem (Hilfs-)Verb: <i>Jay <mark>sometimes</mark> can’t go out on Saturday.</i></li></ul>'
+  +'<div class="falle">❗ Zeitangaben stehen am Satzanfang oder -ende, nie in der Mitte: <i>Olivia always plays netball on Tuesdays.</i> – Olivia spielt immer dienstags Korbball.</div>'],
+  ['bau','Bau den Satz: <b>Olivia geht montags zum Kunstclub.</b>',['Olivia','goes','to Art Club','on Mondays.'],['go'],'S – V – Ort – Zeit.'],
+  ['bau','Bau den Satz: <b>Olivia spielt immer dienstags Korbball.</b>',['Olivia','always','plays','netball','on Tuesdays.'],['play'],'always vor dem Vollverb, die Zeit ans Ende.'],
+  ['mc','Welcher Satz ist richtig?','Olivia and Holly are never late for school.','Olivia and Holly never are late for school.','Never Olivia and Holly are late for school.'],
+  ['mc','Welcher Satz ist richtig?','Olivia has never got time.','Olivia never has got time.','Olivia has got never time.'],
+  ['mc','Welcher Satz ist richtig?','They can usually eat lunch at school.','They can eat usually lunch at school.','They can eat lunch usually at school.'],
+  ['mc','Welcher Satz ist richtig?',"Jay sometimes can't go out on Saturday.","Jay can't sometimes go out on Saturday.","Jay can't go sometimes out on Saturday."],
+  ['mc','Ort und Zeit – was kommt zuerst?','zuerst der Ort, dann die Zeit','zuerst die Zeit, dann der Ort']]},
+{g:2,t:'Imperativ: Come here! Don’t forget …',ic:'📢',steps:[['card','📢','Der Imperativ',
+  '<p>Mit dem Imperativ forderst du jemanden auf, etwas zu tun – oder nicht zu tun.</p>'
+  +'<div class="zbau"><span>Grundform</span></div><p><i>Look at this! · Come here. · Be polite.</i></p>'
+  +'<div class="zbau"><span>Don’t</span><i>+</i><span>Grundform</span></div><p><i>Don’t forget your planner. · Don’t bring your phone to school, please.</i></p>'
+  +'<p class="zsm">Immer gleich – egal, wie viele Personen du ansprichst. Ein Ausrufezeichen nur bei Aufregung oder Betonung.</p>'
+  +'<div class="falle">😎 Bei Verboten – sei ganz Ohr – setz einfach ein don’t davor.</div>'],
+  ['mc','„Sei höflich.“','Be polite.','Are polite.','You be polite.'],
+  ['mc','„Vergiss dein Hausaufgabenheft nicht.“',"Don't forget your planner.",'Not forget your planner.','Forget not your planner.'],
+  ['form','„Komm her.“ – ___ here.',['Come'],'Imperativ = <b>Grundform</b>'],
+  ['form','„Bring dein Handy bitte nicht mit in die Schule.“ – ___ bring your phone to school, please.',["Don't"],'Verbot: <b>Don’t</b> + Grundform'],
+  ['mc','Wie viele Formen hat der Imperativ?','eine – immer die Grundform','zwei – Singular und Plural','drei']]},
+{g:2,t:'Mengen mit of: a bottle of water',ic:'🥛',steps:[['card','🥛','Mengen mit of',
+  '<div class="zbau"><span>Mengenwort</span><i>+</i><span>of</span><i>+</i><span>Nomen</span></div>'
+  +'<table><tbody><tr><td>a bottle of water</td><td>eine Flasche Wasser</td></tr><tr><td>a packet of biscuits</td><td>eine Packung Kekse</td></tr><tr><td>two bags of sweets</td><td>zwei Tüten Bonbons</td></tr><tr><td>two glasses of orange juice</td><td>zwei Gläser Orangensaft</td></tr><tr><td>two kilograms of sugar</td><td>zwei Kilogramm Zucker</td></tr><tr><td>three pieces of cake</td><td>drei Stück Kuchen</td></tr></tbody></table>'
+  +'<div class="falle">❗ Vor nicht zählbaren Dingen brauchst du im Englischen immer ein Mengenwort: „Ich hätte gern ein Brot.“ = <i>Can I have <b>a loaf of</b> bread, please?</i></div>'],
+  ['mc','„eine Flasche Wasser“','a bottle of water','a bottle water','a water bottle of'],
+  ['mc','„zwei Gläser Orangensaft“','two glasses of orange juice','two glass of orange juice','two glasses orange juice'],
+  ['form','„drei Stück Kuchen“ – three ___ of cake',['pieces'],'drei Stück = three <b>pieces</b> of'],
+  ['form','„eine Packung Kekse“ – a ___ of biscuits',['packet'],'a <b>packet</b> of biscuits'],
+  ['form','„zwei Kilogramm Zucker“ – two ___ sugar',['kilograms of'],'Mengenwort + <b>of</b>: two kilograms of sugar'],
+  ['mc','„Ich hätte gern ein Brot.“','Can I have a loaf of bread, please?','Can I have a bread, please?','Can I have one bread, please?']]}
 );
 // Kompass: alle Zeitformen auf dem Zeitstrahl
 const K=[['⏪','Vergangenheit',['spa']],['🌉','Brücke: Vergangenheit → jetzt',['ppf','ppp']],['📍','Gegenwart',['spr','prp']],['🚀','Zukunft',['gtf','wil']]];

@@ -481,7 +481,7 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 <script src="faecher/musik-3-blechblaeser.js?v=1"></script>
 <script src="faecher/geschichte-7-aegypten.js?v=1"></script>
 <script src="faecher/ium-7-binaersystem.js?v=1"></script>
-<script src="faecher/englisch-7-zeitformen.js?v=2"></script>
+<script src="faecher/englisch-7-zeitformen.js?v=3"></script>
 <script>
 {
 // ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
@@ -914,8 +914,8 @@ function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${
 // Nutzt die Übungs-Maschine der Klassenarbeiten (MU=EN). Fortschritt in S.ka['eng7-zf']: done[lerntag]={st,date}, wr = Fehler, rv = Datum Zeitformen-Mix.
 // Jeden Tag: ⏱️ Zeitformen-Mix (5 gemischte Aufgaben aus den Kapiteln, die vor heute geschafft wurden, frühere Fehler zuerst) + ein Lerntag (am Wochenende nur der Mix). Nichts läuft auf.
 const EN=window.EN||null,useEN=()=>(MU=EN),hasEN=()=>!!EN&&hasSub('eng7'),MIXN=5;
-// Kapitel-Namen: Zeitformen 1–11, danach Grammatik (g:1) mit eigener Zählung
-const enLab=i=>{const L=EN.lessons,g=L.filter(l=>l.g),z=L.filter(l=>!l.g);return L[i].g?`Grammatik ${g.indexOf(L[i])+1} von ${g.length}`:`Zeitformen ${z.indexOf(L[i])+1} von ${z.length}`};
+// Kapitel-Namen: Zeitformen 1–11, Grammatik (g:1), Grundlagen Klasse 5 (g:2), je mit eigener Zählung
+const ENG=['Zeitformen','Grammatik','Grundlagen'],enLab=i=>{const L=EN.lessons,g=L[i].g||0,x=L.filter(l=>(l.g||0)===g);return `${ENG[g]} ${x.indexOf(L[i])+1} von ${x.length}`};
 // Mix-Pool: alle Aufgaben (nicht die Merk-Karten) aus Kapiteln, die vor heute geschafft wurden – heute Gelerntes kommt erst ab morgen in den Mix
 const enPool=()=>{const d=muS().done,t=day();return EN.lessons.flatMap((l,li)=>d[li]&&d[li].date!==t?l.steps.map((s,si)=>s[0]!=='card'?li+'.'+si:null).filter(Boolean):[])};
 const enGr=()=>enPool().some(k=>EN.lessons[+k.split('.')[0]].g),enMixN=()=>enGr()?'Mix: Zeitformen + Grammatik':'Zeitformen-Mix';
@@ -941,7 +941,7 @@ function enPage(){view('fach');useEN();$('fachT').textContent='Englisch';$('fach
   if(nx>=0&&!T.some(x=>!x.dn&&x.a!=='e|m'))T.push({c:'teal',ic:'➕',fw:1,k:'Freiwillig – wenn du Lust hast',t:`${enLab(nx).replace(/ von \d+/,'')}: ${L[nx].t}`,m:'Zählt nicht als Pflicht',a:'e|'+nx});
     $('fachBody').innerHTML=`${taskList(T,'Heute in Englisch',1)}
   <h2 class="hh">Alles in Englisch</h2><button class="tile teal" data-kompass><span class="bg" aria-hidden="true">🧭</span><h2>Zeitformen-Kompass</h2><p>Alle Zeitformen auf einen Blick: Bauplan, wann, Signalwörter</p><div class="tfoot"><span>${EN.K.reduce((a,k)=>a+k[2].length,0)} Zeitformen</span><span class="tpill">Ansehen</span></div></button>
-  ${[['Zeitformen-Training',0],['Grammatik-Training',1]].map(([h,g])=>{const ix=L.map((l,i)=>i).filter(i=>!!L[i].g===!!g),n=ix.filter(i=>d[i]).length,gd=ix.filter(i=>d[i]&&d[i].st===3).length;
+  ${[['Zeitformen-Training',0],['Grammatik-Training',1],['Grundlagen aus Klasse 5',2]].map(([h,g])=>{const ix=L.map((l,i)=>i).filter(i=>(L[i].g||0)===g),n=ix.filter(i=>d[i]).length,gd=ix.filter(i=>d[i]&&d[i].st===3).length;
     return `<h2 class="hh">${h}</h2><p class="intro">${n} von ${ix.length} geschafft · 🥇 ${gd} Gold</p>${ix.map((i,k)=>`<button class="li" data-enl="${i}"><b>${L[i].ic}</b><span>${k+1}. ${L[i].t}</span>${d[i]?stG(d[i].st):i===nx?'<em class="st st-next" style="background:var(--teal)">Als Nächstes</em>':''}</button>`).join('')}`}).join('')}
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
 function openKompass(){openSheet(`<h2>🧭 Zeitformen-Kompass</h2><p>Tippe eine Zeitform an – dann siehst du ihre Merk-Karte.</p>${EN.K.map(([ic,h,ids])=>`<div class="kzh">${ic} ${h}</div>${ids.map(id=>{const z=EN.Z[id];return `<button class="kz" data-kz="${id}"><span aria-hidden="true">${z.ic}</span><span><b>${z.n}</b><small>${z.kurz}</small></span></button>`}).join('')}`).join('')}
