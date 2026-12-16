@@ -914,10 +914,10 @@ function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${
   ${nr?`<p class="hint">🔁 Dazu ${nr===1?'1 Tag':nr+' Tage'} Wiederholung vor der Arbeit.</p>`:''}
   <div class="gap"></div><button class="btn soft" data-merk>🗂️ Merk-Karte ansehen</button>
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
-// ---------- 🎯 Fokus: Themen hervorheben, z. B. zur Vorbereitung auf eine Klassenarbeit ----------
+// ---------- 📝 KA-Vorbereitung (im Code „Fokus“, fk): Themen für eine Klassenarbeit auswählen ----------
 // Allgemein für jeden Kurs mit Kapiteln (MU.lessons, Fortschritt muS()): muS().fk={ids:[kapitel …],ex:'JJJJ-MM-TT'|'',dn:{kapitel:datum}}.
-// Beliebig viele Themen. dn = in dieser Fokus-Runde schon geübt. Mit Datum: Themen bis zum Vortag verteilt (wird es knapp: mehrere pro Tag),
-// auch am Wochenende; ohne Datum: ein Thema pro Tag (Wochenende nur Mix). Danach jeden Tag der Fokus-Mix (8 Aufgaben). Nach dem Datum endet der Fokus von selbst.
+// Beliebig viele Themen. dn = in dieser Vorbereitung schon geübt. Mit Datum: Themen bis zum Vortag verteilt (wird es knapp: mehrere pro Tag),
+// auch am Wochenende; ohne Datum: ein Thema pro Tag (Wochenende nur Mix). Danach jeden Tag der KA-Mix (8 Aufgaben). Nach dem Datum endet sie von selbst.
 let fkS=null;
 const fkGet=()=>{const m=muS(),f=m.fk,t=day();if(f&&f.ex&&f.ex<t){delete m.fk;save();return null}if(f&&!f.dn)f.dn={};return f||null};
 const fkPool=()=>{const f=fkGet(),d=muS().done,t=day();return f.ids.filter(i=>MU.lessons[i]&&(d[i]&&d[i].date!==t||f.dn[i]&&f.dn[i]!==t)).flatMap(li=>MU.lessons[li].steps.map((s,si)=>s[0]!=='card'?li+'.'+si:null).filter(Boolean))};
@@ -926,10 +926,10 @@ const fkPlan=f=>{const t=day(),ids=f.ids.filter(i=>MU.lessons[i]).sort((a,b)=>a-
 const fkMixN=()=>fkPlan(fkGet()).rest.length?MIXN:8;
 // Aufgaben von heute im Fokus (ersetzt den normalen Plan). K = Präfix der Anzeige, A = Aktion (z. B. 'e'), lab(i) = Kapitel-Name
 function fkTasks(K,A,lab){const f=fkGet();if(!f)return null;const m=muS(),L=MU.lessons,t=day(),T=[],P=fkPlan(f);
-  if(f.ex===t)return[{c:'teal',ic:'🍀',k:K+'🎯 Fokus',t:'Heute ist die Arbeit!',m:'Viel Erfolg – du hast gut geübt.',dn:1,a:A}];
-  const k=K+'🎯 Fokus'+(f.ex?` · ${dDiff(t,f.ex)===1?'Arbeit morgen':'noch '+dDiff(t,f.ex)+' Tage'}`:'');
-  if(m.rv===t)T.push({c:'teal',ic:'⏱️',k,t:'Fokus-Mix',m:'Geschafft!',dn:1,a:A+'|m'});
-  else if(fkPool().length)T.push({c:'teal',ic:'⏱️',k,t:`Fokus-Mix · ${fkMixN()} Aufgaben`,m:P.rest.length?'aus deinen Fokus-Themen · ca. 3 Minuten':'Wiederholung aller Fokus-Themen · ca. 5 Minuten',a:A+'|m'});
+  if(f.ex===t)return[{c:'teal',ic:'🍀',k:K+'📝 KA-Vorbereitung',t:'Heute ist die Klassenarbeit!',m:'Viel Erfolg – du hast gut geübt.',dn:1,a:A}];
+  const k=K+'📝 KA-Vorbereitung'+(f.ex?` · ${dDiff(t,f.ex)===1?'Arbeit morgen':'noch '+dDiff(t,f.ex)+' Tage'}`:'');
+  if(m.rv===t)T.push({c:'teal',ic:'⏱️',k,t:'KA-Mix',m:'Geschafft!',dn:1,a:A+'|m'});
+  else if(fkPool().length)T.push({c:'teal',ic:'⏱️',k,t:`KA-Mix · ${fkMixN()} Aufgaben`,m:P.rest.length?'aus deinen KA-Themen · ca. 3 Minuten':'Wiederholung aller KA-Themen · ca. 5 Minuten',a:A+'|m'});
   P.tod.forEach(i=>T.push({c:'teal',ic:L[i].ic,k,t:L[i].t,m:'Geschafft!',dn:1,a:A}));
   if(f.ex||!isWeekend())P.rest.slice(0,Math.max(0,P.per-P.tod.length)).forEach(i=>T.push({c:'teal',ic:L[i].ic,k,t:L[i].t,m:`${lab(i).replace(/ von \d+/,'')} · Merk-Karte + Übungen`,a:A+'|'+i}));
   return T}
@@ -940,14 +940,14 @@ function fkCal(){const t=day(),dw=(pd(t).getDay()+6)%7,st=dAdd(t,fkS.off*42-dw),
   const a=pd(st),z=pd(dAdd(st,41)),head=a.getMonth()===z.getMonth()?`${MON[a.getMonth()]} ${a.getFullYear()}`:`${MON[a.getMonth()]} – ${MON[z.getMonth()]} ${z.getFullYear()}`;
   return `<div class="calh"><button class="calb" data-fko="-1"${fkS.off?'':' disabled'} aria-label="Früher">‹</button><b>${head}</b><button class="calb" data-fko="1" aria-label="Später">›</button></div><div class="cal">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<i>${w}</i>`).join('')}${cells.join('')}</div>`}
 function fkHtml(){const L=MU.lessons,n=fkS.ids.length,t=day(),left=fkS.ex?dDiff(t,fkS.ex):0,per=fkS.ex?Math.ceil(n/Math.max(1,left)):1;
-  return `<div class="fksh"><h2>🎯 Fokus</h2><p>Wähle die Themen, die du üben willst – zum Beispiel für eine Klassenarbeit oder weil ihr sie gerade im Unterricht habt.</p>
+  return `<div class="fksh"><h2>📝 Auf die KA vorbereiten</h2><p>Welche Themen kommen in der Klassenarbeit dran? Tippe sie an – die App verteilt sie bis zum Termin.</p>
   <span class="lbl">Welche Themen? <span class="fkn">${n} gewählt</span></span>
   ${fkS.groups.map(([h,ix])=>`<div class="kzh">${h}</div><div class="opts">${ix.map(i=>{const on=fkS.ids.includes(i);return `<button class="opt pre fkp${on?' on':''}" data-fki="${i}" aria-pressed="${on}"><span class="onum">${on?'✓':''}</span>${L[i].ic} ${L[i].t}</button>`}).join('')}</div>`).join('')}
-  <span class="lbl">Bis wann? <small style="font-weight:700;color:var(--mute)">(freiwillig)</small></span>${fkCal()}
-  <p class="exsel">${fkS.ex?`📝 Arbeit am <b>${pd(fkS.ex).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</b> <button class="link" data-fkd="">ohne Datum</button>`:'Ohne Datum – tippe einen Tag an, wenn es eine Klassenarbeit gibt.'}</p>
-  ${n?`<p class="hint">🗓️ ${fkS.ex?`${n} ${n===1?'Thema':'Themen'} in ${left} ${left===1?'Tag':'Tagen'} → ${per} ${per===1?'Thema':'Themen'} pro Tag${per>1?' (es wird knapp)':''}`:`Jeden Tag ein Thema (${n} Tage)`}, dazu der Fokus-Mix. Danach jeden Tag der Fokus-Mix zum Wiederholen.</p>`:''}
-  <button class="btn go mgo" data-fksave${n?'':' disabled'}>${n?'Fokus starten':'Erst Themen antippen'}</button>
-  ${muS().fk?'<div class="row"><button class="link" data-fkdel>Fokus beenden</button></div>':''}</div>`}
+  <span class="lbl">Wann ist die KA? <small style="font-weight:700;color:var(--mute)">(freiwillig)</small></span>${fkCal()}
+  <p class="exsel">${fkS.ex?`📝 Arbeit am <b>${pd(fkS.ex).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</b> <button class="link" data-fkd="">ohne Datum</button>`:'Ohne Datum – tippe den Tag der Klassenarbeit an.'}</p>
+  ${n?`<p class="hint">🗓️ ${fkS.ex?`${n} ${n===1?'Thema':'Themen'} in ${left} ${left===1?'Tag':'Tagen'} → ${per} ${per===1?'Thema':'Themen'} pro Tag${per>1?' (es wird knapp)':''}`:`Jeden Tag ein Thema (${n} Tage)`}, dazu der KA-Mix. Danach jeden Tag der KA-Mix zum Wiederholen.</p>`:''}
+  <button class="btn go mgo" data-fksave${n?'':' disabled'}>${n?'Vorbereitung starten':'Erst Themen antippen'}</button>
+  ${muS().fk?'<div class="row"><button class="link" data-fkdel>Vorbereitung beenden</button></div>':''}</div>`}
 function fkOpen(groups,after){const f=fkGet();fkS={ids:f?f.ids.slice():[],ex:f?f.ex||'':'',off:0,groups,after};
   if(fkS.ex)fkS.off=Math.max(0,Math.floor(dDiff(dAdd(day(),-((pd(day()).getDay()+6)%7)),fkS.ex)/42));openSheet(fkHtml());panel.scrollTop=0}
 const fkRe=()=>{const y=panel.scrollTop;openSheet(fkHtml());panel.scrollTop=y};
@@ -988,12 +988,12 @@ function enMix(){useEN();const m=muS(),fk=!!fkGet(),N=fk?fkMixN():MIXN,all=fk?fk
 function enPage(){view('fach');useEN();$('fachT').textContent='Englisch';$('fachS').textContent='Klasse 7';const m=muS(),d=m.done,L=EN.lessons,t=day(),nx=L.findIndex((_,i)=>!d[i]);
   const T=enTasks().map(x=>({...x,k:x.k.replace('Englisch · ','')})),fk=fkGet(),P=fk&&fkPlan(fk);
   if(nx>=0&&!T.some(x=>!x.dn&&x.a!=='e|m'))T.push({c:'teal',ic:'➕',fw:1,k:'Freiwillig – wenn du Lust hast',t:`${enLab(nx).replace(/ von \d+/,'')}: ${L[nx].t}`,m:'Zählt nicht als Pflicht',a:'e|'+nx});
-    const fb=fk?`<button class="exam fk" data-fokus><span class="eic" aria-hidden="true">🎯</span><span><b>Fokus: ${fk.ids.length} ${fk.ids.length===1?'Thema':'Themen'}</b><small>${fk.ex?`${dFmt(fk.ex)} · ${fk.ex===t?'heute – viel Erfolg! 🍀':dDiff(t,fk.ex)===1?'morgen':'noch '+dDiff(t,fk.ex)+' Tage'}`:'ohne Datum'} · ${P.ids.length-P.rest.length} von ${P.ids.length} geübt</small></span><em>Ändern</em></button>`
-    :`<button class="exam fk add" data-fokus><span class="eic" aria-hidden="true">🎯</span><span><b>Themen hervorheben</b><small>Für eine Klassenarbeit oder was gerade im Unterricht dran ist</small></span></button>`;
+    const fb=fk?`<button class="exam fk" data-fokus><span class="eic" aria-hidden="true">📝</span><span><b>KA-Vorbereitung: ${fk.ids.length} ${fk.ids.length===1?'Thema':'Themen'}</b><small>${fk.ex?`${dFmt(fk.ex)} · ${fk.ex===t?'heute – viel Erfolg! 🍀':dDiff(t,fk.ex)===1?'morgen':'noch '+dDiff(t,fk.ex)+' Tage'}`:'ohne Datum'} · ${P.ids.length-P.rest.length} von ${P.ids.length} geübt</small></span><em>Ändern</em></button>`
+    :`<button class="exam fk add" data-fokus><span class="eic" aria-hidden="true">📝</span><span><b>Auf eine Klassenarbeit vorbereiten</b><small>Themen auswählen – die App plant bis zum Termin</small></span></button>`;
   $('fachBody').innerHTML=`${fb}${taskList(T,'Heute in Englisch')}
   <h2 class="hh">Alles in Englisch</h2><button class="tile teal" data-kompass><span class="bg" aria-hidden="true">🧭</span><h2>Zeitformen-Kompass</h2><p>Alle Zeitformen auf einen Blick: Bauplan, wann, Signalwörter</p><div class="tfoot"><span>${EN.K.reduce((a,k)=>a+k[2].length,0)} Zeitformen</span><span class="tpill">Ansehen</span></div></button>
   ${[['Zeitformen-Training',0],['Grammatik-Training',1],['Grundlagen aus Klasse 5',2]].map(([h,g])=>{const ix=L.map((l,i)=>i).filter(i=>(L[i].g||0)===g),n=ix.filter(i=>d[i]).length,gd=ix.filter(i=>d[i]&&d[i].st===3).length;
-    return `<h2 class="hh">${h}</h2><p class="intro">${n} von ${ix.length} geschafft · 🥇 ${gd} Gold</p>${ix.map((i,k)=>`<button class="li" data-enl="${i}"><b>${L[i].ic}</b><span>${k+1}. ${L[i].t}${fk&&fk.ids.includes(i)?' 🎯':''}</span>${d[i]?stG(d[i].st):i===nx?'<em class="st st-next" style="background:var(--teal)">Als Nächstes</em>':''}</button>`).join('')}`}).join('')}
+    return `<h2 class="hh">${h}</h2><p class="intro">${n} von ${ix.length} geschafft · 🥇 ${gd} Gold</p>${ix.map((i,k)=>`<button class="li" data-enl="${i}"><b>${L[i].ic}</b><span>${k+1}. ${L[i].t}${fk&&fk.ids.includes(i)?' 📝':''}</span>${d[i]?stG(d[i].st):i===nx?'<em class="st st-next" style="background:var(--teal)">Als Nächstes</em>':''}</button>`).join('')}`}).join('')}
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
 function openKompass(){openSheet(`<h2>🧭 Zeitformen-Kompass</h2><p>Tippe eine Zeitform an – dann siehst du ihre Merk-Karte.</p>${EN.K.map(([ic,h,ids])=>`<div class="kzh">${ic} ${h}</div>${ids.map(id=>{const z=EN.Z[id];return `<button class="kz" data-kz="${id}"><span aria-hidden="true">${z.ic}</span><span><b>${z.n}</b><small>${z.kurz}</small></span></button>`}).join('')}`).join('')}
   <div class="kzh">🔀 if-Sätze</div><p class="zsm"><b>Typ 1</b> (wahrscheinlich): if + simple present → will future<br><b>Typ 2</b> (eher unwahrscheinlich): if + simple past → would / could + Grundform</p>`);panel.scrollTop=0}
