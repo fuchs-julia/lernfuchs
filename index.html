@@ -841,7 +841,7 @@ $('dBody').addEventListener('click',e=>{const b=e.target.closest('[data-sent]');
 function lat(){view('lat');const nr=Object.keys(S.done).length,nd=Object.keys(S.det).length,st=starSum(),T=todayTasks().map(x=>({...x,k:x.k.replace('Latein · ','')})),nx=nextRecap();
   if(nx>=0&&Object.values(S.done).some(d=>d.date===day()))T.splice(T.filter(x=>x.c==='red').length,0,{c:'red',ic:'➕',fw:1,k:'Freiwillig – wenn du Lust hast',t:`Grammatik ${nx+1}: ${R[nx].t}`,m:'Zählt nicht als Pflicht',a:'r'+nx});
   $('latBody').innerHTML=`${taskList(T,'Heute in Latein',1)}<h2 class="hh">Alles in Latein</h2><button class="tile red" data-nav="home"><span class="bg" aria-hidden="true">🏛️</span><h2>Grammatik-Training</h2><p>Merk-Karte + Übungen, 10 Minuten</p><div class="tbar"><i style="width:${nr/R.length*100}%"></i></div><div class="tfoot"><span>${nr} von ${R.length} geschafft</span><span class="tpill">🥇 ${Object.values(S.done).filter(isGold).length} Gold</span></div></button>
-  <button class="tile teal" data-nav="dhome"><span class="bg" aria-hidden="true">🔍</span><h2>Satz-Detektiv</h2><p>Sätze knacken und übersetzen</p><div class="tbar"><i style="width:${nd/D.length*100}%"></i></div><div class="tfoot"><span>${nd} von ${D.length} Sätzen gelöst</span><span class="tpill">★ ${st}</span></div></button>`}
+  <button class="tile red" data-nav="dhome"><span class="bg" aria-hidden="true">🔍</span><h2>Satz-Detektiv</h2><p>Sätze knacken und übersetzen</p><div class="tbar"><i style="width:${nd/D.length*100}%"></i></div><div class="tfoot"><span>${nd} von ${D.length} Sätzen gelöst</span><span class="tpill">★ ${st}</span></div></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(!b)return;const n=b.dataset.nav;n==='hub'?goHome():n==='back'?backPage():openPage(n)});
 
 // ---------- Fächer mit Klassenarbeiten (Inhalte in faecher/<fach>-<klasse>-<thema>.js) ----------
@@ -1149,9 +1149,9 @@ function todayTasks(){
   }
   const sn=nextSent();
   const dn=detToday();
-  if(dn>=GOAL)T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:`${GOAL} Sätze für heute`,m:'Ziel erreicht! 🎯',dn:1,a:'det'});
-  else if(sn<0)T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:'Sätze wiederholen',m:`🎯 Heute ${dn} von ${GOAL} Sätzen`,a:'det'});
-  else T.push({c:'teal',ic:'🔍',k:'Latein · Satz-Detektiv',t:`Satz ${sn+1} von ${D.length}`,m:`🎯 Heute ${dn} von ${GOAL} Sätzen`,a:'s'+sn});
+  if(dn>=GOAL)T.push({c:'red',ic:'🔍',k:'Latein · Satz-Detektiv',t:`${GOAL} Sätze für heute`,m:'Ziel erreicht! 🎯',dn:1,a:'det'});
+  else if(sn<0)T.push({c:'red',ic:'🔍',k:'Latein · Satz-Detektiv',t:'Sätze wiederholen',m:`🎯 Heute ${dn} von ${GOAL} Sätzen`,a:'det'});
+  else T.push({c:'red',ic:'🔍',k:'Latein · Satz-Detektiv',t:`Satz ${sn+1} von ${D.length}`,m:`🎯 Heute ${dn} von ${GOAL} Sätzen`,a:'s'+sn});
   return T}
 const taskHtml=x=>`<button class="task t-${x.c}${x.dn?' dn':''}" data-act="${x.a}"><span class="tic" aria-hidden="true">${x.ic}</span><span class="tx"><small>${x.k}</small><b>${x.t}</b><span>${x.m}</span></span><span class="go2">${x.dn?'✓':'Los'}</span></button>`;
 // Heute-Liste: offene Aufgaben oben, erledigte getrennt darunter (kompakt)
