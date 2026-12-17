@@ -274,7 +274,7 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 </style>
 
 <style>
-:root{--cP:light-dark(#c8322d,#ff7a73);--cS:light-dark(#1f6fd1,#6fb0ff);--cAO:light-dark(#21894a,#5fd38c);--cDO:light-dark(#d36f00,#ffb04d);--cAD:light-dark(#7b45c4,#c29bff)}
+:root{--cP:light-dark(#c8322d,#ff7a73);--cS:light-dark(#1f6fd1,#6fb0ff);--cAO:light-dark(#21894a,#5fd38c);--cDO:light-dark(#d36f00,#ffb04d);--cAD:light-dark(#7b45c4,#c29bff);--cAT:light-dark(#b8326f,#ff8ab8)}
 .det-card .k{color:var(--teal)}
 .steps{display:flex;gap:6px;flex:1;justify-content:center}
 .steps span{font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;border:2px solid var(--line);color:var(--mute);white-space:nowrap}
@@ -308,7 +308,8 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 .r-AO{border-color:var(--cAO)!important;color:var(--cAO)}.lw.r-AO{background:color-mix(in srgb,var(--cAO) 13%,var(--card));color:inherit}.lw.r-AO i{color:var(--cAO)}
 .r-DO{border-color:var(--cDO)!important;color:var(--cDO)}.lw.r-DO{background:color-mix(in srgb,var(--cDO) 13%,var(--card));color:inherit}.lw.r-DO i{color:var(--cDO)}
 .r-AD{border-color:var(--cAD)!important;color:var(--cAD)}.lw.r-AD{background:color-mix(in srgb,var(--cAD) 13%,var(--card));color:inherit}.lw.r-AD i{color:var(--cAD)}
-.pal.on.r-S{background:var(--cS)}.pal.on.r-AO{background:var(--cAO)}.pal.on.r-DO{background:var(--cDO)}.pal.on.r-AD{background:var(--cAD)}
+.r-AT{border-color:var(--cAT)!important;color:var(--cAT)}.lw.r-AT{background:color-mix(in srgb,var(--cAT) 13%,var(--card));color:inherit}.lw.r-AT i{color:var(--cAT)}
+.pal.on.r-AT{background:var(--cAT)}.pal.on.r-S{background:var(--cS)}.pal.on.r-AO{background:var(--cAO)}.pal.on.r-DO{background:var(--cDO)}.pal.on.r-AD{background:var(--cAD)}
 .pal.r-X{color:var(--mute);border-color:var(--line)}.pal.on.r-X{background:var(--mute)}
 .solx{font-family:Georgia,serif;font-size:23px;margin:6px 0 10px}
 .stars{font-size:34px;color:var(--ochre);letter-spacing:4px}
@@ -712,7 +713,7 @@ $('openSet').onclick=()=>{let code='';try{code=btoa(unescape(encodeURIComponent(
 
 
 // ---------- Satz-Detektiv: Sätze aus der Grammatik-Übersicht (Lektion 1–9) ----------
-const RN={P:'Prädikat',S:'Subjekt',AO:'Akkusativobjekt',DO:'Dativobjekt',AD:'Adverbiale'};
+const RN={P:'Prädikat',S:'Subjekt',AO:'Akkusativobjekt',DO:'Dativobjekt',AD:'Adverbiale',AT:'Attribut'};
 const PERS={'1s':'1. Sg. (ich)','2s':'2. Sg. (du)','3s':'3. Sg. (er/sie/es)','1p':'1. Pl. (wir)','2p':'2. Pl. (ihr)','3p':'3. Pl. (sie)'};
 // w: [lateinisch, Satzglied, Lupe] · ch: [deutscher Baustein, Satzglied, 1 = Verb]
 const D=[
@@ -738,8 +739,8 @@ const D=[
  ch:[['Titus','S'],['liebt','P',1],['das neue Spiel','AO']],note:'KNG-Kongruenz: Das Adjektiv passt sich in Kasus, Numerus und Genus an sein Substantiv an und bekommt dieselbe Farbe.'},
 {lv:2,w:[['Titus','S','Nom. Sg. m. – Titus (Name)'],['magna','AO','Akk. Pl. n. von magnus, -a, -um – groß. KNG zu templa. (Der Nom. Sg. f. sieht genauso aus!)'],['templa','AO','Akk. Pl. n. von templum, -ī – Tempel. Neutrum: Nom. und Akk. sind gleich.'],['videt','P','3. Pers. Sg. Präsens von vidēre – sehen']],pers:'3s',temp:'Präsens',
  ch:[['Titus','S'],['sieht','P',1],['große Tempel','AO']],note:'Adjektive für Menge, Maß oder Größe wie magnus stehen meist vor ihrem Substantiv.'},
-{lv:2,w:[['Serva','S','Nom. Sg. f. von serva, -ae – Sklavin'],['amīcae','S','Gen. Sg. f. von amīca, -ae – der Freundin (Attribut zu serva). Achtung: -ae kann auch Dat. Sg. oder Nom. Pl. sein!'],['equum','AO','Akk. Sg. m. von equus, -ī – Pferd'],['avī','AO','Gen. Sg. m. von avus, -ī – des Großvaters (Attribut zu equum)'],['timet','P','3. Pers. Sg. Präsens von timēre – fürchten']],pers:'3s',temp:'Präsens',
- ch:[['die Sklavin der Freundin','S'],['fürchtet','P',1],['das Pferd des Großvaters','AO']],note:'Genitiv der Zugehörigkeit: Frage „wessen?“. Er gehört zu seinem Bezugswort und bekommt dessen Farbe.'},
+{lv:2,w:[['Serva','S','Nom. Sg. f. von serva, -ae – Sklavin'],['amīcae','AT','Gen. Sg. f. von amīca, -ae – der Freundin (Attribut zu serva). Achtung: -ae kann auch Dat. Sg. oder Nom. Pl. sein!'],['equum','AO','Akk. Sg. m. von equus, -ī – Pferd'],['avī','AT','Gen. Sg. m. von avus, -ī – des Großvaters (Attribut zu equum)'],['timet','P','3. Pers. Sg. Präsens von timēre – fürchten']],pers:'3s',temp:'Präsens',
+ ch:[['die Sklavin der Freundin','S'],['fürchtet','P',1],['das Pferd des Großvaters','AO']],note:'Genitiv der Zugehörigkeit: Frage „wessen?“. Ein Nomen im Genitiv ist ein Attribut: Es erklärt sein Bezugswort genauer (amīcae → serva, avī → equum).'},
 {lv:3,w:[['Templum','S','Nom. Sg. n. von templum, -ī – Tempel'],['novum','P','Nom. Sg. n. von novus, -a, -um – neu. Prädikatsnomen!'],['est','P','3. Pers. Sg. Präsens von esse – sein']],pers:'3s',temp:'Präsens',
  ch:[['der Tempel','S'],['ist','P',1],['neu','P']],note:'Prädikatsnomen: Adjektiv (oder Substantiv) + Form von esse bilden zusammen das Prädikat: novum est = ist neu.'},
 {lv:3,w:[['Servus','S','Nom. Sg. m. von servus, -ī – Sklave'],['et','S','und – verbindet hier zwei Subjekte'],['serva','S','Nom. Sg. f. von serva, -ae – Sklavin'],['novī','P','Nom. Pl. m. von novus, -a, -um – neu. Prädikatsnomen!'],['sunt','P','3. Pers. Pl. Präsens von esse – sein']],pers:'3p',temp:'Präsens',
@@ -750,7 +751,7 @@ const D=[
  ch:[['der Gladiator','S'],['kämpfte','P',1],['viele Jahre lang','AD'],['im Amphitheater','AD']],note:'Akkusativ der zeitlichen Ausdehnung: Frage „wie lange?“. multōs annōs = viele Jahre lang.'},
 {lv:3,w:[['Secundus','S','Nom. Sg. m. – Secundus (Name)'],['amīcam','AO','Akk. Sg. f. von amīca, -ae – Freundin'],['diū','AD','Adverb – lange'],['dēsīderābat','P','3. Pers. Sg. Imperfekt von dēsīderāre – sich sehnen nach (-ba- = Imperfekt)']],pers:'3s',temp:'Imperfekt',
  ch:[['Secundus','S'],['sehnte sich','P',1],['lange','AD'],['nach seiner Freundin','AO']],note:'Das Imperfekt beschreibt Zustände und andauernde Handlungen im Hintergrund. Man übersetzt es mit dem Präteritum: er sehnte sich.'},
-{lv:3,w:[['Uxōrēs','S','Nom. Pl. von uxor, -ōris – Ehefrau'],['senātōrum','S','Gen. Pl. von senātor, -ōris – der Senatoren (Attribut zu uxōrēs)'],['mercātōrī','DO','Dat. Sg. von mercātor, -ōris – Händler'],['nūntium','AO','Akk. Sg. m. von nūntius, -ī – Nachricht'],['mittunt','P','3. Pers. Pl. Präsens von mittere – schicken']],pers:'3p',temp:'Präsens',
+{lv:3,w:[['Uxōrēs','S','Nom. Pl. von uxor, -ōris – Ehefrau'],['senātōrum','AT','Gen. Pl. von senātor, -ōris – der Senatoren (Attribut zu uxōrēs)'],['mercātōrī','DO','Dat. Sg. von mercātor, -ōris – Händler'],['nūntium','AO','Akk. Sg. m. von nūntius, -ī – Nachricht'],['mittunt','P','3. Pers. Pl. Präsens von mittere – schicken']],pers:'3p',temp:'Präsens',
  ch:[['die Ehefrauen der Senatoren','S'],['schicken','P',1],['dem Händler','DO'],['eine Nachricht','AO']],note:'Mehrdeutige Endungen: erst Grundform und Klasse bestimmen, dann die möglichen Formen, dann den Zusammenhang prüfen.'}
 ];
 if(!S.det)S.det={};
@@ -783,8 +784,8 @@ function dTask(){const s=D[ds.i];let h='';
   if(ds.step===1&&!ds.pOk){h=`<span class="tag">🔎 Schritt 1 · Prädikat</span><p class="q">Tippe das Prädikat an.</p><p class="hint">Das Verb steht meist am Ende. Bei <i>esse</i> gehört das Prädikatsnomen dazu.</p><button class="btn go" data-d="c1">Prüfen</button>${dfb()}`}
   else if(ds.step===1&&!ds.persOk){h=`<span class="tag">🔎 Schritt 1 · Person</span><p class="q">Welche Person?</p><div class="chs">${Object.entries(PERS).map(([k,v])=>`<button class="ch" data-pers="${k}">${v}</button>`).join('')}</div>${dfb()}`}
   else if(ds.step===1){h=`<span class="tag">🔎 Schritt 1 · Tempus</span><p class="q">Welches Tempus?</p><div class="chs">${['Präsens','Imperfekt','Perfekt'].map(t=>`<button class="ch" data-temp="${t}">${t}</button>`).join('')}</div>${dfb()}`}
-  else if(ds.step===2){h=`<span class="tag">🎨 Schritt 2 · Färben</span><p class="q">Färbe die Satzglieder.</p><p class="hint">Farbe wählen, dann Wörter antippen. Was zusammengehört (KNG, Präposition + Nomen, Genitiv), bekommt dieselbe Farbe.</p>
-    <div class="chs">${['S','AO','DO','AD','X'].map(r=>`<button class="pal r-${r}${ds.role===r?' on':''}" data-r="${r}">${r==='X'?'Radierer':RN[r]}</button>`).join('')}</div>
+  else if(ds.step===2){h=`<span class="tag">🎨 Schritt 2 · Färben</span><p class="q">Färbe die Satzglieder.</p><p class="hint">Farbe wählen, dann Wörter antippen. Was zusammengehört (KNG, Präposition + Nomen), bekommt dieselbe Farbe. Ein Nomen im Genitiv ist ein Attribut.</p>
+    <div class="chs">${['S','AO','DO','AD','AT','X'].map(r=>`<button class="pal r-${r}${ds.role===r?' on':''}" data-r="${r}">${r==='X'?'Radierer':RN[r]}</button>`).join('')}</div>
     <div class="chs"><button class="hidb${ds.hid?' on':''}" data-d="hid" aria-pressed="${ds.hid}">${ds.hid?'✓ ':''}Das Subjekt steckt im Prädikat</button></div><button class="btn go" data-d="c2">Prüfen</button>${dfb()}`}
   else if(ds.step===3){const chip=(k,c,a)=>`<button class="de r-${s.ch[k][1]}${c}" data-${a}="${k}">${s.ch[k][0]}</button>`;
     h=`<span class="tag">🧩 Schritt 3 · Deutsch</span><p class="q">Bau den deutschen Satz.</p><p class="hint">Die Satzglieder sind schon übersetzt.${hidSubj(s)?' Das versteckte Subjekt ist jetzt auch dabei.':''}</p>
