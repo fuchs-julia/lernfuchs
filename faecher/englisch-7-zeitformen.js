@@ -1,6 +1,6 @@
 // Englisch · Klasse 7 – Zeitformen- und Grammatik-Training (Sprache: durchgehender Kurs, keine Klassenarbeit)
 // Quelle: Grammatik-Übersichten Englisch Klasse 5 (G14, G16–G18, G22, G28), Klasse 6 (G1–G3, G6, G8, G12, Liste der unregelmäßigen Verben),
-// Klasse 7 (G1–G5). Grammatik: Kl. 5 G23–G27, Grundlagen Kl. 5 G1–G21, Kl. 6 G4, G5, G7, Nebensätze, G10–G12, Kl. 7 G3.
+// Klasse 7 (G1–G6, past progressive). Grammatik: Kl. 5 G23–G27, Grundlagen Kl. 5 G1–G21, Kl. 6 G4, G5, G7, Nebensätze, G10–G12, Kl. 7 G3.
 // Reihenfolge der Lerntage und der Schritte NICHT ändern (Fortschritt und Fehler-Liste zeigen auf 'lerntag.schritt'). Neues nur hinten anhängen.
 // Schritte: ['card',ic,titel,html] · ['mc',frage,richtig,...falsch] · ['form',frage,[antworten],warum]
 //   ['zf',satz mit ___,zeitform,[andere zeitformen],[antworten],warum]  → 1. Zeitform antippen, 2. Form schreiben
@@ -56,11 +56,17 @@ const Z={
     sig:['since (Zeitpunkt)','for (Zeitraum)','how long','recently','all day / week / year','all the time'],
     bsp:['Gwen’s uncle and aunt <mark>have been living</mark> in Scotland since 1996.','Amber and Ethan <mark>have been chatting</mark> online for a few days now.'],
     falle:'Im Deutschen: Präsens + „schon“ („… wohnen <b>schon seit</b> 1996 …“). Nur mit Tätigkeitsverben! be, know, believe, see → present perfect simple: <i>Gwen and Holly <b>have known</b> each other for a long time now.</i>'},
+  pap:{n:'past progressive',ic:'🎬',zeit:'Vergangenheit',kurz:'war gerade dabei, als …',
+    bau:['was / were|+|Grundform + <b>-ing</b>'],
+    wann:['eine Handlung war in der Vergangenheit gerade im Verlauf, als etwas Neues einsetzte','die neu eintretende Handlung steht im <b>simple past</b>'],
+    sig:['when','while'],
+    bsp:['Gwen <mark>was running</mark> when … – Dies tat sie gerade, als …','Holly <mark>was looking</mark> for souvenirs when she <b>found</b> the Loch Ness monsters.','While Holly <mark>was looking</mark> for souvenirs, she <b>found</b> the Loch Ness monsters.'],
+    falle:'Das past progressive gibt es im Deutschen nicht. Du kannst es mit „gerade dabei sein, etwas zu tun“ oder mit „während“ wiedergeben.'},
   wou:{n:'would / could + Grundform'}
 };
 const chips=l=>l.split('|').map(x=>x==='+'?'<i>+</i>':`<span>${x}</span>`).join('');
 const card=id=>{const z=Z[id];return['card',z.ic,z.n,
-  `<div class="zh">So baust du sie</div>${z.bau.map(b=>`<div class="zbau">${chips(b)}</div>`).join('')}<p class="zsm">Verneint: ${z.neg}<br>Frage: ${z.fra}</p>`
+  `<div class="zh">So baust du sie</div>${z.bau.map(b=>`<div class="zbau">${chips(b)}</div>`).join('')}${z.neg?`<p class="zsm">Verneint: ${z.neg}<br>Frage: ${z.fra}</p>`:''}`
   +`<div class="zh">Wann?</div><ul>${z.wann.map(w=>`<li>${w}</li>`).join('')}</ul>`
   +`<div class="zh">Signalwörter</div><div class="zsig">${z.sig.map(s=>`<span>${s}</span>`).join('')}</div>`
   +`<div class="zh">Beispiele</div><ul class="zx">${z.bsp.map(b=>`<li>${b}</li>`).join('')}</ul><div class="falle">❗ ${z.falle}</div>`]};
@@ -433,7 +439,42 @@ L.push(
   ['form','„zwei Kilogramm Zucker“ – two ___ sugar',['kilograms of'],'Mengenwort + <b>of</b>: two kilograms of sugar'],
   ['mc','„Ich hätte gern ein Brot.“','Can I have a loaf of bread, please?','Can I have a bread, please?','Can I have one bread, please?']]}
 );
+// ---------- Neu aus der Grammatik-Übersicht Kl. 7 (Seite 7–8): past progressive (Zeitform) + G6 Passiv (g:1). Hinten angehängt. ----------
+L.push(
+{t:'past progressive',ic:'🎬',steps:[card('pap'),
+  ['card','🎬','Die progressive-Formen',
+  '<p>Beachte, dass die unterschiedlichen progressive-Formen auch unterschiedlich verwendet werden.</p>'
+  +'<table><tbody><tr><td><b>Present progressive</b></td><td>Gwen is running.</td><td>Dies tut sie gerade.</td></tr><tr><td><b>Past progressive</b></td><td>Gwen was running when …</td><td>Dies tat sie gerade, als …</td></tr><tr><td><b>Present perfect progressive</b></td><td>Gwen has been running since / for …</td><td>Dies tut sie seit …</td></tr></tbody></table>'],
+  ['mc','<b>Gwen was running when …</b> heißt:','Dies tat sie gerade, als …','Dies tut sie gerade.','Dies tut sie seit …'],
+  ['mc','<b>Gwen has been running since …</b> heißt:','Dies tut sie seit …','Dies tat sie gerade, als …','Dies tut sie gerade.'],
+  ['mc','Holly was looking for souvenirs when she found the Loch Ness monsters. – Welche Handlung steht im simple past?','die neu eintretende Handlung: she found','die gerade ablaufende Handlung: she was looking'],
+  ['zf','Holly ___ (look) for souvenirs when she found the Loch Ness monsters.','pap',['spa','prp'],['was looking'],'Die Handlung lief gerade, als etwas Neues einsetzte → <b>past progressive</b>: was + -ing.'],
+  ['zf','Holly was looking for souvenirs when she ___ (find) the Loch Ness monsters.','spa',['pap','ppf'],['found'],'Die <b>neu eintretende</b> Handlung → simple past. find – found – found.'],
+  ['zf','While Gwen and Holly ___ (look) for souvenirs, they found the Loch Ness monsters.','pap',['spa','ppp'],['were looking'],'<b>while</b> + gerade ablaufende Handlung → past progressive. Gwen and Holly → <b>were</b>.'],
+  ['zf','Gwen ___ (run) when she saw Holly.','pap',['spa','prp'],['was running'],'Sie war gerade dabei zu laufen, als etwas Neues passierte (saw) → past progressive.'],
+  ['bau','Bau den Satz: <b>Während Holly nach Souvenirs suchte, fand sie die Ungeheuer von Loch Ness.</b>',['While','Holly','was looking','for souvenirs,','she','found','the Loch Ness monsters.'],['looked','was finding'],'Gerade ablaufend → <b>was looking</b>. Neu eintretend → <b>found</b> (simple past).'],
+  ['mc','Wie kannst du das past progressive im Deutschen wiedergeben?','mit „gerade dabei sein, etwas zu tun“ oder mit „während“','mit „seit“','mit „werden“']]},
+{g:1,t:'Das Passiv',ic:'🏭',steps:[['card','🏭','The passive',
+  '<p>Du benutzt das Passiv, wenn der Ausführende einer Handlung <b>unwichtig</b> oder <b>nicht bekannt</b> ist. Damit rückt die Handlung selbst in den Vordergrund. Das Passiv wird häufig in Zeitungsberichten, Sachtexten und technischen Beschreibungen verwendet.</p>'
+  +'<div class="zbau"><span>Form von <b>be</b> in der jeweiligen Zeitform</span><i>+</i><span>past participle (infinitive + -ed oder unregelmäßige Form)</span></div>'
+  +'<table><tbody><tr><td><b>simple present</b></td><td>am / is / are + past participle</td><td>Haggis <mark>is made</mark> with meat.<br><i>… wird … gemacht.</i></td></tr><tr><td><b>simple past</b></td><td>was / were + past participle</td><td>The house <mark>was built</mark> 20 years ago.<br><i>… wurde vor … gebaut.</i></td></tr><tr><td><b>present perfect simple</b></td><td>have / has been + past participle</td><td>Whisky <mark>has been produced</mark> in Scotland for 500 years.<br><i>… wird seit … hergestellt.</i></td></tr></tbody></table>'
+  +'<div class="falle">❗ Im Deutschen verwendest du für das Passiv eine Form von „werden“.</div>'],
+  ['mc','Wann benutzt du das Passiv?','wenn der Ausführende unwichtig oder nicht bekannt ist','wenn etwas jetzt gerade passiert','wenn etwas regelmäßig passiert'],
+  ['mc',G('Haggis ___ made with meat.'),'is','has','will'],
+  ['mc','„Haggis wird mit Fleisch gemacht.“','Haggis is made with meat.','Haggis will make with meat.','Haggis is making with meat.'],
+  ['form','The house ___ built 20 years ago.',['was'],'<b>20 years ago</b> → simple past: <b>was / were</b> + past participle.'],
+  ['form','Whisky ___ produced in Scotland for 500 years.',['has been'],'present perfect simple: <b>has been</b> + past participle. „… wird seit … hergestellt.“'],
+  ['card','🙋','by-agent',
+  '<p>Wenn du in einem Passivsatz sagen möchtest, <b>von wem</b> die Handlung ausgeführt wird, verwendest du die Präposition <b>by</b> (auf Deutsch: von). Du entscheidest im Einzelfall, ob diese Zusatzinformation wichtig ist oder nicht.</p>'
+  +'<ul class="zx"><li>Gaelic <mark>is</mark> only <mark>spoken by</mark> a few people today.<br><i>Gälisch <b>wird</b> heute nur <b>von</b> wenigen Menschen <b>gesprochen</b>.</i></li></ul>'
+  +'<p>Der Ausführende der Handlung wird <b>by-agent</b> genannt.</p>'],
+  ['mc',G('Gaelic is only spoken ___ a few people today.'),'by','from','of'],
+  ['mc','„Gälisch wird heute nur von wenigen Menschen gesprochen.“','Gaelic is only spoken by a few people today.','Gaelic will only speak by a few people today.','Gaelic is only speaking from a few people today.'],
+  ['form','Passiv, simple present: English ___ (speak) in Scotland.',['is spoken'],'is + past participle. speak – spoke – <b>spoken</b>.'],
+  ['form','Passiv, simple past: The houses ___ (build) 20 years ago.',['were built'],'The houses → Plural → <b>were</b> + past participle. build – built – <b>built</b>.'],
+  ['bau','Bau den Satz: <b>Das Haus wurde vor 20 Jahren gebaut.</b>',['The house','was','built','20 years ago.'],['is','build'],'„wurde … gebaut“ → simple past: <b>was</b> + past participle.']]}
+);
 // Kompass: alle Zeitformen auf dem Zeitstrahl
-const K=[['⏪','Vergangenheit',['spa']],['🌉','Brücke: Vergangenheit → jetzt',['ppf','ppp']],['📍','Gegenwart',['spr','prp']],['🚀','Zukunft',['gtf','wil']]];
+const K=[['⏪','Vergangenheit',['spa','pap']],['🌉','Brücke: Vergangenheit → jetzt',['ppf','ppp']],['📍','Gegenwart',['spr','prp']],['🚀','Zukunft',['gtf','wil']]];
 window.EN={id:'eng7-zf',fach:'eng7',name:'Zeitformen',Z,K,card,lessons:L};
 })();
