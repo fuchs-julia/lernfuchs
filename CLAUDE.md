@@ -43,7 +43,7 @@ Dieses Repository ist **öffentlich**. Keine Namen, keine Gesundheits- oder sons
 
 ## Inhalte
 - Quelle: Grammatik-Übersicht und Lernplan aus dem Lateinbuch, **Stand Lektion 9** (Präsens, Imperfekt, Perfekt; a-, o-, 3. Deklination; Adjektive/KNG; Personalpronomen; is, ea, id; Satzglieder; Ablativ/Akkusativ als Adverbiale; Präpositionen; AcI; Gliedsätze). Nichts verwenden, was später im Buch kommt (z. B. Partizipien, suus).
-- Satz-Detektiv-Sätze stammen aus den Beispielsätzen der Grammatik-Übersicht.
+- Satz-Detektiv-Sätze 1–18 stammen aus den Beispielsätzen der Grammatik-Übersicht, 19–37 (Stufe 4–5) aus dem Arbeitsheft (Training 1, Lektion 2–7), Übersetzung wörtlich aus dem Lösungsteil. Nur Sätze mit unseren Satzgliedern: keine Infinitive als Objekt/Subjekt, Appositionen, Vokative, `nōn`, Nebensätze oder Ja/Nein-Fragen. Baustein-Marke `2` = muss ans Satzende (z. B. „heran“, „groß“), `q:1` = Fragesatz.
 - **Genau arbeiten:** Fachbegriffe immer vollständig und wie in der Quelle (z. B. „Blasinstrumente“, nicht „Blasen“; „Holzblasinstrumente“, nicht „Holzblas“), auch wenn die Quelle selbst irgendwo abkürzt. Texte nah am Wortlaut der Quelle, nichts dazuerfinden.
 - Jede Form und jede Lösung gegen die Quelle prüfen. Regeln auf Merk-Karten nicht so verkürzen, dass sie missverständlich werden (Beispiel: „Endungen gleich“ → Stamm + Endung zeigen).
 
