@@ -487,6 +487,7 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 /* Mathe: gleiche Bausteine wie Englisch, aber in Blau (--teal wird im Bereich .ma umgefärbt) */
 .ma{--teal:light-dark(#3a4fb0,#7f93f2)}
 .subj.ma.on{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+.tile.blue{background:linear-gradient(135deg,#7488ea,#3a4fb0);box-shadow:0 14px 28px -16px rgba(58,79,176,.9)}
 .t-blue .tic{background:linear-gradient(135deg,#7488ea,#3a4fb0)}.t-blue .tx small{color:light-dark(#3a4fb0,#9aabff)}.t-blue .go2{background:#3a4fb0}.task.t-blue.dn .go2{background:var(--ok)}
 #run.ma .tag.gold{background:linear-gradient(135deg,#7488ea,#3a4fb0)}
 #run.ma .mgo,.ma .mgo,.ma.fksh .mgo{background:#3a4fb0;box-shadow:0 4px 0 #26357c}
@@ -514,7 +515,7 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 <script src="faecher/geschichte-7-aegypten.js?v=1"></script>
 <script src="faecher/ium-7-binaersystem.js?v=1"></script>
 <script src="faecher/englisch-7-zeitformen.js?v=4"></script>
-<script src="faecher/mathe-7.js?v=1"></script>
+<script src="faecher/mathe-7.js?v=2"></script>
 <script>
 {
 // ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
@@ -1189,10 +1190,12 @@ function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${
 // Beliebig viele Themen. dn = in dieser Vorbereitung schon geübt. Mit Datum: Themen bis zum Vortag verteilt (wird es knapp: mehrere pro Tag),
 // auch am Wochenende; ohne Datum: ein Thema pro Tag (Wochenende nur Mix). Danach jeden Tag der KA-Mix (8 Aufgaben). Nach dem Datum endet sie von selbst.
 let fkS=null;
-const fkGet=()=>{const m=muS(),f=m.fk,t=day();if(f&&f.ex&&f.ex<t){delete m.fk;save();return null}if(f&&!f.dn)f.dn={};return f||null};
+const fkGet=()=>{const m=muS(),f=m.fk,t=day();if(f&&f.ex&&f.ex<t){if(f.ka)(m.kx||(m.kx=[])).push(f.ka);delete m.fk;save();return null}if(f&&!f.dn)f.dn={};return f||null};
 const fkPool=()=>{const f=fkGet(),d=muS().done,t=day();return f.ids.filter(i=>MU.lessons[i]&&(d[i]&&d[i].date!==t||f.dn[i]&&f.dn[i]!==t)).flatMap(li=>MU.lessons[li].steps.map((s,si)=>s[0]!=='card'?li+'.'+si:null).filter(Boolean))};
-const fkPlan=f=>{const t=day(),ids=f.ids.filter(i=>MU.lessons[i]).sort((a,b)=>a-b),rest=ids.filter(i=>!f.dn[i]),tod=ids.filter(i=>f.dn[i]===t),left=f.ex?Math.max(1,dDiff(t,f.ex)):0,todo=rest.length+tod.length;
-  return{ids,rest,tod,left,per:f.ex?Math.max(1,Math.ceil(todo/left)):1}};
+// Reihenfolge der Themen: Nummer oder Feld n (später eingefügte Themen). Fertige KA (Mathe, f.ka): Training zählt mit pk Paketen mit, letzter Tag bleibt frei für den Test.
+const fkO=i=>MU.lessons[i].n||i;
+const fkPlan=f=>{const t=day(),ids=f.ids.filter(i=>MU.lessons[i]).sort((a,b)=>fkO(a)-fkO(b)),rest=ids.filter(i=>!f.dn[i]),tod=ids.filter(i=>f.dn[i]===t),left=f.ex?Math.max(1,dDiff(t,f.ex)):0,todo=rest.length+tod.length,X=f.ka&&left!==1?maTr(f):null,pk=X?X.pk:0;
+  return{ids,rest,tod,left,todo,pk,per:f.ex?Math.max(1,Math.ceil((todo+pk)/(X?left-1:left))):1}};
 const fkMixN=()=>fkPlan(fkGet()).rest.length?MIXN:8;
 // Aufgaben von heute im Fokus (ersetzt den normalen Plan). K = Präfix der Anzeige, A = Aktion (z. B. 'e'), lab(i) = Kapitel-Name
 function fkTasks(K,A,lab,xtra){const f=fkGet();if(!f)return null;const C=MU.c||'teal',m=muS(),L=MU.lessons,t=day(),T=[],P=fkPlan(f);
@@ -1209,16 +1212,16 @@ function fkCal(){const t=day(),dw=(pd(t).getDay()+6)%7,st=dAdd(t,fkS.off*42-dw),
     cells.push(`<button class="cday${x===fkS.ex?' sel':''}${x===t?' tod':''}" data-fkd="${x}"${x<=t?' disabled':''} aria-label="${dFmt(x)}">${dd.getDate()}${lbl}</button>`)}
   const a=pd(st),z=pd(dAdd(st,41)),head=a.getMonth()===z.getMonth()?`${MON[a.getMonth()]} ${a.getFullYear()}`:`${MON[a.getMonth()]} – ${MON[z.getMonth()]} ${z.getFullYear()}`;
   return `<div class="calh"><button class="calb" data-fko="-1"${fkS.off?'':' disabled'} aria-label="Früher">‹</button><b>${head}</b><button class="calb" data-fko="1" aria-label="Später">›</button></div><div class="cal">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<i>${w}</i>`).join('')}${cells.join('')}</div>`}
-function fkHtml(){const L=MU.lessons,n=fkS.ids.length,t=day(),left=fkS.ex?dDiff(t,fkS.ex):0,per=fkS.ex?Math.ceil(n/Math.max(1,left)):1;
-  return `<div class="fksh${MU===MA?' ma':''}"><h2>📝 Auf die KA vorbereiten</h2><p>Welche Themen kommen in der Klassenarbeit dran? Tippe sie an – die App verteilt sie bis zum Termin.</p>
+function fkHtml(){const L=MU.lessons,n=fkS.ids.length,t=day(),left=fkS.ex?dDiff(t,fkS.ex):0,ka=fkS.ka&&MA.ka.find(k=>k.id===fkS.ka),kx=ka&&left!==1,per=fkS.ex?Math.ceil((n+(kx?Math.ceil(ka.tr.length/TRN):0))/Math.max(1,kx?left-1:left)):1;
+  return `<div class="fksh${MU===MA?' ma':''}"><h2>📝 ${ka?ka.name:'Auf die KA vorbereiten'}</h2><p>${ka?'Die Themen sind schon ausgewählt. Tippe nur noch unten das Datum an.':'Welche Themen kommen in der Klassenarbeit dran? Tippe sie an – die App verteilt sie bis zum Termin.'}</p>
   <span class="lbl">Welche Themen? <span class="fkn">${n} gewählt</span></span>
-  ${fkS.groups.map(([h,ix])=>`<div class="kzh">${h}</div><div class="opts">${ix.map(i=>{const on=fkS.ids.includes(i);return `<button class="opt pre fkp${on?' on':''}" data-fki="${i}" aria-pressed="${on}"><span class="onum">${on?'✓':''}</span>${L[i].ic} ${L[i].t}</button>`}).join('')}</div>`).join('')}
+  ${fkS.groups.map(([h,ix])=>`<div class="kzh">${h}</div><div class="opts">${[...ix].sort((a,b)=>fkO(a)-fkO(b)).map(i=>{const on=fkS.ids.includes(i);return `<button class="opt pre fkp${on?' on':''}" data-fki="${i}" aria-pressed="${on}"><span class="onum">${on?'✓':''}</span>${L[i].ic} ${L[i].t}</button>`}).join('')}</div>`).join('')}
   <span class="lbl">Wann ist die KA? <small style="font-weight:700;color:var(--mute)">(freiwillig)</small></span>${fkCal()}
   <p class="exsel">${fkS.ex?`📝 Arbeit am <b>${pd(fkS.ex).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</b> <button class="link" data-fkd="">ohne Datum</button>`:'Ohne Datum – tippe den Tag der Klassenarbeit an.'}</p>
-  ${n?`<p class="hint">🗓️ ${fkS.ex?`${n} ${n===1?'Thema':'Themen'} in ${left} ${left===1?'Tag':'Tagen'} → ${per} ${per===1?'Thema':'Themen'} pro Tag${per>1?' (es wird knapp)':''}`:`Jeden Tag ein Thema (${n} Tage)`}, dazu der KA-Mix. Danach jeden Tag der KA-Mix zum Wiederholen.</p>`:''}
+  ${n?`<p class="hint">🗓️ ${ka?`Zuerst die Themen, dann das Training im Buch${fkS.ex?`: ${per} ${per===1?'Einheit':'Einheiten'} pro Tag${per>2?' (es wird knapp)':''}`:''}. Am Tag davor der Test im Buch.</p>`:`${fkS.ex?`${n} ${n===1?'Thema':'Themen'} in ${left} ${left===1?'Tag':'Tagen'} → ${per} ${per===1?'Thema':'Themen'} pro Tag${per>1?' (es wird knapp)':''}`:`Jeden Tag ein Thema (${n} Tage)`}, dazu der KA-Mix. Danach jeden Tag der KA-Mix zum Wiederholen.</p>`}`:''}
   <button class="btn go mgo" data-fksave${n?'':' disabled'}>${n?'Vorbereitung starten':'Erst Themen antippen'}</button>
   ${muS().fk?'<div class="row"><button class="link" data-fkdel>Vorbereitung beenden</button></div>':''}</div>`}
-function fkOpen(groups,after){const f=fkGet();fkS={ids:f?f.ids.slice():[],ex:f?f.ex||'':'',off:0,groups,after};
+function fkOpen(groups,after,ka){const f=fkGet(),nw=ka&&(!f||f.ka!==ka.id);fkS={ka:ka?ka.id:f&&f.ka||'',ids:nw?ka.ids.slice():f?f.ids.slice():[],ex:f?f.ex||'':'',off:0,groups,after};
   if(fkS.ex)fkS.off=Math.max(0,Math.floor(dDiff(dAdd(day(),-((pd(day()).getDay()+6)%7)),fkS.ex)/42));openSheet(fkHtml());panel.scrollTop=0}
 const fkRe=()=>{const y=panel.scrollTop;openSheet(fkHtml());panel.scrollTop=y};
 sheet.addEventListener('click',e=>{if(!fkS)return;let b;
@@ -1226,7 +1229,7 @@ sheet.addEventListener('click',e=>{if(!fkS)return;let b;
   if(b=e.target.closest('[data-fkd]')){fkS.ex=b.dataset.fkd;return fkRe()}
   if(b=e.target.closest('[data-fko]')){fkS.off=Math.max(0,fkS.off+ +b.dataset.fko);return fkRe()}
   if(e.target.closest('[data-fksave]')){if(!fkS.ids.length)return;const m=muS(),old=m.fk&&m.fk.dn||{},dn={};fkS.ids.forEach(i=>{if(old[i])dn[i]=old[i]});
-    m.fk={ids:fkS.ids.slice().sort((a,b)=>a-b),ex:fkS.ex,dn};save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
+    m.fk={ids:fkS.ids.slice().sort((a,b)=>a-b),ex:fkS.ex,dn,...(fkS.ka?{ka:fkS.ka}:{})};save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
   if(e.target.closest('[data-fkdel]')){delete muS().fk;save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
   if(e.target===sheet||e.target.closest('[data-close]'))fkS=null});
 // ---------- Englisch (Sprache): Zeitformen-Training (Inhalte in faecher/englisch-7-zeitformen.js → window.EN) ----------
@@ -1277,24 +1280,35 @@ const eOk=(a,list)=>{const g=eN(a),v=[g,g.replace(/'s\b/g,' is'),g.replace(/'s\b
 // Fortschritt in S.ka['mat7']: done, wr, rv, fk wie Englisch. Dazu das Buch:
 //   bu[thema]=[[seite,nummer] …] = am Gerät eingetragen · bd[schlüssel]={r:'gut'|'schwer',d:datum,h:1 = war vorher schwer und wurde wiederholt,p:Stand davor (zum Zurücknehmen)}
 const MA=window.MA||null,useMA=()=>(MU=MA),hasMA=()=>!!MA&&hasSub('mat7');if(MA)MA.c='blue';
-const maLab=i=>{const L=MA.lessons,g=L[i].g;return `Thema ${MA.gr[g].split(' ')[0]}.${L.filter(l=>l.g===g).indexOf(L[i])+1}`};
+const maIx=g=>MA.lessons.map((_,i)=>i).filter(i=>MA.lessons[i].g===g).sort((a,b)=>(MA.lessons[a].n||a)-(MA.lessons[b].n||b));
+const maLab=i=>{const g=MA.lessons[i].g;return `Thema ${MA.gr[g].split(' ')[0]}.${maIx(g).indexOf(i)+1}`};
+// Fertige Klassenarbeiten (MA.ka): Training + Test im Buch laufen wie Buchaufgaben, Thema-Schlüssel '<ka>t' und '<ka>p'
+const TRN=4,maKa=()=>{const f=fkGet();return f&&f.ka&&MA.ka.find(k=>k.id===f.ka)||null},maXt=i=>{const k=typeof i==='string'&&MA.ka.find(k=>k.id===i.slice(0,-1));return k?{t:i.endsWith('t')?'Training':'Test',buch:i.endsWith('t')?k.tr:k.te}:null},maTh=i=>maXt(i)||MA.lessons[i];
+// Training: o = offen, dn = heute gemacht, pk = Pakete zu 4 Aufgaben, die heute früh noch offen waren
+function maTr(f){const B=maBuch(f.ka+'t'),t=day(),o=B.filter(x=>!x.b),dn=B.filter(x=>x.b&&x.b.d===t&&!x.b.h&&!x.b.p);return{o,dn,pk:Math.ceil((o.length+dn.length)/TRN)}}
+function maTrTod(f,P){const X=maTr(f),n=f.ex&&P.left===1||!f.ex&&isWeekend()?0:Math.min(P.pk,P.per-Math.min(P.per,P.todo)),q=n*TRN;return{n,o:X.o.slice(0,Math.max(0,q-X.dn.length)),dn:X.dn}}
 const bkKey=(i,s,n)=>i+'|'+(s+'|'+n).toLowerCase().replace(/\s/g,'').replace(/[–−]/g,'-');
 function maBuch(i){const m=muS(),bd=m.bd||{},seen={},o=[];
-  for(const[list,own]of[[MA.lessons[i].buch||[],0],[(m.bu||{})[i]||[],1]])for(const[s,n]of list){const k=bkKey(i,s,n);if(!seen[k]){seen[k]=1;o.push({i,s:''+s,n:''+n,k,own,b:bd[k]})}}
+  for(const[list,own]of[[maTh(i).buch||[],0],[(m.bu||{})[i]||[],1]])for(const[s,n]of list){const k=bkKey(i,s,n);if(!seen[k]){seen[k]=1;o.push({i,s:''+s,n:''+n,k,own,b:bd[k]})}}
   return o}
-const bkTx=x=>`S. ${esc(x.s)} · Nr. ${esc(x.n)}`,bkSum=l=>l.slice(0,2).map(bkTx).join(', ')+(l.length>2?` + ${l.length-2} weitere`:'');
+const bkTx=x=>`S. ${esc(x.s)} · ${/^\d/.test(x.n)?'Nr. ':''}${esc(x.n)}`,bkSum=l=>l.slice(0,2).map(bkTx).join(', ')+(l.length>2?` + ${l.length-2} weitere`:'');
 // 😕 schwere Buchaufgaben der KA-Themen: kommen noch einmal dran, wenn alle Themen geübt sind oder am Tag vor der Arbeit (höchstens 3 pro Tag)
-function maHard(){const f=fkGet(),t=day();if(!f)return{due:[],re:[]};const A=f.ids.filter(i=>MA.lessons[i]).flatMap(maBuch).filter(x=>x.b),re=A.filter(x=>x.b.h&&x.b.d===t);
+function maHard(){const f=fkGet(),t=day();if(!f)return{due:[],re:[]};const A=[...f.ids.filter(i=>MA.lessons[i]),...(maKa()?[f.ka+'t']:[])].flatMap(maBuch).filter(x=>x.b),re=A.filter(x=>x.b.h&&x.b.d===t);
   return{re,due:A.filter(x=>x.b.r==='schwer'&&x.b.d<t).slice(0,Math.max(0,3-re.length))}}
 function maTasks(){if(!hasMA())return[];useMA();const f=fkGet();if(!f)return[];const t=day(),K='Mathe · ',L=MA.lessons,last=f.ex&&dDiff(t,f.ex)===1;
   const bc=(i,k,late)=>{const B=maBuch(i),o=B.filter(x=>!x.b);
+    if(!B.length&&L[i].buch===null)return[];
     if(!B.length)return[{c:'blue',ic:'➕',fw:1,k,t:'Buchaufgaben eintragen',m:L[i].t,a:'m|b'+i}];
     return[o.length?{c:'blue',ic:'📖',k,t:'Im Buch: '+bkSum(o),m:(late?'⏰ noch offen · ':'')+L[i].t,a:'m|b'+i}:{c:'blue',ic:'📖',k,t:'Im Buch: '+L[i].t,m:'Geschafft!',dn:1,a:'m|b'+i}]};
   const T=fkTasks(K,'m',maLab,bc);if(f.ex===t)return T;
   const k=K+'📝 KA-Vorbereitung',P=fkPlan(f);
   P.ids.filter(i=>f.dn[i]&&f.dn[i]!==t).forEach(i=>{const B=maBuch(i);if(B.some(x=>!x.b)||B.some(x=>x.b.d===t&&!x.b.h))T.push(...bc(i,k,1))});
+  const ka=maKa();if(ka){const X=maTrTod(f,P);
+    if(X.n)T.push(X.o.length?{c:'blue',ic:'🏋️',k,t:`Training: S. ${ka.tr[0][0]} · Nr. ${X.o.map(x=>esc(x.n)).join(', ')}`,m:'Im Buch',a:'m|b'+ka.id+'t'}:{c:'blue',ic:'🏋️',k,t:'Training im Buch',m:'Geschafft!',dn:1,a:'m|b'+ka.id+'t'});
+    const te=maBuch(ka.id+'p'),to=te.filter(x=>!x.b);
+    if(last||!f.ex&&!P.rest.length&&!P.tod.length&&!P.pk)if(to.length)T.push({c:'blue',ic:'🏁',k,t:'Test: '+bkSum(to),m:'🎒 Einpacken: '+ka.pack,a:'m|b'+ka.id+'p'});else if(te.some(x=>x.b.d===t))T.push({c:'blue',ic:'🏁',k,t:'Test im Buch',m:'Geschafft!',dn:1,a:'m|b'+ka.id+'p'})}
   if(!P.rest.length&&!P.tod.length||last){const h=maHard();
-    if(h.due.length)T.push({c:'blue',ic:'😕',k,t:'Nochmal: '+bkSum(h.due),m:'Die fand ich schwer',a:'m|h'});else if(h.re.length)T.push({c:'blue',ic:'😕',k,t:'Schwere Aufgaben nochmal',m:'Geschafft!',dn:1,a:'m|h'})}
+    if(h.due.length)T.push({c:'blue',ic:'😕',k,t:'Nochmal: '+bkSum(h.due),m:'Die fand ich schwer',a:'m|h',...(ka&&last?{fw:1}:{})});else if(h.re.length)T.push({c:'blue',ic:'😕',k,t:'Schwere Aufgaben nochmal',m:'Geschafft!',dn:1,a:'m|h'})}
   return T}
 // KA-Mix: höchstens 3 frühere Fehler, Rest reihum aus den Themen
 function maMix(){useMA();const m=muS(),all=fkGet()?fkPool():[];if(!all.length)return openPage('fach:mat7');const N=fkMixN(),out=shuf((m.wr||[]).filter(k=>all.includes(k))).slice(0,3),G={};
@@ -1302,27 +1316,32 @@ function maMix(){useMA();const m=muS(),all=fkGet()?fkPool():[];if(!all.length)re
   const gs=shuf(Object.values(G));for(let r=0;out.length<N&&gs.some(g=>g[r]);r++)for(const g of gs)if(g[r]&&out.length<N)out.push(g[r]);
   mq={li:-1,mix:1,steps:shuf(out).map(k=>({s:muStep(k),key:k})),i:0,err:0};view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
 function maPage(){view('fach');useMA();$('fachT').textContent='Mathe';$('fachS').textContent='Klasse 7';const m=muS(),d=m.done,L=MA.lessons,t=day(),fk=fkGet(),P=fk&&fkPlan(fk),T=maTasks().map(x=>({...x,k:x.k.replace('Mathe · ','')}));
-  const fb=fk?`<button class="exam fk" data-fokus><span class="eic" aria-hidden="true">📝</span><span><b>KA-Vorbereitung: ${fk.ids.length} ${fk.ids.length===1?'Thema':'Themen'}</b><small>${fk.ex?`${dFmt(fk.ex)} · ${fk.ex===t?'heute – viel Erfolg! 🍀':dDiff(t,fk.ex)===1?'morgen':'noch '+dDiff(t,fk.ex)+' Tage'}`:'ohne Datum'} · ${P.ids.length-P.rest.length} von ${P.ids.length} geübt</small></span><em>Ändern</em></button>`
-    :`<button class="exam fk add" data-fokus><span class="eic" aria-hidden="true">📝</span><span><b>Auf eine Klassenarbeit vorbereiten</b><small>Themen auswählen – die App plant bis zum Termin</small></span></button>`;
-  $('fachBody').innerHTML=`${fb}${fk?taskList(T,'Heute in Mathe'):''}
+  const fb=fk?`<button class="exam fk" data-fokus><span class="eic" aria-hidden="true">📝</span><span><b>${maKa()?maKa().name:'KA-Vorbereitung'}: ${fk.ids.length} ${fk.ids.length===1?'Thema':'Themen'}</b><small>${fk.ex?`${dFmt(fk.ex)} · ${fk.ex===t?'heute – viel Erfolg! 🍀':dDiff(t,fk.ex)===1?'morgen':'noch '+dDiff(t,fk.ex)+' Tage'}`:'ohne Datum'} · ${P.ids.length-P.rest.length} von ${P.ids.length} geübt</small></span><em>Ändern</em></button>`
+    :`<button class="exam fk add" data-fokus><span class="eic" aria-hidden="true">📝</span><span><b>Auf eine ${MA.ka.some(k=>!(m.kx||[]).includes(k.id))?'andere ':''}Klassenarbeit vorbereiten</b><small>Themen auswählen – die App plant bis zum Termin</small></span></button>`;
+  const ka=maKa(),kt=MA.ka.filter(k=>!(m.kx||[]).includes(k.id)&&!(ka&&ka.id===k.id)).map(k=>`<button class="tile blue" data-ka="${k.id}"><span class="bg" aria-hidden="true">📝</span><h2>${k.name}</h2><p>${k.sub}</p><div class="tfoot"><span>${k.ids.length} Themen + Training + Test</span><span class="tpill">Starten</span></div></button>`).join('');
+  const xr=ka?`<h2 class="hh">Training und Test im Buch</h2>${[['t','🏋️','nach den Themen'],['p','🏁','am Tag vor der Arbeit']].map(([s,ic,w])=>{const B=maBuch(ka.id+s),n=B.filter(x=>x.b).length;return `<button class="li" data-mat="${ka.id+s}"><b>${ic}</b><span>${maTh(ka.id+s).t}: S. ${B[0].s}<small>📖 ${n} von ${B.length} · ${n===B.length?'✓':w}</small></span></button>`}).join('')}<p class="hint">🎒 Zur Arbeit mitbringen: ${ka.pack}</p>`:'';
+  $('fachBody').innerHTML=`${kt}${fb}${fk?taskList(T,'Heute in Mathe'):''}${xr}
   <h2 class="hh">Alle Themen</h2><p class="intro">Zum Wiederholen, wann du Lust hast.</p>
-  ${MA.gr.map((h,g)=>`<div class="kzh">${h}</div>${L.map((l,i)=>{if(l.g!==g)return'';const B=maBuch(i),n=B.filter(x=>x.b).length,ka=fk&&fk.ids.includes(i);
-    return `<button class="li" data-mat="${i}"><b>${l.ic}</b><span>${l.t}${ka?' 📝':''}${B.length?`<small>📖 ${n} von ${B.length} im Buch${n===B.length?' ✓':''}</small>`:ka?'<small>📖 Buchaufgaben eintragen</small>':''}</span>${d[i]?stG(d[i].st):''}</button>`}).join('')}`).join('')}
+  ${MA.gr.map((h,g)=>`<div class="kzh">${h}</div>${maIx(g).map(i=>{const l=L[i],B=maBuch(i),n=B.filter(x=>x.b).length,ka=fk&&fk.ids.includes(i);
+    return `<button class="li" data-mat="${i}"><b>${l.ic}</b><span>${l.t}${ka?' 📝':''}${B.length?`<small>📖 ${n} von ${B.length} im Buch${n===B.length?' ✓':''}</small>`:ka&&l.buch?'<small>📖 Buchaufgaben eintragen</small>':''}</span>${d[i]?stG(d[i].st):''}</button>`}).join('')}`).join('')}
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
 // Themen-Seite (Seite 'mat:<thema>'): 1. in der App üben, 2. Buchaufgaben abhaken / eintragen. 'mat:h' = schwere Aufgaben nochmal
 let BKS=[],bkPg='',bkArm=-1;
 function bkRow(x,hard){const n=BKS.push(x)-1,on=x.b&&(!hard||x.b.d===day())?x.b.r:'';
-  return `<div class="bk"><div class="bkh"><span>📖 ${bkTx(x)}${hard?`<small>${MA.lessons[x.i].t}</small>`:''}</span>${x.own&&!hard?`<button data-bkx="${n}" aria-label="${bkTx(x)} löschen">${bkArm===n?'Löschen?':'✕'}</button>`:''}</div>
+  return `<div class="bk"><div class="bkh"><span>📖 ${bkTx(x)}${hard?`<small>${maTh(x.i).t}</small>`:''}</span>${x.own&&!hard?`<button data-bkx="${n}" aria-label="${bkTx(x)} löschen">${bkArm===n?'Löschen?':'✕'}</button>`:''}</div>
   <div class="bkr"><button class="gut${on==='gut'?' on':''}" data-bk="${n}" data-r="gut" aria-pressed="${on==='gut'}">😀 konnte ich</button><button class="schwer${on==='schwer'?' on':''}" data-bk="${n}" data-r="schwer" aria-pressed="${on==='schwer'}">😕 war schwer</button></div></div>`}
 let maCur='';
 function maTopic(a){if(!hasMA())return goHome();$('fach').classList.add('ma');view('fach');useMA();BKS=[];if(maCur!==a){bkArm=-1;bkPg=''}maCur=a;
   if(a==='h'){const h=maHard(),l=[...h.due,...h.re];$('fachT').textContent='Schwere Aufgaben nochmal';$('fachS').textContent='Mathe · KA-Vorbereitung';
     $('fachBody').innerHTML=`<p class="intro">Rechne sie noch einmal im Heft und vergleiche mit der Lösung. Wie lief es diesmal?</p>${l.map(x=>bkRow(x,1)).join('')||'<p class="allok">Hier ist nichts mehr offen. 🎉</p>'}${l.length&&!h.due.length?'<p class="allok">🎉 Geschafft!</p>':''}`;return}
+  if(maXt(a)){const B=maBuch(a),tr=a.endsWith('t'),f=fkGet(),k=MA.ka.find(k=>k.id===a.slice(0,-1)),X=tr&&f&&f.ka===k.id?maTrTod(f,fkPlan(f)):null,td=X?B.filter(x=>X.o.some(y=>y.k===x.k)||X.n&&X.dn.some(y=>y.k===x.k)):[],ot=B.filter(x=>!td.includes(x));
+    $('fachT').textContent=tr?'Training im Buch':'Test im Buch';$('fachS').textContent='Mathe · '+k.name;
+    $('fachBody').innerHTML=`<p class="intro">${tr?'Rechne im Heft und vergleiche mit der Lösung. Wie lief es?':'Mach den Test wie in der Klassenarbeit: ohne Hilfe. Vergleiche dann mit der Lösung.'}</p>${td.length?`<h2 class="hh">Für heute</h2>${td.map(x=>bkRow(x)).join('')}${X.o.length?'':'<p class="allok">🎉 Für heute geschafft!</p>'}`:''}${ot.length?`${td.length?'<h2 class="hh">Die anderen Aufgaben</h2>':''}${ot.map(x=>bkRow(x)).join('')}`:''}${tr?'':`<p class="hint">🎒 Einpacken: ${k.pack}</p>`}`;return}
   const i=+a,l=MA.lessons[i];if(!l)return goHome();const m=muS(),dn=m.done[i],B=maBuch(i),o=B.filter(x=>!x.b);
   $('fachT').textContent=l.t;$('fachS').textContent='Mathe · '+MA.gr[l.g];
   $('fachBody').innerHTML=`<h2 class="hh" style="margin-top:0">1. In der App</h2>${taskHtml({c:'blue',ic:l.ic,k:dn?'Nochmal üben':'Üben',t:'Merk-Karte + Übungen',m:dn?(dn.st===3?'🥇 ':'')+'★'.repeat(dn.st)+' geschafft':MA.min,a:'m|'+i})}
   <button class="btn soft" data-mk="${i}">🗂️ Merk-Karte ansehen</button>
-  <h2 class="hh">2. Im Buch</h2>${B.length?`<p class="intro">Rechne im Heft und vergleiche mit der Lösung. Wie lief es?</p>${B.map(x=>bkRow(x)).join('')}${o.length?'':'<p class="allok">🎉 Alles im Buch erledigt!</p>'}`:'<p class="intro">Noch keine Aufgaben. Welche sollst du machen?</p>'}
+  <h2 class="hh">2. Im Buch</h2>${B.length?`<p class="intro">Rechne im Heft und vergleiche mit der Lösung. Wie lief es?</p>${B.map(x=>bkRow(x)).join('')}${o.length?'':'<p class="allok">🎉 Alles im Buch erledigt!</p>'}`:l.buch?'<p class="intro">Noch keine Aufgaben. Welche sollst du machen?</p>':'<p class="intro">Hier gibt es keine festen Aufgaben. Du kannst selbst welche eintragen.</p>'}
   <div class="kzh">➕ Aufgabe eintragen</div><form class="bkf" data-bkf="${i}" autocomplete="off"><label class="lbl" for="bkS">Seite</label><label class="lbl" for="bkN">Nummer</label><input type="text" id="bkS" inputmode="numeric" maxlength="4" placeholder="24" value="${esc(bkPg)}"><input type="text" id="bkN" maxlength="30" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="3 a–d"><button class="btn soft" type="submit">Eintragen</button></form>`}
 const maRe=()=>{const y=scrollY;maTopic(maCur);scrollTo(0,y)};
 function bkRate(x,r){const m=muS(),t=day(),bd=m.bd||(m.bd={}),b=bd[x.k];
@@ -1331,7 +1350,8 @@ function bkRate(x,r){const m=muS(),t=day(),bd=m.bd||(m.bd={}),b=bd[x.k];
   if(!S.days.includes(t))S.days.push(t);save()}
 // Klicks auf der Fach-Seite, die zu Mathe gehören (true = erledigt)
 function maClick(e){let b;const q=s=>b=e.target.closest(s);if(!MA||!$('fach').classList.contains('ma'))return false;useMA();
-  if(q('[data-fokus]')){fkOpen(MA.gr.map((h,g)=>[h,MA.lessons.map((_,i)=>i).filter(i=>MA.lessons[i].g===g)]),maPage);return true}
+  if(q('[data-fokus]')){fkOpen(MA.gr.map((h,g)=>[h,maIx(g)]),maPage);return true}
+  if(q('[data-ka]')){fkOpen(MA.gr.map((h,g)=>[h,maIx(g)]),maPage,MA.ka.find(k=>k.id===b.dataset.ka));return true}
   if(q('[data-mat]')){openPage('mat:'+b.dataset.mat);return true}
   if(q('[data-mk]')){openSheet(`<div class="ma">${MA.lessons[+b.dataset.mk].steps.filter(s=>s[0]==='card').map(c=>`<h2>${c[1]} ${c[2]}</h2><div class="mtxt">${c[3]}</div>`).join('')}</div>`);panel.scrollTop=0;return true}
   if(q('[data-bk]')){bkRate(BKS[+b.dataset.bk],b.dataset.r);bkArm=-1;maRe();return true}
@@ -1342,7 +1362,7 @@ $('fachBody').addEventListener('submit',e=>{const f=e.target.closest('[data-bkf]
   if(!s)return $('bkS').focus();if(!n)return $('bkN').focus();const m=muS(),bu=m.bu||(m.bu={}),l=bu[i]||(bu[i]=[]);
   if(!maBuch(i).some(x=>x.k===bkKey(i,s,n)))l.push([s,n]);bkPg=s;bkArm=-1;save();maRe();$('bkN').focus({preventScroll:true})});
 // Nach dem Üben: Aufforderung, jetzt im Buch weiterzumachen
-function maNow(i){const o=maBuch(i).filter(x=>!x.b),B=maBuch(i);
+function maNow(i){const o=maBuch(i).filter(x=>!x.b),B=maBuch(i);if(!B.length&&!MA.lessons[i].buch)return'';
   return B.length&&!o.length?'<p class="allok">📖 Im Buch ist auch alles erledigt.</p><div class="gap"></div>':`<div class="bknow"><b>📖 ${o.length?'Jetzt im Buch:':'Jetzt weiter im Buch'}</b>${o.length?`<ul>${o.map(x=>`<li>${bkTx(x)}</li>`).join('')}</ul>`:'<br>Welche Aufgaben sollst du machen? Trag sie hier ein.'}</div><button class="btn go" id="toBk">${o.length?'Zu den Buchaufgaben':'Aufgaben eintragen'}</button><div class="gap"></div>`}
 // Zahlen und Terme prüfen
 const mTidy=s=>s.toLowerCase().replace(/\s/g,'').replace(/[−–]/g,'-').replace(/\./g,',');
@@ -1490,9 +1510,9 @@ function mFinish(){clearInterval(tick);const li=mq.li,m=muS(),d=m.done,today=day
   if(rv)m.rv=today;else if(mq.q)(m.rp||(m.rp={}))[li]=today;if(!rv)d[li]={st:Math.max(d[li]?d[li].st:0,n),date:d[li]?d[li].date:today};if(!rv&&!mq.q&&m.fk&&m.fk.ids.includes(li)){m.fk.dn=m.fk.dn||{};if(!m.fk.dn[li])m.fk.dn[li]=today}if(!S.days.includes(today))S.days.push(today);save();
   const last=!rv&&!!MU.lessons[li].probe,more=(MU===EN?enTasks():MU===MA?maTasks():muTasks()).some(x=>!x.dn&&!x.fw),ma=MU===MA;
   const nxt=ma&&!m.fk?'Freiwillig geübt – stark! 💪':more?'Für heute steht noch etwas an – gleich weiter!':(m.ex||m.fk&&m.fk.ex)===dAdd(today,1)?'Morgen ist die Arbeit – du schaffst das! 💪':'Morgen geht es weiter!';
-  view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':mq.mix?'Mix geschafft!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
+  const bkN=ma&&!rv?maNow(li):'';view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':mq.mix?'Mix geschafft!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
     <p>${qs-mq.err} von ${qs} beim ersten Mal richtig.</p>
-    ${last?`<p><b>${n===3?'Du bist bereit für die Klassenarbeit! 💪':'Lies die Merk-Karte noch einmal – dann bist du bereit! 💪'}</b></p>`:`<p><b>${nxt}</b></p>`}${ma&&!rv?maNow(li):''}${!rv&&d[li].st<3?goldBtn(li):''}<button class="btn ${ma&&!rv?'soft':'go'}" id="back">${ma&&!rv?'Später':'Weiter'}</button></div>`;
+    ${last?`<p><b>${n===3?'Du bist bereit für die Klassenarbeit! 💪':'Lies die Merk-Karte noch einmal – dann bist du bereit! 💪'}</b></p>`:`<p><b>${nxt}</b></p>`}${bkN}${!rv&&d[li].st<3?goldBtn(li):''}<button class="btn ${bkN?'soft':'go'}" id="back">${bkN?'Später':'Weiter'}</button></div>`;
   $('back').onclick=()=>goBack();$('back').focus();if($('toBk'))$('toBk').onclick=()=>{const p='mat:'+li;STACK[STACK.length-1]===p?goBack():openPage(p)};if($('gold'))$('gold').onclick=()=>mStart(li,mq.q?1:0);if(n===3)confetti()}
 
 // ---------- Startseite (alle Fächer) ----------
