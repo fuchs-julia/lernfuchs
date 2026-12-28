@@ -936,12 +936,25 @@ const fkGet=()=>{const m=muS(),f=m.fk,t=day();if(f&&f.ex&&f.ex<t){delete m.fk;sa
 const fkPool=()=>{const f=fkGet(),d=muS().done,t=day();return f.ids.filter(i=>MU.lessons[i]&&(d[i]&&d[i].date!==t||f.dn[i]&&f.dn[i]!==t)).flatMap(li=>MU.lessons[li].steps.map((s,si)=>s[0]!=='card'?li+'.'+si:null).filter(Boolean))};
 const fkPlan=f=>{const t=day(),ids=f.ids.filter(i=>MU.lessons[i]).sort((a,b)=>a-b),rest=ids.filter(i=>!f.dn[i]),tod=ids.filter(i=>f.dn[i]===t),left=f.ex?Math.max(1,dDiff(t,f.ex)):0,todo=rest.length+tod.length;
   return{ids,rest,tod,left,per:f.ex?Math.max(1,Math.ceil(todo/left)):1}};
+// Fester Plan (mit Datum): Kapitel der Reihe nach auf die Lerntage bis zum Vortag verteilt. gz[datum] = 0 frei · 1 kurz (1 Kapitel) · 2 viel (2 Kapitel), Standard 1.
+// Reicht die Zeit nicht: die übrigen Kapitel kommen der Reihe nach zusätzlich auf die Lerntage (tight = „es wird knapp“).
+function fkMk(rest,gz,ex){const t=day(),D=[],d={};for(let x=t;x<ex;x=dAdd(x,1)){const c=gz[x]??1;if(c)D.push([x,c])}if(!D.length)D.push([t,1]);
+  const R=rest.slice();D.forEach(([x,c])=>{const a=R.splice(0,c);if(a.length)d[x]=a});let i=0,tight=R.length>0;while(R.length){const x=D[i++%D.length][0];(d[x]=d[x]||[]).push(R.shift())}
+  return{d,tight,n:D.length}}
+const fkWhen=(f,i)=>{for(const x in f.pl.d)if(f.pl.d[x].includes(i))return x;return day()};
 const fkMixN=()=>fkPlan(fkGet()).rest.length?MIXN:8;
 // Aufgaben von heute im Fokus (ersetzt den normalen Plan). K = Präfix der Anzeige, A = Aktion (z. B. 'e'), lab(i) = Kapitel-Name
 function fkTasks(K,A,lab){const f=fkGet();if(!f)return null;const m=muS(),L=MU.lessons,t=day(),T=[],P=fkPlan(f);
   if(f.ex===t)return[{c:'teal',ic:'🍀',k:K+'📝 KA-Vorbereitung',t:'Heute ist die Klassenarbeit!',m:'Viel Erfolg – du hast gut geübt.',dn:1,a:A}];
   const vk=f.vok&&!(f.vf&&f.vf[t])?{c:'teal',ic:'📖',k:K+'📝 KA-Vorbereitung',t:'Vokabeln lernen',m:f.vd&&f.vd[t]?'Geschafft!':fkVok(f).join(' · ').replace(/<[^>]+>/g,''),dn:f.vd&&f.vd[t]?1:0,a:A+'|v'}:null;
   const k=K+'📝 KA-Vorbereitung'+(f.ex?` · ${dDiff(t,f.ex)===1?'Arbeit morgen':'noch '+dDiff(t,f.ex)+' Tage'}`:'');
+  if(f.ex&&f.pl){const cap=(f.gz||{})[t]??1,due=cap?P.rest.filter(i=>fkWhen(f,i)<=t):[],mix=cap&&due.length+P.tod.length<=1;
+    if(m.rv===t)T.push({c:'teal',ic:'⏱️',k,t:'KA-Mix',m:'Geschafft!',dn:1,a:A+'|m'});
+    else if(mix&&fkPool().length)T.push({c:'teal',ic:'⏱️',k,t:`KA-Mix · ${fkMixN()} Aufgaben`,m:P.rest.length?'aus deinen KA-Themen · ca. 3 Minuten':'Wiederholung aller KA-Themen · ca. 5 Minuten',a:A+'|m'});
+    if(vk)T.push(vk);
+    P.tod.forEach(i=>T.push({c:'teal',ic:L[i].ic,k,t:L[i].t,m:'Geschafft!',dn:1,a:A}));
+    due.forEach(i=>T.push({c:'teal',ic:L[i].ic,k,t:L[i].t,m:`${fkWhen(f,i)<t?'⏰ nachholen · ':''}${lab(i).replace(/ von \d+/,'')} · Merk-Karte + Übungen`,a:A+'|'+i}));
+    return T}
   if(m.rv===t)T.push({c:'teal',ic:'⏱️',k,t:'KA-Mix',m:'Geschafft!',dn:1,a:A+'|m'});
   else if(fkPool().length)T.push({c:'teal',ic:'⏱️',k,t:`KA-Mix · ${fkMixN()} Aufgaben`,m:P.rest.length?'aus deinen KA-Themen · ca. 3 Minuten':'Wiederholung aller KA-Themen · ca. 5 Minuten',a:A+'|m'});
   if(vk)T.push(vk);
@@ -961,25 +974,30 @@ function fkHtml(){const L=MU.lessons,n=fkS.ids.length,t=day(),left=fkS.ex?dDiff(
   ${fkS.groups.map(([h,ix])=>`<div class="kzh">${h}</div><div class="opts">${ix.map(i=>{const on=fkS.ids.includes(i);return `<button class="opt pre fkp${on?' on':''}" data-fki="${i}" aria-pressed="${on}"><span class="onum">${on?'✓':''}</span>${L[i].ic} ${L[i].t}</button>`}).join('')}</div>`).join('')}
   <span class="lbl">Wann ist die KA? <small style="font-weight:700;color:var(--mute)">(freiwillig)</small></span>${fkCal()}
   <p class="exsel">${fkS.ex?`📝 Arbeit am <b>${pd(fkS.ex).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</b> <button class="link" data-fkd="">ohne Datum</button>`:'Ohne Datum – tippe den Tag der Klassenarbeit an.'}</p>
-  ${fkVkDays()}
-  ${n?`<p class="hint">🗓️ ${fkS.ex?`${n} ${n===1?'Thema':'Themen'} in ${left} ${left===1?'Tag':'Tagen'} → ${per} ${per===1?'Thema':'Themen'} pro Tag${per>1?' (es wird knapp)':''}`:`Jeden Tag ein Thema (${n} Tage)`}, dazu der KA-Mix. Danach jeden Tag der KA-Mix zum Wiederholen.</p>`:''}
+  ${fkGzDays()}${fkVkDays()}
+  ${n&&!fkS.ex?`<p class="hint">🗓️ ${fkS.ex?`${n} ${n===1?'Thema':'Themen'} in ${left} ${left===1?'Tag':'Tagen'} → ${per} ${per===1?'Thema':'Themen'} pro Tag${per>1?' (es wird knapp)':''}`:`Jeden Tag ein Thema (${n} Tage)`}, dazu der KA-Mix. Danach jeden Tag der KA-Mix zum Wiederholen.</p>`:''}
   <button class="btn go mgo" data-fksave${n?'':' disabled'}>${n?'Vorbereitung starten':'Erst Themen antippen'}</button>
   ${muS().fk?'<div class="row"><button class="link" data-fkdel>Vorbereitung beenden</button></div>':''}</div>`}
-function fkOpen(groups,after){const f=fkGet();fkS={ids:f?f.ids.slice():[],ex:f?f.ex||'':'',ka:f&&f.ka||'',vf:{...(f&&f.vf||{})},off:0,groups,after};
+function fkOpen(groups,after){const f=fkGet();fkS={ids:f?f.ids.slice():[],ex:f?f.ex||'':'',ka:f&&f.ka||'',vf:{...(f&&f.vf||{})},gz:{...(f&&f.gz||{})},off:0,groups,after};
   if(fkS.ex)fkS.off=Math.max(0,Math.floor(dDiff(dAdd(day(),-((pd(day()).getDay()+6)%7)),fkS.ex)/42));openSheet(fkHtml());panel.scrollTop=0}
 // Vokabel-Tage: jeder Tag bis zur Arbeit antippbar 📖 ↔ 💤 frei (fkS.vf / fk.vf = {datum:1} = frei)
+function fkGzDays(){if(!fkS.ex)return'';const t=day();let d='<span></span>'.repeat((pd(t).getDay()+6)%7);
+  for(let x=t;x<fkS.ex;x=dAdd(x,1)){const v=fkS.gz[x]??1,dd=pd(x);d+=`<button class="wkd${v===0?' off':''}" data-fkg="${x}" aria-label="${dFmt(x)}: ${WKM[v][1]}"><b>${x===t?'heute':WDN[dd.getDay()]}</b><em>${dd.getDate()}.${dd.getMonth()+1}.</em><span aria-hidden="true">${WKM[v][0]}</span><small>${WKM[v][1]}</small></button>`}
+  const f=muS().fk,dn=f&&f.dn||{},P=fkS.ids.length?fkMk(fkS.ids.filter(i=>!dn[i]).sort((a,b)=>a-b),fkS.gz,fkS.ex):null;
+  return `<span class="lbl">📝 An welchen Tagen Grammatik?</span><div class="wk">${d}</div><p class="hint">⏱️ kurz = 1 Kapitel · 🔥 viel = 2 Kapitel · 💤 frei${P?`<br>🗓️ ${fkS.ids.length} ${fkS.ids.length===1?'Kapitel':'Kapitel'} auf ${P.n} Lerntage verteilt${P.tight?' – <b>es wird knapp</b>, an manchen Tagen kommen mehr Kapitel':''}. Danach an jedem Lerntag der KA-Mix. Fällt ein Lerntag aus, kommt sein Kapitel am nächsten Lerntag dazu.`:''}</p>`}
 function fkVkDays(){const k=(MU.KA||[]).find(x=>x.id===fkS.ka);if(!k||!k.vok||!fkS.ex)return'';const t=day();let d='<span></span>'.repeat((pd(t).getDay()+6)%7),n=0;
   for(let x=t;x<fkS.ex;x=dAdd(x,1)){const off=fkS.vf[x],dd=pd(x);if(!off)n++;d+=`<button class="wkd${off?' off':''}" data-fkv="${x}" aria-pressed="${!off}" aria-label="${dFmt(x)}: ${off?'frei':'Vokabeln'}"><b>${x===t?'heute':WDN[dd.getDay()]}</b><em>${dd.getDate()}.${dd.getMonth()+1}.</em><span aria-hidden="true">${off?'💤':'📖'}</span><small>${off?'frei':'Vokabeln'}</small></button>`}
   return `<span class="lbl">📖 An welchen Tagen Vokabeln?</span><p class="hint" style="margin-top:0">Tippe einen Tag an, wenn du dann keine Zeit hast (z. B. in den Ferien).</p><div class="wk">${d}</div><p class="hint">${n} ${n===1?'Tag':'Tage'} mit Vokabeln. Es geht immer da weiter, wo du aufgehört hast – keine Seite fällt weg.</p>`}
 const fkRe=()=>{const y=panel.scrollTop;openSheet(fkHtml());panel.scrollTop=y};
 sheet.addEventListener('click',e=>{if(!fkS)return;let b;
+  if(b=e.target.closest('[data-fkg]')){const x=b.dataset.fkg;fkS.gz[x]=[1,2,0][fkS.gz[x]??1];return fkRe()}
   if(b=e.target.closest('[data-fkv]')){const x=b.dataset.fkv;if(fkS.vf[x])delete fkS.vf[x];else fkS.vf[x]=1;return fkRe()}
   if(b=e.target.closest('[data-fkka]')){const k=MU.KA.find(x=>x.id===b.dataset.fkka);if(fkS.ka===k.id)fkS.ka='';else{fkS.ka=k.id;fkS.ids=k.ids.slice()}return fkRe()}
   if(b=e.target.closest('[data-fki]')){const i=+b.dataset.fki,n=fkS.ids.indexOf(i);if(n>=0)fkS.ids.splice(n,1);else fkS.ids.push(i);return fkRe()}
   if(b=e.target.closest('[data-fkd]')){fkS.ex=b.dataset.fkd;return fkRe()}
   if(b=e.target.closest('[data-fko]')){fkS.off=Math.max(0,fkS.off+ +b.dataset.fko);return fkRe()}
   if(e.target.closest('[data-fksave]')){if(!fkS.ids.length)return;const m=muS(),old=m.fk&&m.fk.dn||{},vd=m.fk&&m.fk.vd||{},dn={};fkS.ids.forEach(i=>{if(old[i])dn[i]=old[i]});
-    const ka=(MU.KA||[]).find(x=>x.id===fkS.ka);m.fk={ids:fkS.ids.slice().sort((a,b)=>a-b),ex:fkS.ex,dn};if(ka){m.fk.ka=ka.id;if(ka.vok){m.fk.vok=ka.vok;m.fk.vd=vd;m.fk.vf={};for(const x in fkS.vf)if(x>=day()&&(!fkS.ex||x<fkS.ex))m.fk.vf[x]=1}}save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
+    const ka=(MU.KA||[]).find(x=>x.id===fkS.ka);m.fk={ids:fkS.ids.slice().sort((a,b)=>a-b),ex:fkS.ex,dn};if(fkS.ex){m.fk.gz={};for(const x in fkS.gz)if(x>=day()&&x<fkS.ex)m.fk.gz[x]=fkS.gz[x];m.fk.pl=fkMk(m.fk.ids.filter(i=>!dn[i]),m.fk.gz,fkS.ex)}if(ka){m.fk.ka=ka.id;if(ka.vok){m.fk.vok=ka.vok;m.fk.vd=vd;m.fk.vf={};for(const x in fkS.vf)if(x>=day()&&(!fkS.ex||x<fkS.ex))m.fk.vf[x]=1}}save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
   if(e.target.closest('[data-fkdel]')){delete muS().fk;save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
   if(e.target===sheet||e.target.closest('[data-close]'))fkS=null});
 // ---------- Englisch (Sprache): Zeitformen-Training (Inhalte in faecher/englisch-7-zeitformen.js → window.EN) ----------
