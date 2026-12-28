@@ -130,6 +130,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
     <div class="rsep" aria-hidden="true"></div>
     <button class="subj on" id="subLat"><span class="ic">🏛️</span>Latein</button>
     <span id="subKa" style="display:contents"></span>
+    <button class="subj sp" id="subSp"><span class="ic">🎮</span>Spiele</button>
   </nav>
   <main class="hmain" id="hubMain"></main>
 </div>
@@ -250,6 +251,11 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 </style>
 <main class="wrap hide" id="fin"></main>
 <main class="wrap hide" id="pf"></main>
+<main class="wrap hide" id="spiel">
+  <div class="nav"><button class="fox" data-nav="hub" aria-label="Home – zur Startseite"><span aria-hidden="true">🏠</span>Home</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button></div>
+  <h1 class="ptitle">Spielecke</h1>
+  <div id="spBody"></div>
+</main>
 <main class="wrap hide" id="fach">
   <div class="nav"><button class="fox" data-nav="hub" aria-label="Home – zur Startseite"><span aria-hidden="true">🏠</span>Home</button><button class="backb" data-nav="back" aria-label="Zurück"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Zurück</button></div>
   <h1 class="ptitle" id="fachT">Musik</h1><p class="psub" id="fachS"></p>
@@ -516,6 +522,41 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 <script src="faecher/ium-7-binaersystem.js?v=1"></script>
 <script src="faecher/englisch-7-zeitformen.js?v=6"></script>
 <script src="faecher/mathe-7.js?v=2"></script>
+<style>
+/* Füchse (Punkte) und Spielecke */
+.hchips{display:flex;gap:6px}
+.hprog button.gold{font:inherit;min-height:44px;margin:-9px 0;padding:0;background:none;border-radius:99px}.hprog button.gold span{display:block;background:color-mix(in srgb,#e8743f 24%,transparent);border-radius:99px;padding:2px 10px}
+.subj.sp{margin-top:auto;color:light-dark(#8a5600,#f3c66a);background:color-mix(in srgb,var(--ochre) 20%,transparent)}
+.rail{overflow-y:auto;scrollbar-width:none}.rail>*{flex:none}
+.fxl{display:inline-block;background:color-mix(in srgb,#e8743f 16%,var(--card));border:2px solid color-mix(in srgb,#e8743f 45%,transparent);border-radius:20px;padding:10px 18px;margin:0 0 18px;font-weight:900;font-size:18px;line-height:1.35}
+.fxl i{font-style:normal;font-size:28px;display:inline-block;animation:pop .5s both}.fxl small{display:block;font-size:14px;font-weight:700;color:var(--mute)}
+.done .fxl p{margin:0}
+.fxt{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;background:#1d2128;color:#fff;border-radius:99px;padding:12px 22px;font-weight:900;font-size:18px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);width:max-content;max-width:92vw;text-align:center;animation:pop .35s both;translate:0 0}
+@keyframes fxin{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}.fxt{animation-name:fxin}
+.spk{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:24px;padding:16px;margin-top:22px;color:#fff;background:linear-gradient(135deg,#f0a63a,#d9592f);box-shadow:0 12px 24px -14px rgba(192,90,10,.9)}
+.spk:active{transform:scale(.98)}.spk>span:first-child{font-size:40px;line-height:1}.spk b{display:block;font-size:20px;line-height:1.25}.spk small{font-size:15px;font-weight:700}
+.fxh{border-radius:26px;padding:20px;margin-bottom:18px;color:#fff;background:linear-gradient(135deg,#f0a63a,#d9592f)}
+.fxh h2{font-size:32px;margin:0 0 2px}.fxh p{margin:0;font-weight:700}
+.fxd{display:flex;gap:8px;margin-top:12px}.fxd i{font-style:normal;font-size:26px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.28)}.fxd i.no{filter:grayscale(1);opacity:.45}
+.tile.lock{filter:saturate(.5);opacity:.8}
+.fxr{margin:0;padding:0;list-style:none}.fxr li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-weight:700}.fxr b{white-space:nowrap;flex:none}
+.lvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.lvs button{min-height:72px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:900;font-size:16px;line-height:1.25;padding:8px 4px}.lvs small{display:block;font-size:13px;color:var(--mute);font-weight:700}.lvs .on{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+#play{position:fixed;inset:0;z-index:6;background:#17323c;color:#fff;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
+#play .gtop{width:100%;max-width:560px;display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px 10px}
+#play .gx{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(255,255,255,.16);font-size:20px;font-weight:900}
+#gHud{flex:1;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}#gHud b{font-size:22px}
+#gEl{position:relative;flex:1;min-height:0;width:100%;max-width:560px;overflow:hidden;display:flex;flex-direction:column}
+#gEl canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.gcv{position:relative;flex:1;min-height:0}
+.gpad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:8px 12px calc(12px + env(safe-area-inset-bottom));background:#17323c}
+.gpad button{height:62px;border-radius:18px;background:#2f7785;box-shadow:0 4px 0 #14454f;color:#fff;font-size:26px;font-weight:900;touch-action:none}.gpad button:active{transform:translateY(3px);box-shadow:0 1px 0 #14454f}
+#gOv{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:20px;background:rgba(10,20,26,.6);touch-action:manipulation}
+#gOv .gbox{width:100%;max-width:380px;background:var(--card);color:var(--ink);border-radius:28px;padding:26px 20px;text-align:center}
+#gOv h2{font-size:30px;margin:6px 0 4px;color:var(--red)}#gOv p{margin:0 0 16px;font-weight:700;color:var(--mute)}#gOv .rek{display:inline-block;background:color-mix(in srgb,var(--ochre) 28%,transparent);color:inherit;border-radius:99px;padding:5px 14px;font-weight:900;margin-bottom:16px}
+</style>
+<div id="play" class="hide" role="dialog" aria-label="Spiel"><div class="gtop"><button class="gx" id="gQuit" aria-label="Pause">❚❚</button><div id="gHud"></div></div><div id="gEl"></div><div id="gOv" class="hide"></div></div>
+<script src="spiele.js?v=1"></script>
 <script>
 {
 // ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
@@ -583,13 +624,13 @@ const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(
 const $=id=>document.getElementById(id);
 let STACK=['start'];
 // Seiten mit Ziel: 'fach:mus3' (Fach-Seite), 'ka:mus3-blech' (eine Klassenarbeit)
-const PAGES={mat:a=>maTopic(a),start:()=>hub(),lat:()=>lat(),home:f=>home(f),dhome:()=>dHome(),fach:a=>fachPage(a),ka:a=>kaPage(a)};
+const PAGES={mat:a=>maTopic(a),start:()=>hub(),lat:()=>lat(),home:f=>home(f),dhome:()=>dHome(),spiel:()=>spielPage(),fach:a=>fachPage(a),ka:a=>kaPage(a)};
 const runPage=(p,f)=>{const i=p.indexOf(':');i<0?PAGES[p](f):PAGES[p.slice(0,i)](p.slice(i+1))};
 function openPage(p){STACK.push(p);runPage(p)}
 function backPage(){if(STACK.length>1)STACK.pop();runPage(STACK[STACK.length-1])}
 function goHome(){STACK=['start'];hub()}
 const goBack=f=>runPage(STACK[STACK.length-1],f);
-const VIEWS=['start','lat','home','dhome','run','fin','det','pf','mus','fach'];
+const VIEWS=['start','lat','home','dhome','run','fin','det','pf','mus','fach','spiel'];
 function view(id){VIEWS.forEach(v=>$(v).classList.toggle('hide',v!==id));scrollTo(0,0)}
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[!.?„“"]/g,'').replace(/^-/,'').replace(/\s+/g,' ').trim();
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -695,17 +736,17 @@ function answer(ok,right){
 }
 function finish(){
   clearInterval(tick);const w=meta.which,isR=w!=='again',today=day();
-  const nq=isR?meta.total-1:meta.total,st=stars(nq,firstWrong.size);
-  if(isR){const o=S.done[w],had=!!o,best=Math.max(recSt(o),st);
+  const nq=isR?meta.total-1:meta.total,st=stars(nq,firstWrong.size);let vorSt=0;
+  if(isR){const o=S.done[w],had=!!o,best=Math.max(recSt(o),st);vorSt=recSt(o);
     // bestes Ergebnis bleibt; Datum bleibt das vom ersten Mal (sonst zählt Nochmal-Üben als Training von heute)
     S.done[w]={ok:best===3,st:best,date:had&&o.date!=='vorher'?o.date:today}}
   if(!isR)S.agd=today;
   if(!S.days.includes(today))S.days.push(today);
-  save();
+  const fx=fxAdd(isR?'r'+w:'again',st,vorSt);
   const mins=Math.max(1,Math.round((Date.now()-t0)/60000)),wrong=firstWrong.size;
   let msg=isR?(wrong?`${wrong} ${wrong===1?'Aufgabe kommt':'Aufgaben kommen'} morgen noch einmal dran.`:'Alles beim ersten Mal richtig – dieses Training sitzt!'):(S.again.length?`Noch ${S.again.length} im Nochmal-Stapel.`:'Der Nochmal-Stapel ist leer!');
   view('fin');const f=$('fin');
-  f.innerHTML=`<div class="done"><div class="big">${st===3?'🏆':'⭐'}</div><h2 class="rom">${st===3?'Alles richtig!':isR?'Training geschafft!':'Runde geschafft!'}</h2><div class="stars bigst">${stH(st)}</div><p>${nq-firstWrong.size} von ${nq} beim ersten Mal richtig · ${mins} ${mins===1?'Minute':'Minuten'}<br>${msg}</p>${isR&&!isGold(S.done[w])?goldBtn('r'+w):''}<button class="btn go" id="back">Weiter</button></div>`;
+  f.innerHTML=`<div class="done"><div class="big">${st===3?'🏆':'⭐'}</div><h2 class="rom">${st===3?'Alles richtig!':isR?'Training geschafft!':'Runde geschafft!'}</h2><div class="stars bigst">${stH(st)}</div><p>${nq-firstWrong.size} von ${nq} beim ersten Mal richtig · ${mins} ${mins===1?'Minute':'Minuten'}<br>${msg}</p>${fxHtml(fx)}${isR&&!isGold(S.done[w])?goldBtn('r'+w):''}<button class="btn go" id="back">Weiter</button></div>`;
   $('back').onclick=()=>goBack();$('back').focus();if($('gold'))$('gold').onclick=()=>start(w);
   if(st===3)confetti();
 }
@@ -1061,7 +1102,7 @@ function dTask(){const s=D[ds.i];let h='';
     <div class="build">${ds.built.map(k=>chip(k,'','u')).join('')}</div><div class="chs">${ds.bank.map(k=>chip(k,ds.built.includes(k)?' used':'','b')).join('')}</div>
     <button class="btn go" data-d="c3">Prüfen</button><div class="gap"></div><button class="btn soft" data-d="clr">Neu anfangen</button>${dfb()}`}
   else{const n=stars(5,ds.err);
-    h=`<div class="done" style="padding-top:0"><h2 class="rom">${n===3?'Fall gelöst!':'Geschafft!'}</h2><p class="solx">${dSatz(s,ds.built)}</p><div class="stars bigst" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(3-n)}</span></div></div>
+    h=`<div class="done" style="padding-top:0"><h2 class="rom">${n===3?'Fall gelöst!':'Geschafft!'}</h2><p class="solx">${dSatz(s,ds.built)}</p><div class="stars bigst" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(3-n)}</span></div>${fxHtml(ds.fx)}</div>
     ${goalBox()}<div class="merke"><b>Merke:</b> ${s.note}</div>${n<3?'<button class="btn soft" data-d="redo">🥇 Nochmal – Gold holen</button><div class="gap"></div>':''}<button class="btn go" data-d="next">${nextSent()<0?'Fertig':detToday()>=GOAL?'Weiter üben':'Nächster Satz'}</button><div class="gap"></div><button class="btn soft" data-d="home">${detToday()>=GOAL?'Fertig für heute':'Pause – zurück'}</button>`}
   $('dTask').innerHTML=h}
 function dInfo(k){const w=D[ds.i].w[k];$('dInfo').innerHTML=`<b>${w[0]}</b>${w[2]}`}
@@ -1079,9 +1120,9 @@ function dAct(a){const s=D[ds.i];ds.bad=new Set();
       if(ds.bad.size||hw){ds.err++;ds.fb=['no',(ds.bad.size?`${ds.bad.size} ${ds.bad.size>1?'Wörter haben':'Wort hat'} die falsche Farbe (gestrichelt). Die Lupe hilft. `:'')+(hw?(hidSubj(s)?'Steht wirklich ein Subjekt im Nominativ da?':'Es gibt ein Subjekt im Satz.'):'')]}
       else{ds.step=3;ds.fb=null}}}
   else if(a==='c3'){if(ds.built.length<s.ch.length)ds.fb=['no','Benutze alle Bausteine.'];
-    else if(dOk(s,ds.built)){ds.step=4;ds.fb=null;const n=stars(5,ds.err);S.det[ds.i]=Math.max(S.det[ds.i]||0,n);
+    else if(dOk(s,ds.built)){ds.step=4;ds.fb=null;const n=stars(5,ds.err),vorSt=S.det[ds.i]||0;S.det[ds.i]=Math.max(S.det[ds.i]||0,n);
       if(detToday()===0)S.dt={d:day(),n:0};S.dt.n++;ds.goal=S.dt.n===GOAL;
-      if(!S.days.includes(day()))S.days.push(day());save();if(n===3||ds.goal)confetti()}
+      if(!S.days.includes(day()))S.days.push(day());ds.fx=fxAdd('s'+ds.i,n,vorSt);if(n===3||ds.goal)confetti()}
     else{ds.err++;ds.fb=['no','Das klingt noch nicht deutsch. Im deutschen Hauptsatz steht das Verb an 2. Stelle, davor genau ein Satzglied.']}}
   else if(a==='clr'){ds.built=[];ds.fb=null}
   else if(a==='redo')return dStart(ds.i);
@@ -1204,14 +1245,14 @@ function fkErPlan(er,gz,ex){const t=day(),Q=[],mx=Math.max(...er.map(e=>e.n));fo
 let erK=null,erA=null;
 function fkErOpen(k,after){const f=fkGet(),ka=f&&(MU.KA||[]).find(x=>x.id===f.ka),e=ka&&ka.er&&ka.er[+k.split('.')[0]];if(!e)return after();erK=k;erA=after;const dn=f.ed&&f.ed[k];
   openSheet(`<div class="fksh"><h2>${e.ic} ${e.t}</h2><p>${e.txt}</p>${dn?'<p class="exsel">✅ Erledigt!</p>':'<button class="btn go mgo" data-erok>✓ Erledigt</button>'}</div>`)}
-sheet.addEventListener('click',e=>{if(!erA)return;if(e.target.closest('[data-erok]')){const f=fkGet();f.ed=f.ed||{};f.ed[erK]=day();save();sheet.classList.add('hide');const a=erA;erA=null;confetti();return a()}
+sheet.addEventListener('click',e=>{if(!erA)return;if(e.target.closest('[data-erok]')){const f=fkGet();f.ed=f.ed||{};f.ed[erK]=day();fxToast(fxAdd('er|'+MU.id+'|'+f.ex+'|'+erK,1,0,1));sheet.classList.add('hide');const a=erA;erA=null;confetti();return a()}
   if(e.target===sheet||e.target.closest('[data-close]'))erA=null});
 let vkA=null;
 function fkVokOpen(after){const f=fkGet();if(!f||!f.vok)return after();vkA=after;const t=day(),dn=f.vd&&f.vd[t],v=f.vok;
   openSheet(`<div class="fksh"><h2>📖 Vokabeln lernen</h2><p>Heute:</p><ul class="zx">${fkVok(f).map(x=>`<li>${x}</li>`).join('')}</ul>
   <p class="hint">Neu: S. ${v.neu[0]}–${v.neu[1]} · Wiederholung: S. ${v.alt[0]}–${v.alt[1]}. Deck die deutsche Seite ab, sag die Wörter laut und schreib die schwierigen auf.</p>
   ${dn?'<p class="exsel">✅ Für heute gelernt!</p>':'<button class="btn go mgo" data-vkok>✓ Gelernt</button>'}</div>`)}
-sheet.addEventListener('click',e=>{if(!vkA)return;if(e.target.closest('[data-vkok]')){const f=fkGet();f.vd=f.vd||{};f.vd[day()]=1;save();sheet.classList.add('hide');const a=vkA;vkA=null;confetti();return a()}
+sheet.addEventListener('click',e=>{if(!vkA)return;if(e.target.closest('[data-vkok]')){const f=fkGet();f.vd=f.vd||{};f.vd[day()]=1;fxToast(fxAdd('vok|'+MU.id,1));sheet.classList.add('hide');const a=vkA;vkA=null;confetti();return a()}
   if(e.target===sheet||e.target.closest('[data-close]'))vkA=null});
 const fkGet=()=>{const m=muS(),f=m.fk,t=day();if(f&&f.ex&&f.ex<t){if(f.ka)(m.kx||(m.kx=[])).push(f.ka);delete m.fk;save();return null}if(f&&!f.dn)f.dn={};return f||null};
 const fkPool=()=>{const f=fkGet(),d=muS().done,t=day();return f.ids.filter(i=>MU.lessons[i]&&(d[i]&&d[i].date!==t||f.dn[i]&&f.dn[i]!==t)).flatMap(li=>MU.lessons[li].steps.map((s,si)=>s[0]!=='card'?li+'.'+si:null).filter(Boolean))};
@@ -1403,7 +1444,8 @@ const maRe=()=>{const y=scrollY;maTopic(maCur);scrollTo(0,y)};
 function bkRate(x,r){const m=muS(),t=day(),bd=m.bd||(m.bd={}),b=bd[x.k];
   if(b&&b.d===t){if(b.r===r){if(b.p)bd[x.k]=b.p;else delete bd[x.k]}else b.r=r}
   else{bd[x.k]={r,d:t};if(b)Object.assign(bd[x.k],{h:b.r==='schwer'?1:0,p:{r:b.r,d:b.d}})}
-  if(!S.days.includes(t))S.days.push(t);save()}
+  if(!S.days.includes(t))S.days.push(t);save();
+  if(bd[x.k]&&bd[x.k].d===t&&fxBuch()<3)fxToast(fxAdd('bu|'+x.k,1,0,1))}
 // Klicks auf der Fach-Seite, die zu Mathe gehören (true = erledigt)
 function maClick(e){let b;const q=s=>b=e.target.closest(s);if(!MA||!$('fach').classList.contains('ma'))return false;useMA();
   if(q('[data-fokus]')){fkOpen(MA.gr.map((h,g)=>[h,maIx(g)]),maPage);return true}
@@ -1563,13 +1605,56 @@ function mAns(ok,right,why){const x=mq.steps[mq.i];if(!x.retry&&x.key){const m=m
   const nb=$('nx');nb.onclick=()=>{mq.i++;mShow()};nb.focus()}
 function mFinish(){clearInterval(tick);const li=mq.li,m=muS(),d=m.done,today=day(),rv=li<0,L=rv?{ic:mq.mix?'⏱️':'🔁'}:MU.lessons[li];
   const qs=rv?mq.steps.filter(x=>!x.retry).length:L.steps.filter(isQ).length,n=stars(qs,mq.err);
-  if(rv)m.rv=today;else if(mq.q)(m.rp||(m.rp={}))[li]=today;if(!rv)d[li]={st:Math.max(d[li]?d[li].st:0,n),date:d[li]?d[li].date:today};if(!rv&&!mq.q&&m.fk&&m.fk.ids.includes(li)){m.fk.dn=m.fk.dn||{};if(!m.fk.dn[li])m.fk.dn[li]=today}if(!S.days.includes(today))S.days.push(today);save();
+  const vorSt=!rv&&d[li]?d[li].st:0;if(rv)m.rv=today;else if(mq.q)(m.rp||(m.rp={}))[li]=today;if(!rv)d[li]={st:Math.max(d[li]?d[li].st:0,n),date:d[li]?d[li].date:today};if(!rv&&!mq.q&&m.fk&&m.fk.ids.includes(li)){m.fk.dn=m.fk.dn||{};if(!m.fk.dn[li])m.fk.dn[li]=today}if(!S.days.includes(today))S.days.push(today);const fx=fxAdd('k|'+MU.id+'|'+(rv?'mix':li),n,vorSt);
   const last=!rv&&!!MU.lessons[li].probe,more=(MU===EN?enTasks():MU===MA?maTasks():muTasks()).some(x=>!x.dn&&!x.fw),ma=MU===MA;
   const nxt=ma&&!m.fk?'Freiwillig geübt – stark! 💪':more?'Für heute steht noch etwas an – gleich weiter!':(m.ex||m.fk&&m.fk.ex)===dAdd(today,1)?'Morgen ist die Arbeit – du schaffst das! 💪':'Morgen geht es weiter!';
   const bkN=ma&&!rv?maNow(li):'';view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':mq.mix?'Mix geschafft!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
-    <p>${qs-mq.err} von ${qs} beim ersten Mal richtig.</p>
+    <p>${qs-mq.err} von ${qs} beim ersten Mal richtig.</p>${fxHtml(fx)}
     ${last?`<p><b>${n===3?'Du bist bereit für die Klassenarbeit! 💪':'Lies die Merk-Karte noch einmal – dann bist du bereit! 💪'}</b></p>`:`<p><b>${nxt}</b></p>`}${bkN}${!rv&&d[li].st<3?goldBtn(li):''}<button class="btn ${bkN?'soft':'go'}" id="back">${bkN?'Später':'Weiter'}</button></div>`;
   $('back').onclick=()=>goBack();$('back').focus();if($('toBk'))$('toBk').onclick=()=>{const p='mat:'+li;STACK[STACK.length-1]===p?goBack():openPage(p)};if($('gold'))$('gold').onclick=()=>mStart(li,mq.q?1:0);if(n===3)confetti()}
+
+// ---------- Füchse & Spielecke ----------
+// Jeder Stern = 1 Fuchs 🦊. S.fx={n:Guthaben,k:{übung:{d:tag,b:bestes Ergebnis vor diesem Tag,p:heute bezahlt,m:bestes Ergebnis}},b:Tag des Sonderpunkts,hi:{spiel:rekord}}
+// Neu = so viele Füchse wie Sterne. Am selben Tag nochmal: nur der Unterschied. An einem anderen Tag wiederholt: 1 Fuchs oder die neuen Sterne dazu.
+// Alles in „Heute“ geschafft = 3 Sonderfüchse, einmal am Tag. Eine Spielrunde kostet FXR Füchse.
+const FXR=3,FXB=3,fxS=()=>S.fx||(S.fx={n:FXR,k:{},hi:{}}); // Willkommensgeschenk: eine Runde
+const fxW=n=>`${n} ${n===1?'Fuchs':'Füchse'}`;
+function fxAdd(key,n,vor,einmal){const f=fxS(),t=day();let e=f.k[key];if(einmal&&e)return save(),{p:0,bo:0};
+  const tgl=/^again$|\|mix$|^vok\|/.test(key); // tägliche Aufgaben zählen jeden Tag voll
+  if(!e||e.d!==t)e=f.k[key]={d:t,b:tgl?0:Math.max(vor||0,e?e.m||0:0),p:0,m:e?e.m||0:vor||0};
+  const p=Math.max(0,(e.b?Math.max(1,n-e.b):n)-e.p);e.p+=p;e.m=Math.max(e.m,n);f.n+=p;f.d=t;
+  const mu=MU,bo=fxBonus(allTasks());MU=mu;save();return{p,bo}}
+const fxBuch=()=>Object.entries(fxS().k).filter(([k,e])=>k.startsWith('bu|')&&e.d===day()).length; // höchstens 3 Buchaufgaben am Tag
+function fxBonus(T){const f=fxS(),t=day(),q=T.filter(x=>!x.fw);if(f.b===t||f.d!==t||!q.length||q.some(x=>!x.dn))return 0;f.b=t;f.n+=FXB;return FXB}
+const fxHtml=r=>!r||!(r.p+r.bo)?'':`<div><div class="fxl" role="status">${r.p?`<p>${Array.from({length:r.p},(_,i)=>`<i style="animation-delay:${.3+i*.25}s">🦊</i>`).join('')}<br>+${fxW(r.p)}</p>`:''}${r.bo?`<p>🎉 Heute alles geschafft: +${r.bo} Sonderfüchse!</p>`:''}<small>Du hast jetzt ${fxW(fxS().n)}.</small></div></div>`;
+let fxT=0;function fxToast(r){if(!r||!(r.p+r.bo))return;document.querySelectorAll('.fxt').forEach(x=>x.remove());const e=document.createElement('div');e.className='fxt';e.setAttribute('role','status');
+  e.textContent=[r.p?`🦊 +${fxW(r.p)}`:'',r.bo?`🎉 Alles geschafft: +${r.bo} Sonderfüchse!`:''].filter(Boolean).join(' · ');document.body.append(e);clearTimeout(fxT);fxT=setTimeout(()=>e.remove(),3200)}
+const fxRun=()=>{const n=fxS().n,r=Math.floor(n/FXR);return r?`Das reicht für ${r} ${r===1?'Runde':'Runden'}.`:`Noch ${fxW(FXR-n)} bis zur nächsten Runde.`};
+const fxCard=()=>`<button class="spk" data-act="spiel"><span aria-hidden="true">🎮</span><span><b>Spielecke</b><small>${fxS().n} 🦊 · ${fxRun()}</small></span></button>`;
+const SP=window.SPIELE||[],spHi=(g,lv)=>{const v=fxS().hi[g.id+(lv||'')];return v===undefined?'':g.low?SPIELZEIT(v):v+' '+g.unit};
+function spielPage(){view('spiel');const n=fxS().n,ok=n>=FXR;
+  $('spBody').innerHTML=`<div class="fxh"><h2>🦊 ${fxW(n)}</h2><p>${fxRun()}</p><div class="fxd" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<n?'':'no'}">🦊</i>`).join('')}</div></div>
+  ${SP.map(g=>{const hi=g.lv?g.lv.map(([l,nm])=>spHi(g,l)&&`${nm} ${spHi(g,l)}`).filter(Boolean).join(' · '):spHi(g);
+    return`<button class="tile ${g.c}${ok?'':' lock'}" data-sp="${g.id}"><span class="bg" aria-hidden="true">${g.ic}</span><h2>${g.name}</h2><p>${g.txt}</p><div class="tfoot"><span>${hi?'🏅 '+hi:'Noch kein Rekord'}</span><span class="tpill">${ok?'Spielen':'🔒'} · ${FXR} 🦊</span></div></button>`}).join('')}
+  <h2 class="hh">So bekommst du Füchse</h2><ul class="fxr"><li><span>Übung geschafft, pro Stern</span><b>1 🦊</b></li><li><span>Alles für heute geschafft</span><b>+${FXB} 🦊</b></li><li><span>Alte Übung wiederholt</span><b>1 🦊</b></li><li><span>Beim Wiederholen neue Sterne geholt, pro Stern</span><b>1 🦊</b></li><li><span>Vokabeln oder Buchaufgabe abgehakt</span><b>1 🦊</b></li></ul>`}
+let spLv=0;
+$('spBody').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const g=SP.find(x=>x.id===b.dataset.sp),ok=fxS().n>=FXR;spLv=g.lv?g.lv[0][0]:0;
+  openSheet(`<h2>${g.ic} ${g.name}</h2><p>${g.how}</p>${g.lv&&ok?`<div class="lvs">${g.lv.map(([l,nm,t],i)=>`<button data-lv="${l}" class="${i?'':'on'}" aria-pressed="${!i}">${nm}<small>${t}</small></button>`).join('')}</div>`:''}${ok?`<button class="btn go" data-play="${g.id}">Spielen · ${FXR} 🦊</button>`:`<p><b>${fxRun()}</b> Mach eine Übung, dann geht es los!</p>`}`)});
+sheet.addEventListener('click',e=>{const l=e.target.closest('[data-lv]');if(l){spLv=+l.dataset.lv;panel.querySelectorAll('[data-lv]').forEach(x=>{x.classList.toggle('on',x===l);x.setAttribute('aria-pressed',x===l)});return}
+  const b=e.target.closest('[data-play]');if(b){sheet.classList.add('hide');spStart(b.dataset.play,spLv)}});
+let spG=null; // laufendes Spiel {run,fertig}
+function spOv(h){$('gOv').innerHTML=`<div class="gbox">${h}</div>`;$('gOv').classList.remove('hide');const b=$('gOv').querySelector('.go,.btn');if(b)b.focus()}
+function spStop(){if(spG){spG.weg=true;spG.run.stop();spG=null}$('gEl').innerHTML='';$('gOv').classList.add('hide')}
+function spZu(){spStop();$('play').classList.add('hide');document.body.style.overflow='';goBack()}
+function spStart(id,lv){const g=SP.find(x=>x.id===id),f=fxS();if(!g||f.n<FXR)return;f.n-=FXR;save();spStop();
+  $('play').classList.remove('hide');document.body.style.overflow='hidden';$('gHud').innerHTML='';$('gQuit').classList.remove('hide');const me=spG={fertig:false};
+  me.run=g.run({el:$('gEl'),rm:matchMedia('(prefers-reduced-motion: reduce)').matches,hud:h=>{if(!me.weg)$('gHud').innerHTML=h},
+    end:r=>{if(me.weg||me.fertig)return;me.fertig=true;me.run.pause();$('gQuit').classList.add('hide');const k=g.id+(lv||''),alt=f.hi[k],neu=r.score>0&&(alt===undefined||(g.low?r.score<alt:r.score>alt));if(neu){f.hi[k]=r.score;save()}
+      spOv(`<div class="big">${r.big}</div><h2>${r.t}</h2><p>${r.txt}</p>${neu?`<div class="rek">🏅 ${alt===undefined?'Dein erster Rekord!':'Neuer Rekord!'}</div>`:alt!==undefined?`<div class="rek">Rekord: ${spHi(g,lv)}</div>`:''}
+        ${f.n>=FXR?`<button class="btn go" data-g="neu">Nochmal · ${FXR} 🦊</button><div class="gap"></div><button class="btn soft" data-g="zu">Fertig</button>`:'<button class="btn go" data-g="zu">Fertig</button>'}<p style="margin:14px 0 0">Du hast noch ${fxW(f.n)}.</p>`);if(r.win||neu&&alt!==undefined)confetti()}},lv);
+  $('gOv').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const a=b.dataset.g;if(a==='neu')spStart(id,lv);else if(a==='zu')spZu();else{$('gOv').classList.add('hide');if(spG)spG.run.resume()}}}
+function spPause(){if(!spG||spG.fertig||!$('gOv').classList.contains('hide'))return;spG.run.pause();spOv(`<div class="big">⏸️</div><h2>Pause</h2><p>Wenn du aufhörst, sind die ${FXR} Füchse für diese Runde weg.</p><button class="btn go" data-g="weiter">Weiter spielen</button><div class="gap"></div><button class="btn soft" data-g="zu">Aufhören</button>`)}
+$('gQuit').onclick=spPause;document.addEventListener('visibilitychange',()=>{if(document.hidden)spPause()});
 
 // ---------- Startseite (alle Fächer) ----------
 const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -1600,18 +1685,18 @@ function taskList(T,head,first){const o=T.filter(x=>!x.dn&&!x.fw),f=T.filter(x=>
     +(d.length?`<h2 class="hh dnh">Schon erledigt <span class="cnt">${d.length}</span></h2>${d.map(taskHtml).join('')}`:'')}
 function hub(){
   if(!P)return pfForm('first');
-  view('start');const q=prof(),T=allTasks();
+  view('start');const q=prof(),T=allTasks(),bo=fxBonus(T);if(bo){save();fxToast({p:0,bo})}
   $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=(hasEN()?'<button class="subj on en" data-fach="eng7"><span class="ic">🇬🇧</span>Englisch</button>':'')+(hasMA()?'<button class="subj on ma" data-fach="mat7"><span class="ic">📐</span>Mathe</button>':'')+kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
   const Q=T.filter(x=>!x.fw),n=Q.filter(x=>x.dn).length,g=goldSum(),d=new Date();
   $('meAv').textContent=q.av;$('meNm').textContent=q.name;
   const head=`<section class="greet"><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p><h1>Hallo, ${esc(q.name)}! 👋</h1>`;
   if(!T.length){$('hubMain').innerHTML=`${head}</section>
-    <h2 class="hh">Heute dran</h2><div class="empty">${(q.sub||[]).length?'<b>🎉</b>Heute ist nichts dran.<br>Genieß den freien Tag!':'<b>🚀</b>Deine Fächer kommen bald.<br>Dann steht hier jeden Tag, was dran ist.'}</div>`;scrollTo(0,0);return}
-  $('hubMain').innerHTML=`${head}<div class="hprog"><div class="hpt"><span role="img" aria-label="${n} von ${Q.length} geschafft">${n===Q.length?'🎉 <b>Alles geschafft!</b>':`<b>${n} von ${Q.length}</b> geschafft`}</span><span class="gold" aria-label="${g} Gold">🥇 <b>${g}</b></span></div><div class="segs">${Q.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div></div></section>
-    ${taskList(T,'Noch zu tun')}`;
+    <h2 class="hh">Heute dran</h2><div class="empty">${(q.sub||[]).length?'<b>🎉</b>Heute ist nichts dran.<br>Genieß den freien Tag!':'<b>🚀</b>Deine Fächer kommen bald.<br>Dann steht hier jeden Tag, was dran ist.'}</div>${fxCard()}`;scrollTo(0,0);return}
+  $('hubMain').innerHTML=`${head}<div class="hprog"><div class="hpt"><span role="img" aria-label="${n} von ${Q.length} geschafft">${n===Q.length?'🎉 <b>Alles geschafft!</b>':`<b>${n} von ${Q.length}</b> geschafft`}</span><span class="hchips"><span class="gold" aria-label="${g} Gold">🥇 <b>${g}</b></span><button class="gold" data-act="spiel" aria-label="${fxS().n} Füchse – zur Spielecke"><span>🦊 <b>${fxS().n}</b></span></button></span></div><div class="segs">${Q.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div></div></section>
+    ${taskList(T,'Noch zu tun')}${fxCard()}`;
   scrollTo(0,0);
 }
-function actTask(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+function actTask(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='spiel')return openPage('spiel');
   if(a==='e')return openPage('fach:eng7');if(a.startsWith('e|')){useEN();const x=a.slice(2);return x==='m'?enMix():x==='v'?fkVokOpen(()=>goBack()):x[0]==='r'?fkErOpen(x.slice(1),()=>goBack()):mStart(+x)}
   if(a==='m')return openPage('fach:mat7');if(a.startsWith('m|')){useMA();const x=a.slice(2);return x==='m'?maMix():x==='h'?openPage('mat:h'):x[0]==='b'?openPage('mat:'+x.slice(1)):mStart(+x)}
   if(a.startsWith('k|')){const[,id,x]=a.split('|');if(!useKA(id))return;return x===undefined?openPage('ka:'+id):x==='r'?mReview():x[0]==='q'?mStart(+x.slice(1),1):mStart(+x)}
@@ -1655,7 +1740,7 @@ sheet.addEventListener('click',e=>{
   if(e.target.closest('[data-padd]')){sheet.classList.add('hide');pfS=null;pfArmed=false;pfForm('new')}
   if(e.target.closest('[data-pedit]')){sheet.classList.add('hide');pfS=null;pfArmed=false;pfForm('edit',prof().id)}});
 $('subKa').onclick=e=>{const b=e.target.closest('[data-fach]');if(!b)return;STACK=['start'];openPage('fach:'+b.dataset.fach)};
-$('subLat').onclick=()=>{STACK=['start'];openPage('lat')};$('hubLogo').onclick=goHome;
+$('subLat').onclick=()=>{STACK=['start'];openPage('lat')};$('hubLogo').onclick=goHome;$('subSp').onclick=()=>{STACK=['start'];openPage('spiel')};
 
 hub();
 }
