@@ -480,7 +480,9 @@ const K=[['⏪','Vergangenheit',['spa','pap']],['🌉','Brücke: Vergangenheit �
 // ids = Lerntage, vok = Vokabel-Seiten {neu:[von,bis],alt:[von,bis]} (jeden Tag bis zur Arbeit), was = „Was musst du können?“
 const KA=[
   {id:'ka2',t:'2. Klassenarbeit: Unit 1 + Unit 2',ids:[5,6,7,8,9,11,31],vok:{neu:[196,202],alt:[189,195]},
-   was:['Vocabulary: Unit 1, TS 1 + Unit 2 bis S. 202 („crane“)','Grammar – Revision: Unit 1: G1–G4 (S. 161–168), Unit 2: G5–G6 (S. 168–172). Am Ende jedes Grammatikkapitels gibt es eine Aufgabe zur Übung, Lösungen ab S. 286.','Mehr Übungen: Workbook, Diff pool S. 123–125','Reading (SF 5/6)','Writing (Present your country)']}
+   was:['Vocabulary: Unit 1, TS 1 + Unit 2 bis S. 202 („crane“)','Grammar – Revision: Unit 1: G1–G4 (S. 161–168), Unit 2: G5–G6 (S. 168–172). Am Ende jedes Grammatikkapitels gibt es eine Aufgabe zur Übung, Lösungen ab S. 286.','Mehr Übungen: Workbook, Diff pool S. 123–125','Reading (SF 5/6)','Writing (Present your country)'],
+   er:[{ic:'📚',t:'Reading üben',txt:'Schau dir im Buch <b>SF 5/6</b> (Reading) noch einmal an.',n:2},
+       {ic:'✍️',t:'Writing üben',txt:'Übe Writing: <b>Present your country</b>.',n:2}]}
 ];
 window.EN={id:'eng7-zf',fach:'eng7',name:'Zeitformen',Z,K,KA,card,lessons:L};
 })();

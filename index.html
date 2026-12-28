@@ -485,7 +485,7 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 <script src="faecher/musik-3-blechblaeser.js?v=1"></script>
 <script src="faecher/geschichte-7-aegypten.js?v=1"></script>
 <script src="faecher/ium-7-binaersystem.js?v=1"></script>
-<script src="faecher/englisch-7-zeitformen.js?v=5"></script>
+<script src="faecher/englisch-7-zeitformen.js?v=6"></script>
 <script>
 {
 // ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
@@ -925,6 +925,16 @@ const rng=([a,b])=>Array.from({length:b-a+1},(_,i)=>a+i);
 function fkVok(f){const v=f.vok,t=day(),n=Object.keys(f.vd||{}).filter(d=>d<t).length,N=rng(v.neu),A=rng(v.alt),mx=Math.max(N.length,A.length);
   if(n<mx)return[N[n]&&`neu: <b>S. ${N[n]}</b>`,A[n]&&`wiederholen: <b>S. ${A[n]}</b>`].filter(Boolean);
   const P=[...A,...N],i=(n-mx)*2%P.length;return[`wiederholen: <b>S. ${P[i]}</b> und <b>S. ${P[(i+1)%P.length]}</b>`]}
+// Erinnerungen (aus der KA-Vorlage, MU.KA[].er=[{ic,t,txt,n}]): n-mal in der letzten Woche vor der Arbeit, auf Grammatik-Lerntage verteilt.
+// Plan fk.er={'item.nr':datum}, erledigt fk.ed={'item.nr':datum}. Verpasst → am nächsten Lerntag „⏰ nachholen“.
+function fkErPlan(er,gz,ex){const t=day(),Q=[],mx=Math.max(...er.map(e=>e.n));for(let j=0;j<mx;j++)er.forEach((e,i)=>{if(j<e.n)Q.push(i+'.'+j)});
+  const W=[];for(let x=dAdd(ex,-7)<t?t:dAdd(ex,-7);x<ex;x=dAdd(x,1))W.push(x);let C=W.filter(x=>(gz[x]??1)>0);if(!C.length)C=W.length?W:[t];
+  const o={};Q.forEach((k,q)=>o[k]=C[Math.floor(q*C.length/Q.length)]);return o}
+let erK=null,erA=null;
+function fkErOpen(k,after){const f=fkGet(),ka=f&&(MU.KA||[]).find(x=>x.id===f.ka),e=ka&&ka.er&&ka.er[+k.split('.')[0]];if(!e)return after();erK=k;erA=after;const dn=f.ed&&f.ed[k];
+  openSheet(`<div class="fksh"><h2>${e.ic} ${e.t}</h2><p>${e.txt}</p>${dn?'<p class="exsel">✅ Erledigt!</p>':'<button class="btn go mgo" data-erok>✓ Erledigt</button>'}</div>`)}
+sheet.addEventListener('click',e=>{if(!erA)return;if(e.target.closest('[data-erok]')){const f=fkGet();f.ed=f.ed||{};f.ed[erK]=day();save();sheet.classList.add('hide');const a=erA;erA=null;confetti();return a()}
+  if(e.target===sheet||e.target.closest('[data-close]'))erA=null});
 let vkA=null;
 function fkVokOpen(after){const f=fkGet();if(!f||!f.vok)return after();vkA=after;const t=day(),dn=f.vd&&f.vd[t],v=f.vok;
   openSheet(`<div class="fksh"><h2>📖 Vokabeln lernen</h2><p>Heute:</p><ul class="zx">${fkVok(f).map(x=>`<li>${x}</li>`).join('')}</ul>
@@ -952,6 +962,8 @@ function fkTasks(K,A,lab){const f=fkGet();if(!f)return null;const m=muS(),L=MU.l
     if(m.rv===t)T.push({c:'teal',ic:'⏱️',k,t:'KA-Mix',m:'Geschafft!',dn:1,a:A+'|m'});
     else if(mix&&fkPool().length)T.push({c:'teal',ic:'⏱️',k,t:`KA-Mix · ${fkMixN()} Aufgaben`,m:P.rest.length?'aus deinen KA-Themen · ca. 3 Minuten':'Wiederholung aller KA-Themen · ca. 5 Minuten',a:A+'|m'});
     if(vk)T.push(vk);
+    const ka=(MU.KA||[]).find(x=>x.id===f.ka);if(ka&&ka.er&&f.er)for(const q in f.er){const e=ka.er[+q.split('.')[0]],x=f.er[q],dn=f.ed&&f.ed[q];
+      if(dn===t)T.push({c:'teal',ic:e.ic,k,t:e.t,m:'Geschafft!',dn:1,a:A+'|r'+q});else if(!dn&&x<=t&&cap)T.push({c:'teal',ic:e.ic,k,t:e.t,m:(x<t?'⏰ nachholen · ':'')+'Erinnerung · zum Abhaken',a:A+'|r'+q})}
     P.tod.forEach(i=>T.push({c:'teal',ic:L[i].ic,k,t:L[i].t,m:'Geschafft!',dn:1,a:A}));
     due.forEach(i=>T.push({c:'teal',ic:L[i].ic,k,t:L[i].t,m:`${fkWhen(f,i)<t?'⏰ nachholen · ':''}${lab(i).replace(/ von \d+/,'')} · Merk-Karte + Übungen`,a:A+'|'+i}));
     return T}
@@ -969,7 +981,7 @@ function fkCal(){const t=day(),dw=(pd(t).getDay()+6)%7,st=dAdd(t,fkS.off*42-dw),
   return `<div class="calh"><button class="calb" data-fko="-1"${fkS.off?'':' disabled'} aria-label="Früher">‹</button><b>${head}</b><button class="calb" data-fko="1" aria-label="Später">›</button></div><div class="cal">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<i>${w}</i>`).join('')}${cells.join('')}</div>`}
 function fkHtml(){const L=MU.lessons,n=fkS.ids.length,t=day(),left=fkS.ex?dDiff(t,fkS.ex):0,per=fkS.ex?Math.ceil(n/Math.max(1,left)):1;
   return `<div class="fksh"><h2>📝 Auf die KA vorbereiten</h2><p>Welche Themen kommen in der Klassenarbeit dran? Tippe sie an – die App verteilt sie bis zum Termin.</p>
-  ${(MU.KA||[]).map(k=>`<button class="opt pre fkp${fkS.ka===k.id?' on':''}" data-fkka="${k.id}"><span class="onum">${fkS.ka===k.id?'✓':''}</span><span><b>📋 ${k.t}</b><br><small>Themen und Vokabeln vom Blatt übernehmen</small></span></button>${fkS.ka===k.id?`<div class="falle" style="border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))"><b>Was musst du können?</b><ul>${k.was.map(w=>`<li>${w}</li>`).join('')}</ul>${k.vok?`📖 Vokabeln jeden Tag: neu S. ${k.vok.neu[0]}–${k.vok.neu[1]}, Wiederholung S. ${k.vok.alt[0]}–${k.vok.alt[1]}`:''}</div>`:''}`).join('')}
+  ${(MU.KA||[]).map(k=>`<button class="opt pre fkp${fkS.ka===k.id?' on':''}" data-fkka="${k.id}"><span class="onum">${fkS.ka===k.id?'✓':''}</span><span><b>📋 ${k.t}</b><br><small>Themen und Vokabeln vom Blatt übernehmen</small></span></button>${fkS.ka===k.id?`<div class="falle" style="border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))"><b>Was musst du können?</b><ul>${k.was.map(w=>`<li>${w}</li>`).join('')}</ul>${k.vok?`📖 Vokabeln jeden Tag: neu S. ${k.vok.neu[0]}–${k.vok.neu[1]}, Wiederholung S. ${k.vok.alt[0]}–${k.vok.alt[1]}`:''}${k.er?`<br>🔔 Erinnerungen in der letzten Woche: ${k.er.map(e=>`${e.ic} ${e.t} (${e.n}×)`).join(', ')}`:''}</div>`:''}`).join('')}
   <span class="lbl">Welche Themen? <span class="fkn">${n} gewählt</span></span>
   ${fkS.groups.map(([h,ix])=>`<div class="kzh">${h}</div><div class="opts">${ix.map(i=>{const on=fkS.ids.includes(i);return `<button class="opt pre fkp${on?' on':''}" data-fki="${i}" aria-pressed="${on}"><span class="onum">${on?'✓':''}</span>${L[i].ic} ${L[i].t}</button>`}).join('')}</div>`).join('')}
   <span class="lbl">Wann ist die KA? <small style="font-weight:700;color:var(--mute)">(freiwillig)</small></span>${fkCal()}
@@ -997,7 +1009,7 @@ sheet.addEventListener('click',e=>{if(!fkS)return;let b;
   if(b=e.target.closest('[data-fkd]')){fkS.ex=b.dataset.fkd;return fkRe()}
   if(b=e.target.closest('[data-fko]')){fkS.off=Math.max(0,fkS.off+ +b.dataset.fko);return fkRe()}
   if(e.target.closest('[data-fksave]')){if(!fkS.ids.length)return;const m=muS(),old=m.fk&&m.fk.dn||{},vd=m.fk&&m.fk.vd||{},dn={};fkS.ids.forEach(i=>{if(old[i])dn[i]=old[i]});
-    const ka=(MU.KA||[]).find(x=>x.id===fkS.ka);m.fk={ids:fkS.ids.slice().sort((a,b)=>a-b),ex:fkS.ex,dn};if(fkS.ex){m.fk.gz={};for(const x in fkS.gz)if(x>=day()&&x<fkS.ex)m.fk.gz[x]=fkS.gz[x];m.fk.pl=fkMk(m.fk.ids.filter(i=>!dn[i]),m.fk.gz,fkS.ex)}if(ka){m.fk.ka=ka.id;if(ka.vok){m.fk.vok=ka.vok;m.fk.vd=vd;m.fk.vf={};for(const x in fkS.vf)if(x>=day()&&(!fkS.ex||x<fkS.ex))m.fk.vf[x]=1}}save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
+    const ka=(MU.KA||[]).find(x=>x.id===fkS.ka);m.fk={ids:fkS.ids.slice().sort((a,b)=>a-b),ex:fkS.ex,dn};if(fkS.ex){m.fk.gz={};for(const x in fkS.gz)if(x>=day()&&x<fkS.ex)m.fk.gz[x]=fkS.gz[x];m.fk.pl=fkMk(m.fk.ids.filter(i=>!dn[i]),m.fk.gz,fkS.ex)}const kv=(MU.KA||[]).find(x=>x.id===fkS.ka);if(kv&&kv.er&&fkS.ex){m.fk.er=fkErPlan(kv.er,m.fk.gz,fkS.ex);m.fk.ed=muS().fk&&muS().fk.ed||{}}if(ka){m.fk.ka=ka.id;if(ka.vok){m.fk.vok=ka.vok;m.fk.vd=vd;m.fk.vf={};for(const x in fkS.vf)if(x>=day()&&(!fkS.ex||x<fkS.ex))m.fk.vf[x]=1}}save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
   if(e.target.closest('[data-fkdel]')){delete muS().fk;save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
   if(e.target===sheet||e.target.closest('[data-close]'))fkS=null});
 // ---------- Englisch (Sprache): Zeitformen-Training (Inhalte in faecher/englisch-7-zeitformen.js → window.EN) ----------
@@ -1214,7 +1226,7 @@ function hub(){
   scrollTo(0,0);
 }
 function actTask(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
-  if(a==='e')return openPage('fach:eng7');if(a.startsWith('e|')){useEN();const x=a.slice(2);return x==='m'?enMix():x==='v'?fkVokOpen(()=>goBack()):mStart(+x)}
+  if(a==='e')return openPage('fach:eng7');if(a.startsWith('e|')){useEN();const x=a.slice(2);return x==='m'?enMix():x==='v'?fkVokOpen(()=>goBack()):x[0]==='r'?fkErOpen(x.slice(1),()=>goBack()):mStart(+x)}
   if(a.startsWith('k|')){const[,id,x]=a.split('|');if(!useKA(id))return;return x===undefined?openPage('ka:'+id):x==='r'?mReview():x[0]==='q'?mStart(+x.slice(1),1):mStart(+x)}
   if(a==='lat')openPage('home');else if(a==='again')start('again');else if(a==='det')openPage('dhome');else if(a[0]==='r')start(+a.slice(1));else if(a[0]==='s')dStart(+a.slice(1))}
 $('hubMain').addEventListener('click',actTask);$('latBody').addEventListener('click',actTask);
