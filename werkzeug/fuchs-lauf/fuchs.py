@@ -1,7 +1,7 @@
 # Fuchs: Körper aus Kegeln, Fell aus einzelnen Haaren, 12 Bilder Galopp + 3 Sprungbilder; dazu der Schatten je Bild.
 from basis import *
 from PIL import Image
-OUT=sys.argv[1]; NUR=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(15); HN=int(os.environ.get('HAARE','90000'))
+OUT=sys.argv[1]; NUR=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(19); HN=int(os.environ.get('HAARE','90000'))
 rs=np.random.default_rng(7)
 # Gelenke (x,z) in Ruhe
 J=dict(mitte=(-.05,.97),huefte=(-.52,.98),brust=(.36,.98),kopf=(.78,1.27))
@@ -69,14 +69,17 @@ def matrizen(w,hoch):
     return M
 def haltung(i):
     w={}
-    if i<12:
-        t=2*math.pi*i/12; si,co=math.sin,math.cos
+    if i<12 or i>14:  # 15–18: geduckt laufen
+        t=2*math.pi*(i/12 if i<12 else (i-15)/4); si,co=math.sin,math.cos
         for n,ph in(('l',0),('r',-.55)):
             a=t+ph; s=max(0,co(a)); w['va'+n]=6+36*si(a); w['vb'+n]=6+42*s; w['vc'+n]=-88*s-10*max(0,-si(a))
             a=t+ph*.8+math.pi+.35; s=max(0,co(a)); w['ha'+n]=8+38*si(a); w['hb'+n]=-12-44*s+14*max(0,-si(a)); w['hc'+n]=6+40*s-16*max(0,-si(a))
         w['becken']=9*si(t+math.pi+.35); w['brust']=-5*si(t); w['hals']=-6+5*si(t+.6); w['kopf']=2-4*si(t+.4); w['alles']=3*si(t+.9); hoch=.03+.05*si(t+.2)
         for k in range(4): w[f's{k}']=(7 if k==0 else 0)+7*si(t-.8*k+.6)
         for n in'lr': w['ohr'+n]=10+4*si(t-.5)
+        if i>14:
+            for n in'lr': w['va'+n]=50+16*math.sin(t+(n=='r')*2); w['vb'+n]=-106; w['vc'+n]=84; w['ha'+n]=42+14*math.sin(t+3+(n=='r')*2); w['hb'+n]=-84; w['hc'+n]=72; w['ohr'+n]=62
+            w.update(hals=-46,kopf=40,becken=0,brust=0,alles=0,s0=6,s1=4,s2=4,s3=4); hoch=-.5
     else:
         hoch=0; k=i-12
         w=[dict(alles=20,vb=62,va=34,vc=-80,ha=-30,hb=10,hc=-14,becken=-5,hals=-12,kopf=-6,s0=-14,s1=-6,s2=-6,s3=-4),
@@ -90,9 +93,9 @@ def biegen(P,W,M):
 def bild(i,schatten):
     s=neu(24 if schatten else 64); kamera(s,-1.95,2.3 if schatten else 1.45,-.35,1.95)
     w,h=haltung(i); M=matrizen(w,h); V=biegen(v,W,M)
-    if i<12:
+    if i<12 or i>14:
         d=V[:,2].min(); 
-        if d<0: M=matrizen(w,h-d); V=biegen(v,W,M)
+        if d<0 or i>14: M=matrizen(w,h-d); V=biegen(v,W,M)
     haut=stoff('haut',rau=.8,attr='Col'); obj=[netz('koerper',V,f,haut,farbe=vc*.6)]
     fell=stoff('fell',rau=.55,attr='Col'); b_=fell.node_tree.nodes['Principled BSDF']; b_.inputs['Specular IOR Level'].default_value=.25
     Pk=np.stack([biegen(H[:,k],hW,M) for k in range(K)],1); obj.append(haare('fell',Pk,hc,hr,fell))

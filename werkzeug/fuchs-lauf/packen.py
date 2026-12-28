@@ -41,22 +41,24 @@ def himmel(w):
     n=rauschen(W,H,rs,420,130,7); n2=np.roll(n,(-16,14),(0,1)); d=np.clip((n-me)*7,0,1); d=d*d*(3-2*d)*np.clip(1.25-Y*W/H*1.2,.15,1); li=np.clip(.62+(n-n2)*9,0,1)[...,None]; wo=np.array(sch,np.float32)*(1-li)+np.array(hl,np.float32)*li
     z=z*(1-d[...,None]*.88)+wo*d[...,None]*.88; z+=rs.normal(0,1.1,z.shape); Image.fromarray(np.clip(z,0,255).astype(np.uint8)).save(f'{O}/{w}_himmel.webp',quality=80,method=6)
 # linke und obere Kante jedes Bildes in Einheiten (wie in wald.py)
-KA=dict(stumpf=(-.95,.95),pilze=(-.85,.95),fels=(-1.05,1.0),turm=(-1.05,2.35),holz=(-1.05,1.15),igel0=(-.75,.75),igel1=(-.75,.75),bau=(-2.4,2.5),steg3=(-1.9,2.1),steg4=(-2.5,2.1),traube=(-.3,.32),stern=(-.42,.42),herz=(-.36,.4),**{f'rabe{i}':(-.8,.9) for i in range(4)},**{'bach1.9':(-1.95,1.0),'bach2.8':(-2.4,1.0)})
+KA=dict(stumpf=(-.95,.95),pilze=(-.85,.95),fels=(-1.05,1.0),turm=(-1.05,2.35),holz=(-1.05,1.15),igel0=(-.75,.75),igel1=(-.75,.75),bau=(-2.4,2.5),feder=(-1.,1.),**{f'schnee{i}':(-.75,1.3) for i in range(8)},stufe3=(-3.3,2.5),stufe4=(-4.7,2.5),stufeh=(-3.9,4.2),hoch=(-2.5,3.9),dornen=(-1.5,1.),tor=(-1.3,5.7),stamm=(-1.45,.25),steg3=(-1.9,2.1),steg4=(-2.5,2.1),traube=(-.3,.32),stern=(-.42,.42),herz=(-.36,.4),**{f'rabe{i}':(-.8,.9) for i in range(4)},**{'bach1.9':(-1.95,1.0),'bach2.8':(-2.4,1.0)})
 LA={}
 # ---- Fuchs ----
 if len(sys.argv)<=3 or 'fuchs' in WE:
-    WE=[w for w in WE if w!='fuchs']; F=[bild(lade(f'f{i:02}',4)) for i in range(15)]; w,h=F[0].size; s=Image.new('RGBA',(w*5,h*3)); [s.paste(f,(i%5*w,i//5*h)) for i,f in enumerate(F)]; sp(s,'fuchs',86)
-    w=w*5//4; s=Image.new('RGBA',(w//2*5,h//2*3))
-    for i in range(15): a=lade(f's{i:02}',10); a[...,:3]=(10,12,24); s.paste(bild(a).resize((w//2,h//2),Image.LANCZOS),(i%5*(w//2),i//5*(h//2)))
+    WE=[w for w in WE if w!='fuchs']; F=[bild(lade(f'f{i:02}',4)) for i in range(19)]; w,h=F[0].size; s=Image.new('RGBA',(w*5,h*4)); [s.paste(f,(i%5*w,i//5*h)) for i,f in enumerate(F)]; sp(s,'fuchs',86)
+    w=w*5//4; s=Image.new('RGBA',(w//2*5,h//2*4))
+    for i in range(19): a=lade(f's{i:02}',10); a[...,:3]=(10,12,24); s.paste(bild(a).resize((w//2,h//2),Image.LANCZOS),(i%5*(w//2),i//5*(h//2)))
     sp(s,'schatten',60)
-    G,PG=bogen({n:bild(lade('sommer_'+n)) for n in('traube','stern','herz','rabe0','rabe1','rabe2','rabe3')},700); sp(G,'dinge',86); LA.update({n:[p,*KA[n],1] for n,p in PG.items()})
+    G,PG=bogen({n:bild(lade('sommer_'+n)) for n in('traube','stern','herz','rabe0','rabe1','rabe2','rabe3','feder')}|{f'schnee{i}':bild(lade(f'winter_schnee{i}')) for i in range(8)},840); sp(G,'dinge',86); LA.update({n:[p,*KA[n],1] for n,p in PG.items()})
 for w in WE:
     himmel(w)
     L={n:bild(lade(f'{w}_{n}')) for n in('stumpf','pilze','fels','turm','holz','igel0','igel1','bau','steg3','steg4')}
     for n in('bach1.9','bach2.8'):
         a=lade(f'{w}_{n}',0); b=a.shape[1]; r=np.minimum(np.arange(b),np.arange(b)[::-1]); a[...,3]*=np.clip((r-6)/50,0,1)[None]; L[n]=bild(a)
     s,PT=bogen(L,1500); sp(s,w+'_teile'); LA.update({n:[p,*KA[n]] for n,p in PT.items()})
+    s,PM=bogen({n:bild(lade(f'{w}_{n}')) for n in('stufe3','stufe4','stufeh','hoch','dornen','tor','stamm')},1740); sp(s,w+'_mehr',78); LA.update({n:[p,*KA[n],2] for n,p in PM.items()})
     sp(bild(lade(w+'_boden',0)),w+'_boden',80)
+    if w in('herbst','winter','nacht'): sp(bild(lade(w+'_see',0)),w+'_see',80)
     for n,k,un,bl in(('nah',.08,.10,0),('mitte',.24,.22,1.0),('fern',.50,.3,1.3)):
         a=lade(f'{w}_{n}',4); k2=(k+un*np.linspace(0,1,a.shape[0])[:,None,None]**2); a[...,:3]=a[...,:3]*(1-k2)+np.array(DUNST[w])*k2; i=bild(a)
         if bl:  # leichte Tiefen-Unschärfe, seitlich nahtlos

@@ -103,7 +103,7 @@ def boden(bach=0):
     st=steinstoff(); q=np.random.default_rng(5)
     for i in range(46):
         px,pz=q.uniform(0,P),-q.uniform(.35,5.5); r=q.uniform(.06,.24)
-        if bach and abs((px+P/2)%P-P/2)<bach/2+.4 and pz>-1.5: continue
+        if 0<bach<50 and abs((px+P/2)%P-P/2)<bach/2+.4 and pz>-1.5: continue
         o=stein(r,i,st,(0,0,0),(1.2,.7,.8)); 
         for k in(-1,0,1): c=bpy.data.objects.new('s',o.data); c.location=(px+k*P,-.80,pz); c.rotation_euler=(0,i,0); bpy.context.scene.collection.objects.link(c)
         bpy.data.objects.remove(o)
@@ -130,7 +130,7 @@ def boden(bach=0):
             n=110; p=np.c_[rs.uniform(0,P,n),rs.uniform(.7,2.6,n),np.zeros(n)]; F=np.array([(.85,.82,.72),(.85,.55,.03),(.55,.25,.75)])[rs.integers(0,3,n)]; fa=np.repeat(F,6,0); w=np.tile(np.arange(6)*math.pi/3,n); q=np.repeat(p,6,0); q[:,2]=hoehe(q[:,0],q[:,1])+np.repeat(rs.uniform(.2,.4,n),6); q=mal3(q); w=np.tile(w,3); fa=np.tile(fa,(3,1)); m=len(q); karten(q,np.c_[np.cos(w),np.sin(w)*.6-.2,np.sin(w)*.6],np.tile([0,-.8,.6],(m,1)),.075,.05,fa,gm,'blumen',True)
     if bach:
         wa=stoff('wasser',(.02,.09,.10) if WELT!='winter' else (.10,.22,.30),.06); b=wa.node_tree.nodes['Principled BSDF']; b.inputs['Specular IOR Level'].default_value=1.; nn,l=knoten(wa); t=nn.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=5; bu=nn.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.25; l.new(t.outputs[0],bu.inputs['Height']); l.new(bu.outputs[0],b.inputs['Normal'])
-        o=stoff('w2',(.02,.09,.10),.1); h=bach/2+.25; netz('wasser',[(-h,-.60,-.42),(h,-.60,-.42),(h,3.4,-.42),(-h,3.4,-.42),(-h,-.60,-1.3),(h,-.60,-1.3)],[(0,1,2,3),(4,5,1,0)],wa,False)
+        o=stoff('w2',(.02,.09,.10),.1); h=bach/2+.25; tief=bach>50; netz('wasser',[(-h,-.60,-.42),(h,-.60,-.42),(h,3.4,-.42),(-h,3.4,-.42),(-h,-.60,-1.3),(h,-.60,-1.3)],[(0,1,2,3),(4,5,1,0)],wa,False)
 def pilz(p,s,mats,ne=0):
     st,hu,pu=mats; t=np.linspace(0,1,14); prof=[(.5*math.sin(a),.30*math.cos(a)) for a in np.linspace(.001,1.65,14)]+[(.40,.0),(.12,.05)]; seg=40; v=[];f=[]
     for r,z in prof: v+=[(r*math.cos(w),r*math.sin(w),z) for w in np.linspace(0,2*math.pi,seg,endpoint=False)]
@@ -176,8 +176,7 @@ def rabe(i):
     for s in(-1,1):
         for lage,(ln,k) in enumerate(((1.,16),(.6,16),(.35,14))):
             t=np.linspace(0,1,k); W1=math.radians(w); r=.1+t*.72; kn=np.where(t>.5,(t-.5)*.35*(-1 if w>0 else .6),0); p=np.c_[-.1-.04*t+.1*t**2,s*r*math.cos(W1),.06+r*math.sin(W1)+kn*.8+.012*lage]; d=np.c_[1-.75*t,s*(.05+1.1*t**1.5)*math.cos(W1),(.05+1.1*t**1.5)*math.sin(W1)-.05]; karten(p,d,np.tile([0,-s*math.sin(W1),math.cos(W1)],(k,1)),.52*ln,.12,C(k),m,'fl',True)
-def steg(b):
-    H=1.76  # Oberkante = Höhe des Stegs im Spiel (88 Pixel)
+def steg(b,H=1.76):  # H = Oberkante, Höhe des Stegs im Spiel (88 bzw. 176 Pixel)
     def f():
         steg_(b)
         for o in list(bpy.context.scene.collection.objects):
@@ -193,6 +192,60 @@ def steg_(b):
         ri=rinde(); o=rohr([(x,0,.02*math.sin(x*5)-.17) for x in np.linspace(-b/2,b/2,14)],[.17]*14,ri,seg=40,wulst=.05); bpy.context.scene.collection.objects.link(o); h=material('sh',(.40,.24,.12),(.62,.43,.24),9,.8,.2,schnee=0)
         for s in(-1,1): o=rohr([(s*(b/2+.006),0,-.17),(s*(b/2-.05),0,-.17)],.15,h,seg=30); bpy.context.scene.collection.objects.link(o)
         mo=blattstoff('moos',0,.3); n=int(1500*b); w=rs.normal(0,.55,n); x=rs.uniform(-b/2+.03,b/2-.03,n); k=rs.random(n)<.45+.55*np.sin(x*5+1); x,w=x[k],w[k]; grasbueschel(np.c_[x,.17*np.sin(w),.17*np.cos(w)-.175+.02*np.sin(x*5)],rs.uniform(.03,.10,len(x)),mo,'moos',.012)
+def stufe(b,H):
+    """Erdstufe: fester Block, der Fuchs läuft oben drauf"""
+    n,m=int(b*22),70; X,Y=np.meshgrid(np.linspace(-b/2,b/2,n),np.linspace(-.82,2.6,m),indexing='ij'); rand=np.clip((b/2-np.abs(X))/.16,0,1)**.5; Z=H+hoehe(X,Y)*.6-(1-rand)*.16
+    I=np.arange(n*m).reshape(n,m); fl=lambda I:np.stack([I[:-1,:-1],I[1:,:-1],I[1:,1:],I[:-1,1:]],-1).reshape(-1,4); e=np.array(W['erde'])
+    netz('oben',np.stack([X,Y,Z],-1).reshape(-1,3),fl(I),material('pf',tuple(e*.9),tuple(e*1.7+.02),1.6,.95,.6))
+    k=60; q=np.linspace(0,1,k); XX=X[:,0][:,None]*np.ones(k); ZZ=Z[:,0][:,None]*(1-q)-.1*q; ein=.05*np.sin(ZZ*5+XX*2)+.05*np.sin(XX*7+ZZ*3)*np.sin(ZZ*4+1); YY=-.82+np.minimum(q*8,1)*(.09+ein); XX=XX*(1-.05*np.sin(q*3.1)*rand[:,0][:,None]*0)+.05*np.sin(ZZ*9+np.sign(XX))*(1-rand[:,0][:,None]); I=np.arange(n*k).reshape(n,k)
+    netz('vorn',np.stack([XX,YY,ZZ],-1).reshape(-1,3),fl(I)[:,::-1],material('er',tuple(e*.45),tuple(e*1.05),1.1,.98,1.,schnee=0))
+    for s in(-1,1): netz('seite',[(s*b/2,-.75,-.1),(s*b/2,2.6,-.1),(s*b/2,2.6,H-.1),(s*b/2,-.75,H-.1)],[(0,1,2,3)],material('se',tuple(e*.4),tuple(e*.8),1.1,.98,.8,schnee=0))
+    st=steinstoff(); g=np.random.default_rng(int(b*10+H))
+    for i in range(int(b*H*.8)): stein(g.uniform(.07,.2),i,st,(g.uniform(-b/2+.25,b/2-.25),-.78,g.uniform(.15,H-.4)),(1.2,.6,.8))
+    for s in(-1,1):
+        z=.08
+        while z<H-.3: q_=g.uniform(.15,.26); stein(q_,int(z*50)+5+s,st,(s*(b/2-.05),-.62,z),(1,.8,.85)); z+=q_*1.35
+    gm=blattstoff('gst',0,.4); d=.45 if SCH else 1
+    def gr(dn,y0,y1,l0,l1):
+        c=int(dn*b*d); p=np.c_[rs.uniform(-b/2+.05,b/2-.05,c),rs.uniform(y0,y1,c),np.zeros(c)]; p[:,2]=H+hoehe(p[:,0],p[:,1])*.6-.04; grasbueschel(p,rs.uniform(l0,l1,c),gm,'g')
+    gr(480,-.84,-.55,.10,.24); gr(80,-.55,.5,.03,.1); gr(560,.55,1.4,.08,.24); gr(620,1.3,2.6,.14,.34)
+    c=int(420*b*d); p=np.c_[rs.uniform(-b/2,b/2,c),np.full(c,-.84),H-rs.uniform(.0,.08,c)]; karten(p,np.c_[rs.normal(0,.35,c),-rs.uniform(.3,.7,c),-rs.uniform(.2,1.2,c)],np.tile([0,-1.,.4],(c,1))+rs.normal(0,.3,(c,3)),rs.uniform(.10,.28,c),.03,(wahl(W['gras'],c)*.8 if not SCH else np.where(rs.random((c,1))<.8,.82,wahl(W['gras'],c))),gm,'k',True)
+    fussgras(-b/2-.15,b/2+.15,int(90*b*d),-.98,-.84)
+def dornen(b=3.):
+    m=material('ranke',(.10,.035,.03),(.20,.075,.05),6,.7,.4,schnee=0); sp=stoff('stachel',(.55,.36,.22),.45); g=np.random.default_rng(6); V=[];F=[]
+    for i in range(int(b*7)):
+        x0=-b/2+b*(i+.5)/(b*7); w=g.uniform(.45,.8)*g.choice([-1,1]); h=g.uniform(.38,.68); t=np.linspace(0,1,16); y=g.uniform(-.45,.45); x0=np.clip(x0,-b/2+.42,b/2-.42)
+        P_=np.c_[x0+w*(t-.5)*.95,y+.12*np.sin(t*6+i),np.sin(t*math.pi)*h-.04]; bpy.context.scene.collection.objects.link(rohr(P_,np.full(16,.036)*g.uniform(.8,1.3),m,seg=8))
+        for j in range(1,15):
+            for z in range(2):
+                a=P_[j]; d=g.normal(size=3); d[2]=abs(d[2])+.3; d/=np.linalg.norm(d); q=np.cross(d,[.3,1,.2]); q/=np.linalg.norm(q); u=np.cross(d,q); n=len(V); V+=[a+q*.028,a-q*.014+u*.024,a-q*.014-u*.024,a+d*g.uniform(.11,.18)]; F+=[(n,n+1,n+3),(n+1,n+2,n+3),(n+2,n,n+3)]
+    netz('st',V,F,sp,False); fussgras(-b/2,b/2,int(b*50))
+    if not SCH:
+        c=int(b*45); p=np.c_[g.uniform(-b/2+.1,b/2-.1,c),g.uniform(-.4,.4,c),g.uniform(.08,.45,c)]; karten(p,g.normal(size=(c,3)),g.normal(size=(c,3)),.12,.08,wahl(W['laub'],c)*.7,blattstoff('dl',0,.3),'dl',True)
+def tor():
+    m=steinstoff(); g=np.random.default_rng(9)
+    # hängender Fels (Durchgang 46 Pixel hoch), dahinter zwei Pfeiler
+    for x,z,r in((0,1.76,.72),(-.12,2.66,.70),(.1,3.52,.66),(0,4.34,.6),(-.05,5.07,.48)): stein(r,int(z*10),m,(x,0,z),(.98,.9,.94))
+    for s in(-1,1):
+        for z in(.3,1.0,1.7,2.4,3.1): stein(.46,int(z*20)+s+3,m,(s*.62,1.35,z),(1,.9,.95))
+    mo=blattstoff('mo',0,.35); c=900; p=np.c_[g.uniform(-.6,.6,c),g.uniform(-.8,-.25,c),g.choice([1.02,1.95,2.9,3.75,4.6],c)+g.normal(0,.07,c)]; karten(p,np.c_[g.normal(0,.3,c),-g.uniform(.1,.4,c),-g.uniform(.5,1,c)],np.tile([0,-1.,.3],(c,1)),g.uniform(.12,.34,c),.045,wahl(W['gras'],c) if not SCH else np.full((c,3),.82),mo,'ranken',True); fussgras(-1.1,1.1,120,.8,1.6)
+def stamm():
+    ri=rinde(); h=material('sh',(.40,.24,.12),(.62,.43,.24),9,.8,.2,schnee=0); b=2.6
+    for y in(-.42,.0,.42):
+        o=rohr([(x,y,-.21+.015*math.sin(x*4+y*9)) for x in np.linspace(-b/2,b/2,12)],[.21]*12,ri,seg=36,wulst=.05); bpy.context.scene.collection.objects.link(o)
+        for s in(-1,1): bpy.context.scene.collection.objects.link(rohr([(s*(b/2+.006),y,-.21),(s*(b/2-.05),y,-.21)],.185,h,seg=30))
+    se=stoff('seil',(.62,.47,.27),.9)
+    for x in(-.85,.85):
+        for y in(-.42,0,.42): w=np.linspace(0,2*math.pi,24); bpy.context.scene.collection.objects.link(rohr(np.c_[x+.02*np.sin(w*3),y+.235*np.cos(w),-.21+.235*np.sin(w)],.03,se,seg=8))
+def feder():
+    st=material('stiel',(.62,.50,.34),(.82,.72,.55),4,.8,.3,schnee=0); hu=material('hut',(.55,.20,.03),(.78,.36,.06),1.5,.25,.05,schnee=0); a=np.linspace(.001,1.62,18); prof=[(.80*math.sin(t),.36*math.cos(t)) for t in a]+[(.66,-.05),(.2,.0)]; seg=48; w=np.linspace(0,2*math.pi,seg,endpoint=False); v=np.array([(r*math.cos(t),r*math.sin(t),z+.42) for r,z in prof for t in w]); f=[(i*seg+j,(i+1)*seg+j,(i+1)*seg+(j+1)%seg,i*seg+(j+1)%seg) for i in range(len(prof)-1) for j in range(seg)]
+    netz('hut',v,f,hu); bpy.context.scene.collection.objects.link(rohr([(0,0,-.05),(0,0,.15),(0,0,.44)],[.34,.27,.24],st,seg=30)); ge=stoff('punkt',(.95,.78,.35),.4)
+    for i in range(13): t=math.acos(1-(i+.5)/13*.9); u=i*2.4; kugel((.80*math.sin(t)*math.cos(u),.80*math.sin(t)*math.sin(u),.42+.36*math.cos(t)),(.08,.08,.035),ge)
+def schneeball(i):
+    m=stoff('sb',(.86,.90,.97),.75,Subsurface_Weight=.2); bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6,radius=1); o=bpy.context.object; me=o.data; v=np.zeros(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',v); v=v.reshape(-1,3); v0=v/np.linalg.norm(v,axis=1)[:,None]; v=v0.copy(); g=np.random.default_rng(4)
+    for _ in range(60): d=g.normal(size=3); d/=np.linalg.norm(d); v+=np.exp(((v0@d)-1)*g.uniform(15,60))[:,None]*v0*g.uniform(-.06,.07)
+    a=i*math.pi/4; A=np.array([[math.cos(a),0,-math.sin(a)],[0,1,0],[math.sin(a),0,math.cos(a)]]); me.vertices.foreach_set('co',((v@A.T)*.58).astype(np.float32).ravel()); me.shade_smooth(); me.materials.append(m); o.location=(0,0,.56); br=stoff('zw',(.12,.07,.04),.9)
+    for _ in range(5): d=g.normal(size=3); d/=np.linalg.norm(d); q=(A@d)*.55+[0,0,.56]; bpy.context.scene.collection.objects.link(rohr([q,q+(A@(d+g.normal(0,.5,3)))*.13],[.022,.012],br,seg=6))
 def traube():
     m=stoff('tr',(.17,.03,.30),.22,Coat_Weight=.4,Subsurface_Weight=.25); q=np.random.default_rng(4); z=.0
     for r,k in((.085,4),(.13,7),(.14,7),(.11,5),(.065,3),(0,1)):
@@ -213,12 +266,13 @@ def bau_():
     kugel((0,-.18,.42),(.56,.16,.62),dk)
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True)
-    A=dict(stumpf=(-.95,1.25,-.35,.95,stumpf),pilze=(-.85,1.15,-.35,.95,pilze),fels=(-1.05,1.3,-.35,1.0,fels),turm=(-1.05,1.45,-.35,2.35,lambda:fels(2)),holz=(-1.05,1.35,-.4,1.15,holz),igel0=(-.75,.85,-.25,.75,lambda:igel(0)),igel1=(-.75,.85,-.25,.75,lambda:igel(1)),steg3=(-1.9,3.0,-.35,2.1,steg(3.2)),steg4=(-2.5,3.6,-.35,2.1,steg(4.4)),bau=(-2.4,2.6,-.35,2.5,bau_))
-    B_=dict(traube=(-.3,.34,-.56,.32,traube),stern=(-.42,.42,-.42,.42,stern),herz=(-.36,.36,-.36,.4,herz),**{f'rabe{i}':(-.8,.9,-.8,.9,lambda i=i:rabe(i)) for i in range(4)})
+    A=dict(stumpf=(-.95,1.25,-.35,.95,stumpf),pilze=(-.85,1.15,-.35,.95,pilze),fels=(-1.05,1.3,-.35,1.0,fels),turm=(-1.05,1.45,-.35,2.35,lambda:fels(2)),holz=(-1.05,1.35,-.4,1.15,holz),igel0=(-.75,.85,-.25,.75,lambda:igel(0)),igel1=(-.75,.85,-.25,.75,lambda:igel(1)),steg3=(-1.9,3.0,-.35,2.1,steg(3.2)),steg4=(-2.5,3.6,-.35,2.1,steg(4.4)),stufe3=(-3.3,4.2,-.35,2.5,lambda:stufe(6.,1.68)),stufe4=(-4.7,5.6,-.35,2.5,lambda:stufe(8.8,1.68)),stufeh=(-3.9,5.6,-.35,4.2,lambda:stufe(7.2,3.36)),hoch=(-2.5,4.6,-.35,3.9,steg(4.4,3.52)),dornen=(-1.5,1.5,-.3,1.,dornen),tor=(-1.3,2.4,-.35,5.7,tor),feder=(-1.,1.4,-.3,1.,feder),**{f'schnee{i}':(-.75,1.3,-.35,1.3,lambda i=i:schneeball(i)) for i in range(8)},bau=(-2.4,2.6,-.35,2.5,bau_))
+    B_=dict(stamm=(-1.45,1.45,-.62,.25,stamm),traube=(-.3,.34,-.56,.32,traube),stern=(-.42,.42,-.42,.42,stern),herz=(-.36,.36,-.36,.4,herz),**{f'rabe{i}':(-.8,.9,-.8,.9,lambda i=i:rabe(i)) for i in range(4)})
     for t in TEILE:
         if t in A: szene(t,*A[t])
         elif t in B_: szene(t,*B_[t],sch=False)
         elif t=='boden': szene(t,0,P,-6,1.0,boden,False)
+        elif t=='see': szene(t,0,P,-6,1.0,lambda:boden(99.),False)
         elif t[:4]=='bach': b=float(t[4:]); szene(t,-b/2-1,b/2+1,-6,1.0,lambda:boden(b),False)
         elif t in('nah','mitte','fern'):
             s=neu(24,W['licht']); bm=blattstoff('laub',0,.35); nm=blattstoff('nadel',0,.15); sm=blattstoff('schn',0,.2)

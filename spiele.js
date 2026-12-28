@@ -30,106 +30,174 @@ function buehne(host,o){
   L.forEach(([t,n,f])=>t.addEventListener(n,f,{passive:false}));
   return{pause(){on=false},resume(){on=true},stop(){on=false;cancelAnimationFrame(raf);ro.disconnect();L.forEach(([t,n,f])=>t.removeEventListener(n,f));cv.remove()},get on(){return on}}}
 
-// ---------- 1. Fuchs-Lauf (Springen und Sammeln, 5 Level) ----------
+// ---------- 1. Fuchs-Lauf (Springen, Ducken, Sammeln, 5 Level) ----------
 // Bilder: in Blender modelliert, Licht und Schatten fertig eingerechnet (werkzeug/fuchs-lauf), liegen in bilder/fuchs-lauf.
-// LV: Welt, Tempo am Anfang und Ende, Dauer in Sekunden, Abstand nach einem Muster (in Sekunden Laufzeit), Muster mit Häufigkeit.
+// LV: Welt, Name, Spielidee, Tempo am Anfang und Ende, Dauer in Sekunden, Abstand nach einem Muster (Sekunden), Muster mit Häufigkeit, Muster kurz vor dem Ziel.
 const LV=[0,
-  {w:'sommer',n:'Sommerwald',v:[270,390],T:50,ab:[.98,1.3],m:{ein:4,igel:2,steg:3,bach:3,gold:1,zwei:1},ton:null},
-  {w:'herbst',n:'Herbstwald',v:[295,425],T:55,ab:[.94,1.22],m:{ein:3,igel:2,steg:3,bach:3,holz:2,zwei:3,gold:1},ton:'#ffe9cf'},
-  {w:'abend',n:'Abendwald',v:[315,455],T:55,ab:[.92,1.18],m:{ein:2,igel:2,steg:2,bach:3,holz:2,zwei:3,rabe:3,furt:2,gold:1},ton:'#ffcfae'},
-  {w:'winter',n:'Winterwald',v:[335,485],T:60,ab:[.9,1.12],m:{ein:1,igel:2,steg:2,bach:2,breit:2,holz:2,zwei:3,drei:2,rabe:3,furt:2,turm:2,gold:1},ton:'#eef4ff'},
-  {w:'nacht',n:'Mondnacht',v:[355,520],T:60,ab:[.87,1.07],m:{igel:2,steg:2,breit:3,holz:2,zwei:2,drei:3,rabe:3,furt:3,turm:3,gold:1},ton:'#8d9ce0'}];
-const LA={"rabe0":[[0,0,170,170],-0.8,0.9,1],"rabe1":[[172,0,170,170],-0.8,0.9,1],"rabe2":[[344,0,170,170],-0.8,0.9,1],"rabe3":[[516,0,170,170],-0.8,0.9,1],"traube":[[0,172,64,88],-0.3,0.32,1],"stern":[[66,172,84,84],-0.42,0.42,1],"herz":[[152,172,72,76],-0.36,0.4,1],"bach1.9":[[0,0,390,700],-1.95,1.0],"bach2.8":[[392,0,480,700],-2.4,1.0],"bau":[[874,0,500,285],-2.4,2.5],"turm":[[0,702,250,270],-1.05,2.35],"steg3":[[252,702,490,245],-1.9,2.1],"steg4":[[744,702,610,245],-2.5,2.1],"holz":[[0,974,240,155],-1.05,1.15],"fels":[[242,974,235,135],-1.05,1.0],"stumpf":[[479,974,220,130],-0.95,0.95],"pilze":[[701,974,200,130],-0.85,0.95],"igel0":[[903,974,160,100],-0.75,0.75],"igel1":[[1065,974,160,100],-0.75,0.75]};
+  {w:'sommer',n:'Sommerwald',i:'Hoch und runter',v:[330,445],T:55,ab:[.3,.55],m:{ein:1,zwei:2,bach:2,stufe:3,treppe:3,dornweg:4,schlucht:3,doppel:2},z:['treppe','dornweg'],ton:null},
+  {w:'herbst',n:'Herbstwald',i:'Über den See',v:[350,475],T:60,ab:[.28,.5],m:{zwei:2,holz:2,breit:1,see:5,feder:4,schlucht:2,dornweg:1},z:['feder','see'],ton:'#ffe9cf'},
+  {w:'abend',n:'Abendwald',i:'Kopf runter!',v:[365,500],T:60,ab:[.27,.48],m:{tor:3,sprungtor:4,rabe:2,tief:2,torstufe:3,doppeltor:3,furt:2,holz:1,treppe:1},z:['doppeltor','torstufe'],ton:'#ffcfae'},
+  {w:'winter',n:'Winterwald',i:'Schneebälle',v:[378,512],T:65,ab:[.27,.47],m:{ball:3,baelle:4,brueche:5,balltor:3,ballstufe:3,turm:2,treppe:1},z:['brueche','baelle'],ton:'#eef4ff'},
+  {w:'nacht',n:'Mondnacht',i:'Finsternis',v:[395,545],T:65,ab:[.24,.44],m:{sprungtor:3,see:3,dornweg:2,feder:2,brueche:3,doppeltor:2,drei:2,turm:1,torstufe:2,schlucht:1},z:['see','doppeltor'],ton:'#8d9ce0',dunkel:1}];
+const LA={"rabe0":[[0,0,170,170],-0.8,0.9,1],"rabe1":[[172,0,170,170],-0.8,0.9,1],"rabe2":[[344,0,170,170],-0.8,0.9,1],"rabe3":[[516,0,170,170],-0.8,0.9,1],"schnee0":[[0,172,205,165],-0.75,1.3,1],"schnee1":[[207,172,205,165],-0.75,1.3,1],"schnee2":[[414,172,205,165],-0.75,1.3,1],"schnee3":[[621,172,205,165],-0.75,1.3,1],"schnee4":[[0,339,205,165],-0.75,1.3,1],"schnee5":[[207,339,205,165],-0.75,1.3,1],"schnee6":[[414,339,205,165],-0.75,1.3,1],"schnee7":[[621,339,205,165],-0.75,1.3,1],"feder":[[0,506,240,130],-1.0,1.0,1],"traube":[[242,506,64,88],-0.3,0.32,1],"stern":[[308,506,84,84],-0.42,0.42,1],"herz":[[394,506,72,76],-0.36,0.4,1],"bach1.9":[[0,0,390,700],-1.95,1.0],"bach2.8":[[392,0,480,700],-2.4,1.0],"bau":[[874,0,500,285],-2.4,2.5],"turm":[[0,702,250,270],-1.05,2.35],"steg3":[[252,702,490,245],-1.9,2.1],"steg4":[[744,702,610,245],-2.5,2.1],"holz":[[0,974,240,155],-1.05,1.15],"fels":[[242,974,235,135],-1.05,1.0],"stumpf":[[479,974,220,130],-0.95,0.95],"pilze":[[701,974,200,130],-0.85,0.95],"igel0":[[903,974,160,100],-0.75,0.75],"igel1":[[1065,974,160,100],-0.75,0.75],"tor":[[0,0,370,605],-1.3,5.7,2],"stufeh":[[372,0,950,455],-3.9,4.2,2],"hoch":[[0,607,710,425],-2.5,3.9,2],"stufe3":[[712,607,750,285],-3.3,2.5,2],"stufe4":[[0,1034,1030,285],-4.7,2.5,2],"dornen":[[1032,1034,300,130],-1.5,1.0,2],"stamm":[[1334,1034,290,87],-1.45,0.25,2]};
 // Trefferflächen: [halbe Breite, Höhe]
-const HB={stumpf:[17,29],pilze:[19,31],fels:[29,35],holz:[38,46],turm:[25,96],igel:[17,22]};
-const LBILD={},bild=n=>LBILD[n]||(LBILD[n]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>{delete LBILD[n];no(new Error(n))};i.src=`bilder/fuchs-lauf/${n}.webp?v=1`}));
-const LTEILE=['himmel','fern','mitte','nah','boden','teile'];
+const HB={stumpf:[17,29],pilze:[19,31],fels:[29,35],holz:[38,46],turm:[25,96],igel:[17,22],ball:[21,48]};
+const LBILD={},bild=n=>LBILD[n]||(LBILD[n]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>{delete LBILD[n];no(new Error(n))};i.src=`bilder/fuchs-lauf/${n}.webp?v=2`}));
+const LTEILE=['himmel','fern','mitte','nah','boden','teile','mehr'],LSEE=['herbst','winter','nacht'];
 let LWELT='';
+// ---- Bewegung (ohne Grafik, wird auch vom Prüf-Skript benutzt) ----
+// p = Fuchs {X,y,vy,jumps,ground,buf,duck,T,tr:{Steg: Zeit der ersten Berührung},auf}; O = Dinge; Antwort = Ereignis oder null
+const LGR=2100,lx=(o,X,v)=>o.u?o.X0-o.u*(o.X0-X)/v:o.x; // rollt/fliegt entgegen und ist genau an seinem Platz, wenn der Fuchs kommt
+const ly=(o,p)=>o.sink&&p.tr[o.id]!==undefined?o.y+Math.max(0,p.T-p.tr[o.id]-o.wt)**2*o.sink:o.y; // sinkende Stämme, brechende Stege
+const lspr=p=>{if(p.jumps<2){p.vy=p.jumps?-640:-770;p.jumps++;p.ground=false;p.auf=0;p.buf=0;p.duck=false;return true}p.buf=.13;return false};
+function ltick(p,v,dt,O,inv){
+  p.T+=dt;p.X+=v*dt;p.buf-=dt;const X=p.X,py=p.y;let ev=null;p.vy+=(LGR+(p.duck&&!p.ground?3600:0))*dt;p.y+=p.vy*dt;p.ground=false;const auf=p.auf;p.auf=0;
+  const land=(y,o)=>{p.y=y;p.vy=0;p.ground=true;p.jumps=0;p.auf=o?o.id:0};
+  for(const o of O){if(!o.pl&&!o.blk)continue;const d=Math.abs(o.x-X);if(d>o.b/2+10)continue;const Y=ly(o,p);
+    if(o.blk){if(d<o.b/2+4&&p.y>=Y){if(py>Y+16&&!inv)ev={t:'Rums!',o};land(Y,o)}}
+    else if(p.vy>=0&&Y<o.y+(o.fl?20:260)&&(py<=Y+2||auf===o.id)&&(p.y>=Y||auf===o.id)){land(Y,o);if(o.sink&&p.tr[o.id]===undefined)p.tr[o.id]=p.T}}
+  if(p.y>=0){const w=O.find(o=>o.wa&&Math.abs(o.x-X)<o.b/2-9);if(w&&!inv)return{t:'Platsch!',o:w,wa:1};land(0);if(w)p.nass=1}
+  if(p.ground&&p.buf>0)lspr(p);
+  const H=p.duck?42:62;
+  for(const o of O){if(o.pl||o.blk||o.wa||o.it)continue;const d=Math.abs(lx(o,X,v)-X);if(d>300)continue;
+    if(o.ty==='feder'){if(d<38&&p.y>o.y-36&&p.vy>-200){p.vy=-1060;p.jumps=1;p.ground=false;p.auf=0;p.duck=false;ev=ev||{fe:1,o}}}
+    else if(inv||ev)continue;
+    else if(o.ty==='rabe'){if(d<30&&o.y>p.y-H&&o.y<p.y+10)ev={t:'Kra!',o}}
+    else if(o.ty==='tor'){if(d<30&&p.y-H<o.y-48&&p.y>o.y-300)ev={t:'Bonk!',o}}
+    else if(o.ty==='dornen'){if(d<o.b/2+6&&p.y>o.y-22&&p.y<o.y+30)ev={t:'Autsch!',o}}
+    else if(d<HB[o.ty][0]+13&&p.y>o.y-HB[o.ty][1]+6&&p.y-H<o.y)ev={t:'Autsch!',o}}
+  return ev}
 function lauf(g,lv){
-  const L=LV[lv]||LV[1],[V0,V1]=L.v,DAUER=L.T,VA=(V1-V0)/DAUER,ZIEL=V0*DAUER+VA*DAUER*DAUER/2,GR=2100,Z=.85,FS=.78;
-  let B=null,t=0,x=0,y=0,vy=0,jumps=0,buf=0,ground=true,lives=3,inv=0,pts=0,over=0,nx=620,ph=0,W=460,O=[],F=[],ST=[],letzt='',hz=false,ruck=0;const fx=()=>Math.min(130,W*.22);
-  // Bilder laden; von der vorherigen Welt nichts im Speicher behalten
-  if(LWELT!==L.w){LTEILE.forEach(n=>delete LBILD[LWELT+'_'+n]);LWELT=L.w}
-  Promise.all(['fuchs','schatten','dinge',...LTEILE.map(n=>L.w+'_'+n)].map(bild)).then(a=>{const[f,s,d,hi,fe,mi,na,bo,te]=a;let fu=f;
+  const L=LV[lv]||LV[1],[V0,V1]=L.v,DAUER=L.T,VA=(V1-V0)/DAUER,ZIEL=V0*DAUER+VA*DAUER*DAUER/2,Z=.8,FS=.78,DU=lv>2;
+  let B=null,t=0,x=0,lives=3,inv=0,pts=0,over=0,nx=640,ph=0,W=487,HH=930,O=[],F=[],ST=[],letzt='',hz=false,ruck=0,licht=1,nr=1,tore=0,ende_=0,finger=null,duT=0;const fx=()=>Math.min(140,W*.21);
+  const p={X:fx(),y:0,vy:0,jumps:0,ground:true,buf:0,duck:false,T:0,tr:{},auf:0};
+  if(LWELT!==L.w){[...LTEILE,'see'].forEach(n=>delete LBILD[LWELT+'_'+n]);LWELT=L.w}
+  Promise.all(['fuchs','schatten','dinge',...LTEILE.map(n=>L.w+'_'+n),...(LSEE.includes(L.w)?[L.w+'_see']:[])].map(bild)).then(a=>{const[f,s,d,hi,fe,mi,na,bo,te,me,se]=a;let fu=f;
     if(L.ton){fu=document.createElement('canvas');fu.width=f.width;fu.height=f.height;const k=fu.getContext('2d');k.drawImage(f,0,0);k.globalCompositeOperation='multiply';k.fillStyle=L.ton;k.fillRect(0,0,fu.width,fu.height);k.globalCompositeOperation='destination-in';k.drawImage(f,0,0)}
-    B={fu,s,d,hi,fe,mi,na,bo,te}}).catch(()=>{if(g.fehler)g.fehler()});
-  const add=(ty,X,Y,o)=>{const e={ty,x:X,X0:X,y:Y||0,...o};O.push(e);return e},T=(X,Y)=>add('b',X,Y),bogen=(X,n,hh)=>{for(let i=0;i<n;i++){const u=n>1?i/(n-1):.5;T(X+(u-.5)*n*32,-38-Math.sin(u*Math.PI)*hh)}};
-  const hart=(k,X)=>add(k,X,0,{h:1,u:k==='igel'?-38-lv*6:0}),klein=()=>pick(['stumpf','pilze','fels']),bach=(X,b)=>add(b>100?'bach2.8':'bach1.9',X,0,{b}),steg=(X,b)=>add(b>200?'steg4':'steg3',X,-88,{b,pl:1}),rabe=X=>add('rabe',X,-112,{u:-60-lv*8});
-  // Jedes Muster steht ab nx und gibt seine Länge zurück; v = Tempo dort
-  const E=1.04-lv*.025,MU={
-    ein:(X,v)=>{hart(klein(),X);if(Math.random()<.6)bogen(X,5,90);return 0},
-    igel:(X,v)=>{hart('igel',X);if(Math.random()<.4)bogen(X,3,92);return 0},
-    zwei:(X,v)=>{hart(klein(),X);hart(pick(['igel','stumpf','pilze']),X+v*E);bogen(X+v*E/2,3,0);return v*E},
-    drei:(X,v)=>{hart(klein(),X);hart('igel',X+v*E);hart(klein(),X+v*E*2);bogen(X+v*E,3,92);return v*E*2},
-    holz:(X,v)=>{hart('holz',X);bogen(X,5,104);return v*.05},
-    turm:(X,v)=>{hart('turm',X);bogen(X,5,150);return v*.3},
-    bach:(X,v)=>{bach(X,95);bogen(X,5,90);return v*.05},
-    breit:(X,v)=>{bach(X,140);bogen(X,5,100);return v*.12},
-    steg:(X,v)=>{const b=pick([160,220]),M=X+b/2;steg(M,b);for(let i=0;i<4;i++)T(X+b*(i+.5)/4,-122);hart(pick(['fels','pilze','igel']),M+rnd(-20,30));if(lv>2&&Math.random()<.5)hart(klein(),X+b+v*(1.02-lv*.03));else return b;return b+v*(1.02-lv*.03)},
-    furt:(X,v)=>{bach(X+90,140);bach(X+150+v*.8,95);steg(X+90,220);for(let i=0;i<4;i++)T(X+15+i*50,-122);return 150+v*.85},
-    rabe:(X,v)=>{rabe(X);for(let i=0;i<5;i++)T(X-68+i*34,-26);if(lv>3||Math.random()<.5){hart(klein(),X+v*(.98-lv*.03));return v*(.98-lv*.03)}return 0},
-    gold:(X,v)=>{add('gb',X,-205,{});return v*-.2}};
-  const LOS=Object.entries(L.m).flatMap(([k,n])=>Array(n).fill(k));
-  function neu(){while(nx<x+W+500&&nx<ZIEL-620){const v=Math.sqrt(V0*V0+2*VA*nx);let k=pick(LOS);if(k===letzt)k=pick(LOS);if(k==='gold'&&letzt==='gold')k='ein';letzt=k;
-    if(!hz&&nx>ZIEL*.55){hz=true;add('hz',nx,-150,{});nx+=v*.8}
-    nx+=MU[k](nx,v)+v*rnd(...L.ab)}}
-  const staub=(n,X,f)=>{if(!g.rm)for(let i=0;i<n;i++)ST.push({x:X+rnd(-14,14),y:-rnd(0,5),vx:rnd(-70,10),vy:-rnd(10,f?230:50),r:rnd(3,f?5:9),a:1,f})};
-  const spr=()=>{if(over||!B)return;if(jumps<2){vy=jumps?-640:-770;if(ground&&y>=0)staub(5,x+fx());jumps++;ground=false;buf=0}else buf=.13};
+    B={fu,s,d,hi,fe,mi,na,bo,te,me,se}}).catch(()=>{if(g.fehler)g.fehler()});
+  // ---- Bausteine ----
+  const add=(ty,X,Y,o)=>{const e={ty,von:letzt,id:nr++,x:X,X0:X,y:Y||0,...o};O.push(e);return e},it=(ty,X,Y)=>add(ty,X,Y,{it:1}),T=(X,Y)=>it(L.dunkel&&Math.random()<.14?'gw':'b',X,Y),bogen=(X,n,hh,Y=0)=>{for(let i=0;i<n;i++){const u=n>1?i/(n-1):.5;T(X+(u-.5)*n*32,Y-38-Math.sin(u*Math.PI)*hh)}},reihe=(X,n,Y,d=36)=>{for(let i=0;i<n;i++)T(X+(i-(n-1)/2)*d,Y)};
+  const hart=(k,X,Y=0)=>add(k,X,Y,{u:k==='igel'?-40-lv*6:0}),klein=()=>pick(['stumpf','pilze','fels']),bach=(X,b)=>add(b>100?'bach2.8':'bach1.9',X,0,{b,wa:1}),see=(X,b)=>add('see',X+b/2,0,{b,wa:1});
+  const steg=(X,h=88)=>add(h>100?'hoch':'steg4',X,-h,{b:220,pl:1}),stegk=X=>add('steg3',X,-88,{b:160,pl:1}),block=(X,ty)=>{const b={stufe3:300,stufe4:440,stufeh:360}[ty];return add(ty,X+b/2,ty==='stufeh'?-168:-84,{b,blk:1})},dorn=(X,b,Y)=>{const n=Math.max(1,Math.round(b/150));return add('dornen',X+n*75,Y||0,{b:n*150,n})};
+  const rabe=(X,Y)=>add('rabe',X,Y,{u:-60-lv*8}),tor=(X,Y)=>add('tor',X,Y||0,{zei:tore++<3}),ball=X=>add('ball',X,0,{u:-150-lv*8}),feder=X=>add('feder',X,0,{}),stern=(X,Y)=>it('gb',X,Y);
+  // ---- Muster: beginnen bei X, geben ihre Länge zurück; v = Tempo dort. Ein Sprung dauert 0,73 s. ----
+  const E=Math.max(.93,1.03-lv*.025),GS=v=>Math.max(268,v*.78);
+  const MU={
+    ein:(X,v)=>{hart(klein(),X);bogen(X,5,90);return v*.5},
+    zwei:(X,v)=>{hart(klein(),X);hart(pick(['igel','stumpf','pilze']),X+v*E);bogen(X+v*E/2,3,0);return v*(E+.5)},
+    drei:(X,v)=>{hart(klein(),X);hart('igel',X+v*E);hart(klein(),X+v*E*2);bogen(X+v*E,3,92);return v*(E*2+.5)},
+    holz:(X,v)=>{hart('holz',X);bogen(X,5,104);if(Math.random()<.5){hart('igel',X+v*1.05);return v*1.55}return v*.5},
+    turm:(X,v)=>{hart('turm',X);bogen(X,5,150);return v*.6},
+    bach:(X,v)=>{bach(X+50,95);bogen(X+50,5,90);return 100+v*.4},
+    breit:(X,v)=>{bach(X+70,140);bogen(X+70,5,100);return 140+v*.4},
+    // Erdstufe hinauf, oben ein Hindernis
+    stufe:(X,v)=>{block(X,'stufe4');hart(klein(),X+Math.max(250,v*.72),-84);reihe(X+110,3,-114);return 440+v*.25},
+    // zwei Stufen hoch und wieder hinunter
+    treppe:(X,v)=>{block(X,'stufe4');block(X+Math.max(300,v*.8),'stufeh');const Y=X+Math.max(300,v*.8);reihe(X+120,3,-114);if(lv>2)hart('igel',Y+Math.max(245,v*.7),-168);reihe(Y+180,4,-206);dorn(Y+366,150);return Y-X+530+v*.3},
+    // unten alles voller Dornen: über die Stege, Mitte liegt hoch
+    dornweg:(X,v)=>{const G=GS(v);steg(X+110);steg(X+110+G,176);steg(X+110+2*G,pick([88,176]));dorn(X+70,2*G+80);for(let i=0;i<3;i++)reihe(X+110+i*G,3,i===1?-212:-124);if(Math.random()<.5)stern(X+110+G,-262);return 2*G+230+v*.25},
+    // von Stufe zu Stufe, dazwischen Wasser
+    schlucht:(X,v)=>{block(X,'stufe3');const g=Math.max(150,v*.46);const Y=X+300+g;g>190?see(X+296,g+8):bach(X+300+g/2,140);block(Y,'stufe3');bogen(X+300+g/2,5,80,-84);if(lv>1)hart(pick(['stumpf','pilze']),Y+Math.max(225,v*.56),-84);return 600+g+v*.25},
+    // oben Stern und Trauben, unten Hindernisse: selber wählen
+    doppel:(X,v)=>{const G=GS(v);steg(X+110);steg(X+110+G,176);reihe(X+110,3,-124);reihe(X+110+G,4,-212);stern(X+110+G+80,-262);hart('fels',X+140);hart('igel',X+140+v*E);hart(klein(),X+140+v*E*2);return Math.max(G+230,140+v*E*2)+v*.2},
+    // See: von Stamm zu Stamm, jeder sinkt
+    see:(X,v)=>{const n=ri(3,lv>3?5:4),s=v*.79;for(let i=0;i<n;i++){const M=X+v*.6+i*s;add('stamm',M,-4,{b:130,pl:1,fl:1,wt:.1,sink:420});bogen(M+s/2,3,70)}see(X,v*.6+(n-1)*s+v*.62);return v*1.22+(n-1)*s+v*.2},
+    // Trampolin-Pilz: hinauf auf den Hochweg
+    feder:(X,v)=>{const G=GS(v),M=X+v*.8+50;feder(X);bogen(X+v*.38,5,120,-90);steg(M,176);steg(M+G,176);reihe(M,3,-212);reihe(M+G,3,-212);const L=M+G+40-X-110;lv===2||lv===5?see(X+80,L+30):dorn(X+90,L);if(Math.random()<.5)stern(M+G/2,-300);return M+G-X+130+v*.3},
+    tor:(X,v)=>{tor(X);reihe(X,3,-20);return v*.4},
+    sprungtor:(X,v)=>{hart(klein(),X);tor(X+v*.92);reihe(X+v*.92,3,-20);if(Math.random()<.5){hart(klein(),X+v*1.62);return v*2.1}return v*1.3},
+    doppeltor:(X,v)=>{tor(X);bach(X+v*.78,95);bogen(X+v*.78,3,90);tor(X+v*1.65);reihe(X+v*1.65,3,-20);return v*2},
+    torstufe:(X,v)=>{block(X,'stufe4');const M=X+Math.max(260,v*.76);tor(M,-84);reihe(M,3,-104);hart(klein(),X+440+v*.75);return 440+v*1.25},
+    rabe:(X,v)=>{rabe(X,-108);reihe(X,5,-26);hart(klein(),X+v*.85);return v*1.35},
+    tief:(X,v)=>{rabe(X,-54);reihe(X,3,-20);rabe(X+v*.8,-108);reihe(X+v*.8,4,-26);return v*1.1},
+    furt:(X,v)=>{steg(X+110);bach(X+110,140);tor(X+110+v*1.02);reihe(X+110,4,-124);return 110+v*1.4},
+    ball:(X,v)=>{ball(X);bogen(X,5,96);return v*.5},
+    baelle:(X,v)=>{const n=ri(2,3);for(let i=0;i<n;i++){ball(X+i*v*E);bogen(X+i*v*E,3,96)}return(n-1)*v*E+v*.5},
+    balltor:(X,v)=>{ball(X);tor(X+v*.94);reihe(X+v*.94,3,-20);ball(X+v*1.8);return v*2.3},
+    ballstufe:(X,v)=>{ball(X);const Y=X+v*.92;block(Y,'stufe3');hart('igel',Y+215,-84);reihe(Y+100,3,-114);return v*1.27+300},
+    // Stege über eiskaltem Wasser, die nach dem Betreten wegbrechen
+    brueche:(X,v)=>{const n=ri(3,4),s=Math.max(240,v*.74);for(let i=0;i<n;i++){const M=X+110+i*s,h=88;add('steg4',M,-h,{b:220,pl:1,...(i?{wt:.26,sink:460}:{})});reihe(M,3,-h-36)}see(X+130,(n-1)*s+60);return(n-1)*s+240+v*.25}};
+  const LOS=Object.entries(L.m).flatMap(([k,n])=>Array(n).fill(k));let sack=[];
+  function neu(){while(nx<x+W+700&&nx<ZIEL-500){const v=Math.sqrt(V0*V0+2*VA*nx);if(!sack.length)sack=mix(LOS);let k=sack.pop();if(k===letzt&&sack.length){sack.unshift(k);k=sack.pop()}
+    if(nx>ZIEL-v*7&&ende_<L.z.length)k=L.z[ende_++];letzt=k;
+    if(!hz&&nx>ZIEL*.5){hz=true;it('hz',nx,-150);nx+=v*.4}
+    if(L.dunkel&&nr%2){it('gw',nx-60,-80)}
+    nx+=MU[k](nx,v)+v*(rnd(...L.ab)+.1)}}
+  const staub=(n,X,f,Y=0)=>{if(!g.rm)for(let i=0;i<n;i++)ST.push({x:X+rnd(-14,14),y:Y-rnd(0,5),vx:rnd(-70,10),vy:-rnd(10,f?230:50),r:rnd(3,f?5:9),a:1,f})};
+  const spr=()=>{if(over||!B)return;const b=p.ground,Y=p.y;if(lspr(p)&&b)staub(5,p.X,0,Y)};
+  const duck=an=>{if(!DU||over)return;p.duck=an;if(an)duT=.32};
   const hud=()=>g.hud(`<span aria-label="${lives} Herzen">${'❤️'.repeat(lives)}${'🤍'.repeat(3-lives)}</span><b>${pts}</b>`);hud();
   const ruf=(s,X,Y)=>F.push({x:X-x,y:Y,s,a:1});
   const ende=win=>{over=.01;if(win){pts+=lives*50;hud()}setTimeout(()=>g.end({score:pts,big:win?'🏡':'🍇',t:win?(lv<5?`Level ${lv} geschafft!`:'Alle 5 Level geschafft!'):'Gut gelaufen!',txt:`${win?'':`${Math.floor(x/ZIEL*100)} % der Strecke · `}${pts} Punkte${win?` · ${lives} ${lives===1?'Herz':'Herzen'} übrig`:''}`,win}),win?1500:1200)};
-  const autsch=(s,X)=>{lives--;inv=1.6;ruck=.3;hud();if(!lives){vy=-600;ende(false);return true}ruf(s,X,y-70)};
-  const b=buehne(g.el,{size:w=>{W=w/Z},down:spr,key:(k,d,r)=>{if([' ','ArrowUp','Enter'].includes(k)){if(d&&!r)spr();return true}},
+  const autsch=(s,X)=>{lives--;inv=1.5;ruck=.3;hud();if(!lives){p.vy=-600;ende(false);return true}ruf(s,X,p.y-70)};
+  const linksUnten=(X,Y)=>DU&&X<W*Z*.45&&Y>HH*Z*.6;
+  const b=buehne(g.el,{size:(w,h)=>{W=w/Z;HH=h/Z},down:(X,Y,id)=>{if(linksUnten(X,Y)){finger=id;duck(true)}else spr()},up:(X,Y,id)=>{if(id===finger){finger=null}},
+    key:(k,d,r)=>{if(k==='ArrowDown'){if(d&&!r){finger='k';duck(true)}if(!d&&finger==='k')finger=null;return true}if([' ','ArrowUp','Enter'].includes(k)){if(d&&!r)spr();return true}},
     step(dt){if(!B)return;F=F.filter(f=>(f.a-=dt*1.4)>0);F.forEach(f=>{f.y-=40*dt});ST=ST.filter(s=>(s.a-=dt*(s.f?1.7:2.4))>0);ST.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.f)s.vy+=700*dt;else s.r+=16*dt});ruck=Math.max(0,ruck-dt);
-      if(over){over+=dt;if(lives){x+=190*dt;ph+=190*dt/150;y=Math.min(0,y+500*dt)}else{vy+=GR*dt;y+=vy*dt}return}
-      t+=dt;const v=V0+VA*t;x+=v*dt;ph+=v*dt/150;inv=Math.max(0,inv-dt);buf-=dt;neu();const X=x+fx(),py=y,vor=ground;vy+=GR*dt;y+=vy*dt;ground=false;
-      for(const o of O)if(o.u)o.x=o.X0+o.u*(o.X0-X)/v; // läuft/fliegt entgegen und ist genau an seinem Platz, wenn der Fuchs kommt
-      if(vy>=0){for(const o of O)if(o.pl&&Math.abs(o.x-X)<o.b/2+10&&py<=o.y+1&&y>=o.y){y=o.y;ground=true}
-        if(y>=0){y=0;const w=inv?0:O.find(o=>o.b&&!o.pl&&Math.abs(o.x-X)<o.b/2-9);if(w){staub(16,X,1);if(autsch('Platsch!',X))return;vy=-640;jumps=1}else ground=true}
-        if(ground){if(!vor&&vy>300)staub(4,X);vy=0;jumps=0;if(buf>0)spr()}}
-      for(const o of O){if(o.b||o.x<x-60||o.x>X+90)continue;const dx=Math.abs(o.x-X);
-        if(o.ty==='b'||o.ty==='gb'||o.ty==='hz'){if(dx<36&&Math.abs(o.y-(y-28))<38){o.x=-1e9;if(o.ty==='hz'&&lives<3){lives++;ruf('+1 Herz',X,y-66)}else{const n=o.ty==='b'?10:50;pts+=n;ruf('+'+n,X,y-66)}hud()}}
-        else if(inv)continue;else if(o.ty==='rabe'){if(dx<32&&o.y>y-62&&o.y<y+10&&autsch('Kra!',X))return}
-        else if(dx<HB[o.ty][0]+13&&y>-HB[o.ty][1]+6&&autsch('Autsch!',X))return}
-      O=O.filter(o=>o.x+(o.b||0)>x-160);if(x>=ZIEL)ende(true)},
+      if(over){over+=dt;if(lives){x+=190*dt;ph+=190*dt/150;p.y=Math.min(0,p.y+500*dt)}else{p.vy+=LGR*dt;p.y+=p.vy*dt}return}
+      t+=dt;const v=V0+VA*t;x+=v*dt;ph+=v*dt/150;inv=Math.max(0,inv-dt);licht=Math.max(0,licht-dt/11);duT-=dt;if(p.duck&&finger===null&&duT<=0)p.duck=false;neu();
+      p.X=x+fx()-v*dt;const vor=p.ground,vy=p.vy,e=ltick(p,v,dt,O,inv>0),X=p.X;for(const o of O)if(o.u)o.x=lx(o,X,v);
+      if(p.nass){p.nass=0;if(Math.random()<.3)staub(2,X,1)}
+      if(e&&e.fe){staub(7,X,0,-30);e.o.dr=.3}else if(e){if(e.wa){staub(16,X,1);if(autsch(e.t,X))return;p.vy=-700;p.jumps=1;p.ground=false}else if(autsch(e.t,X))return}
+      if(p.ground&&!vor&&vy>300)staub(4,X,0,p.y);
+      for(const o of O){if(o.dr)o.dr=Math.max(0,o.dr-dt);if(!o.it||Math.abs(o.x-X)>36||Math.abs(o.y-(p.y-28))>40)continue;o.x=-1e9;
+        if(o.ty==='gw'){licht=1;pts+=10;ruf('Licht!',X,p.y-66)}else if(o.ty==='hz'&&lives<3){lives++;ruf('+1 Herz',X,p.y-66)}else{const n=o.ty==='b'?10:50;pts+=n;ruf('+'+n,X,p.y-66)}hud()}
+      O=O.filter(o=>o.x+(o.b||0)/2>x-260);if(x>=ZIEL)ende(true)},
     draw(c,w0,h0){if(!B){c.fillStyle='#17323c';c.fillRect(0,0,w0,h0);schrift(c,22);c.textAlign='center';c.fillStyle='#fff';c.fillText('Der Wald wird geladen …',w0/2,h0/2);return}
-      c.save();c.scale(Z,Z);const w=w0/Z,h=h0/Z,gy=Math.round(h*.75),wk=ruck&&!g.rm?Math.sin(ruck*70)*ruck*14:0;c.translate(0,wk);
+      const y=p.y,ground=p.ground;
+      c.save();c.scale(Z,Z);const w=w0/Z,h=h0/Z,gy=Math.round(h*.74),wk=ruck&&!g.rm?Math.sin(ruck*70)*ruck*14:0;c.translate(0,wk);
       const hw=Math.max(w,(gy+40)*900/1100),hh=hw*1100/900;c.drawImage(B.hi,(w-hw)*(.3+.5*Math.min(1,x/ZIEL)),-10,hw,hh);
       // Ebenen wiederholen sich alle 800 (Ferne: 600) Punkte; sp = Tempo gegenüber dem Weg, u = Unterkante
       const eb=(i,sp,u,bw)=>{const H=bw*i.height/i.width;for(let q=-((x*sp)%bw);q<w;q+=bw)c.drawImage(i,q,u-H,bw+.6,H)};
       eb(B.fe,.07,gy-120,600);eb(B.mi,.2,gy-38,800);eb(B.na,.5,gy+4,800);
       eb(B.bo,1,gy+300,800);if(h>gy+296){c.fillStyle='#1c120c';c.fillRect(0,gy+296,w,h-gy)}
-      const ti=c.createLinearGradient(0,gy+40,0,Math.min(h,gy+300));ti.addColorStop(0,'rgba(20,10,6,0)');ti.addColorStop(1,'rgba(20,10,6,.62)');c.fillStyle=ti;c.fillRect(0,gy+40,w,h);
       c.translate(0,gy);
-      const teil=(n,q,Y=0)=>{const[a,X,ob,all]=LA[n],i=all?B.d:B.te;c.drawImage(i,a[0],a[1],a[2],a[3],q+X*50,Y-ob*50,a[2]/2,a[3]/2)};
-      for(const o of O)if(o.b&&!o.pl)teil(o.ty,o.x-x);
+      const teil=(n,q,Y=0)=>{const[a,X,ob,all]=LA[n],i=all===1?B.d:all===2?B.me:B.te;c.drawImage(i,a[0],a[1],a[2],a[3],q+X*50,Y-ob*50,a[2]/2,a[3]/2)};
+      // See: Ufer = halbe Bäche, dazwischen das Wasserbild
+      const seeB=(l,r)=>{const[a,X0,ob]=LA['bach1.9'],m=47,H=a[3]/2;if(r>0&&l<w){const A=Math.max(l+m,-2),E2=Math.min(r-m,w+2);if(E2>A){c.save();c.beginPath();c.rect(A-.5,-60,E2-A+1,400);c.clip();for(let q=-(x%800);q<w;q+=800)c.drawImage(B.se,q,-50,800.6,350);c.restore()}
+        c.drawImage(B.te,a[0],a[1],a[2]/2,a[3],l+m+X0*50,-ob*50,a[2]/4,H);c.drawImage(B.te,a[0]+a[2]/2,a[1],a[2]/2,a[3],r-m,-ob*50,a[2]/4,H)}};
+      const da=o=>o.x-x>-320-(o.b||0)/2&&o.x-x<w+320+(o.b||0)/2;
+      for(const o of O)if(o.wa&&da(o))o.ty==='see'?seeB(o.x-x-o.b/2,o.x-x+o.b/2):teil(o.ty,o.x-x);
+      const ti=c.createLinearGradient(0,40,0,Math.min(h-gy,300));ti.addColorStop(0,'rgba(20,10,6,0)');ti.addColorStop(1,'rgba(20,10,6,.62)');c.fillStyle=ti;c.fillRect(0,40,w,h);
+      for(const o of O)if(o.ty==='stufeh'&&da(o))teil(o.ty,o.x-x);
+      for(const o of O)if(o.blk&&o.ty!=='stufeh'&&da(o))teil(o.ty,o.x-x);
       if(ZIEL-x<w+400)teil('bau',ZIEL-x+fx()+215);
-      for(const o of O)if(o.pl)teil(o.ty,o.x-x);
+      for(const o of O)if(o.pl&&da(o)){const Y=ly(o,p),s=Y-o.y;if(o.fl){if(s<34){c.globalAlpha=cl(1-(s-14)/20,0,1);teil('stamm',o.x-x,Y+(g.rm||s?0:Math.sin(t*3+o.id)*1.5));c.globalAlpha=1}}
+        else if(s<400){c.save();c.translate(o.x-x,s);if(s>0){c.rotate(Math.min(.35,s/600)*(o.id%2?1:-1));c.globalAlpha=cl(1.3-s/260,0,1)}teil(o.ty,0);c.restore()}}
       const sw=g.rm?0:1;
-      for(const o of O){const q=o.x-x;if(o.b||q<-160||q>w+160)continue;
-        if(o.ty==='b')teil('traube',q,o.y+sw*Math.sin(t*4+o.X0)*3);else if(o.ty==='gb'||o.ty==='hz'){const s=c.createRadialGradient(q,o.y,4,q,o.y,40);s.addColorStop(0,o.ty==='gb'?'rgba(255,226,120,.75)':'rgba(255,170,170,.7)');s.addColorStop(1,'rgba(255,226,120,0)');c.fillStyle=s;c.fillRect(q-40,o.y-40,80,80);teil(o.ty==='gb'?'stern':'herz',q,o.y+sw*Math.sin(t*4)*4)}
+      for(const o of O){const q=o.x-x;if(o.b&&o.ty!=='dornen'||!da(o))continue;
+        if(o.ty==='b')teil('traube',q,o.y+sw*Math.sin(t*4+o.X0)*3);else if(o.ty==='gw')continue;
+        else if(o.ty==='gb'||o.ty==='hz'){const s=c.createRadialGradient(q,o.y,4,q,o.y,40);s.addColorStop(0,o.ty==='gb'?'rgba(255,226,120,.75)':'rgba(255,170,170,.7)');s.addColorStop(1,'rgba(255,226,120,0)');c.fillStyle=s;c.fillRect(q-40,o.y-40,80,80);teil(o.ty==='gb'?'stern':'herz',q,o.y+sw*Math.sin(t*4)*4)}
         else if(o.ty==='rabe'){const s=c.createRadialGradient(q,o.y,6,q,o.y,46);s.addColorStop(0,'rgba(255,240,215,.6)');s.addColorStop(1,'rgba(255,240,215,0)');c.fillStyle=s;c.fillRect(q-46,o.y-46,92,92);teil('rabe'+[0,1,2,3][Math.floor(t*9+o.X0)%4],q,o.y);c.globalAlpha=.22;oval(c,q+16,-4,20,4,'#0a0c18');c.globalAlpha=1}
-        else teil(o.ty==='igel'?'igel'+Math.floor(t*7)%2:o.ty,q)}
+        else if(o.ty==='dornen')for(let i=0;i<o.n;i++)teil('dornen',q-o.b/2+75+i*150,o.y);
+        else if(o.ty==='ball')teil('schnee'+(((Math.round(-(o.x)/28*4/Math.PI)%8)+8)%8),q);
+        else if(o.ty==='feder'){const s=1-Math.sin((o.dr||0)/.3*Math.PI)*.35;c.save();c.translate(q,0);c.scale(2-s,s);teil('feder',0);c.restore()}
+        else teil(o.ty==='igel'?'igel'+Math.floor(t*7)%2:o.ty,q,o.y)}
+      for(const o of O)if(o.zei&&da(o)&&!over){const q=o.x-x,Y=o.y-130;c.fillStyle='#f08a3c';box(c,q-46,Y-19,92,38,19);c.fill();schrift(c,17);c.textAlign='center';c.fillStyle='#fff';c.fillText('▼ Ducken',q,Y+6)}
       for(const s of ST){c.globalAlpha=s.a*(s.f?.85:.35);kreis(c,s.x-x,s.y,s.r,s.f?'#d5eef5':L.w==='winter'?'#fff':'#cdb08a')}c.globalAlpha=1;
-      // Fuchs: 12 Laufbilder, 3 Sprungbilder; der Schatten bleibt am Boden
-      const imB=over&&lives&&x-ZIEL>150;
-      if(!imB){const luft=!ground&&!over,i=luft?(vy<-260?12:vy<240?13:14):Math.floor(((ph%1)+1)%1*12),fw=B.fu.width/5,fh=B.fu.height/3,bw=170*FS,bh=115*FS,X0=-97.5*FS-12,Y0=-97.5*FS;
-        let bod=0;for(const o of O)if(o.pl&&Math.abs(o.x-x-fx())<o.b/2+6&&y<=o.y+2)bod=o.y;const hoch=bod-y,k=Math.max(.35,1-hoch/330);
-        if(lives){c.save();c.translate(fx()+hoch*.12,bod);c.scale(k,k);c.globalAlpha=.95*k*k;const a=B.s.width/5,e=B.s.height/3;c.drawImage(B.s,i%5*a,Math.floor(i/5)*e,a,e,X0,Y0,bw*1.25,bh);c.restore()}
+      // Fuchs: 12 Laufbilder, 3 Sprungbilder, 4 geduckte; der Schatten bleibt am Boden
+      if(!(over&&lives&&x-ZIEL>150)){const luft=!ground&&!over,i=luft?(p.vy<-260?12:p.vy<240?13:14):p.duck?15+Math.floor(((ph*1.2%1)+1)%1*4):Math.floor(((ph%1)+1)%1*12),fw=B.fu.width/5,fh=B.fu.height/4,bw=170*FS,bh=115*FS,X0=-97.5*FS-12,Y0=-97.5*FS;
+        let bod=0;const X=x+fx();for(const o of O)if((o.pl||o.blk)&&Math.abs(o.x-X)<o.b/2+6){const Y=ly(o,p);if(y<=Y+2&&Y<bod)bod=Y}const hoch=bod-y,k=Math.max(.3,1-hoch/330);
+        if(lives){c.save();c.translate(fx()+hoch*.12,bod);c.scale(k,k);c.globalAlpha=.95*k*k;const a=B.s.width/5,e=B.s.height/4;c.drawImage(B.s,i%5*a,Math.floor(i/5)*e,a,e,X0,Y0,bw*1.25,bh);c.restore()}
         c.save();c.translate(fx(),y);if(over&&!lives)c.rotate(over*3);if(inv&&!over)c.globalAlpha=Math.floor(inv*9)%2?1:.45;
         if(over&&lives)c.globalAlpha=cl((150-(x-ZIEL))/30,0,1);
         c.drawImage(B.fu,i%5*fw,Math.floor(i/5)*fh,fw,fh,X0,Y0,bw,bh);c.restore()}
-      schrift(c,23);c.textAlign='center';c.lineJoin='round';for(const f of F){c.globalAlpha=Math.min(1,f.a*1.5);c.lineWidth=5;c.strokeStyle='#fff';c.strokeText(f.s,f.x,f.y);c.fillStyle='#a8322d';c.fillText(f.s,f.x,f.y)}c.globalAlpha=1;
       // Wetter
-      if(!g.rm){const m=(n,f)=>{for(let i=0;i<n;i++)f(i,(i*97.3)%1000/1000,(i*61.7)%1000/1000)},um=(a,b)=>((a%b)+b)%b,uh=performance.now()/1000;
+      const um=(a,b)=>((a%b)+b)%b,uh=performance.now()/1000;
+      if(!g.rm){const m=(n,f)=>{for(let i=0;i<n;i++)f(i,(i*97.3)%1000/1000,(i*61.7)%1000/1000)};
         if(L.w==='winter')m(46,(i,p,q)=>{c.globalAlpha=.55+.4*q;kreis(c,um(p*w*3+Math.sin(uh+i)*14-x*(.3+q*.5),w+20)-10,um(q*h+uh*(40+p*45),h)-gy,1.2+q*2.2,'#fff')});
         else if(L.w==='herbst')m(12,(i,p,q)=>{c.save();c.translate(um(p*w*3+Math.sin(uh*1.3+i)*26-x*(.4+q*.4),w+20)-10,um(q*h+uh*(36+p*26),gy)-gy);c.rotate(uh*(1+p)+i);c.globalAlpha=.9;oval(c,0,0,5.5,2.2+2*Math.abs(Math.sin(uh*2+i)),['#c8501c','#d98a24','#a8321c'][i%3]);c.restore()});
-        else if(L.w==='nacht')m(14,(i,p,q)=>{const X=um(p*w*3-x*(.5+q*.3)+Math.sin(uh*.8+i)*20,w+20)-10,Y=-30-q*190+Math.sin(uh*1.1+i*2)*14;c.globalAlpha=.25+.75*Math.max(0,Math.sin(uh*2.2+i*1.7));kreis(c,X,Y,7,'rgba(210,255,120,.18)');kreis(c,X,Y,1.9,'#eaff9a')});
         c.globalAlpha=1}
-      c.restore();const p=Math.min(1,x/ZIEL);
-      c.fillStyle='rgba(10,20,30,.35)';box(c,20,16,w0-40,10,5);c.fill();c.fillStyle='#f08a3c';box(c,20,16,Math.max(10,(w0-40)*p),10,5);c.fill();em(c,'🏡',w0-20,20,24);em(c,'🦊',20+(w0-40)*p,20,24);
-      if(t<3){c.textAlign='center';c.lineJoin='round';const z=(s,n,Y)=>{schrift(c,n);c.lineWidth=6;c.strokeStyle='rgba(12,28,38,.75)';c.strokeText(s,w0/2,Y);c.fillStyle='#fff';c.fillText(s,w0/2,Y)};z(`Level ${lv}: ${L.n}`,28,h0*.2);if(lv<2){z('Tippen = springen',20,h0*.2+34);z('2× tippen = höher springen',20,h0*.2+62)}else if(lv===3)z('Raben fliegen tief: unten bleiben!',20,h0*.2+34)}}});
-  if(g.test)g.test({get s(){return{x,y,vy,t,O,jumps,ground,lives,over,pts,ZIEL,v:V0+VA*t,X:x+fx(),bereit:!!B}},spr,inv:()=>{inv=1e9}});
+      // Finsternis: Lichtkreis um den Fuchs wird kleiner, Glühwürmchen machen ihn wieder groß
+      if(L.dunkel){const r=265+210*licht,mx=fx()+95,my=y*.6-70,s=c.createRadialGradient(mx,my,r*.45,mx,my,r);s.addColorStop(0,'rgba(3,6,20,0)');s.addColorStop(1,'rgba(3,6,20,.95)');c.fillStyle=s;c.fillRect(0,-gy-20,w,h+40);
+        for(const o of O)if(o.ty==='gw'&&da(o)){const q=o.x-x,Y=o.y+sw*Math.sin(t*3+o.X0)*6,a=c.createRadialGradient(q,Y,1,q,Y,34);a.addColorStop(0,'rgba(236,255,150,.95)');a.addColorStop(.25,'rgba(200,255,90,.45)');a.addColorStop(1,'rgba(180,255,80,0)');c.fillStyle=a;c.fillRect(q-34,Y-34,68,68);kreis(c,q,Y,5,'#fbffd8')}}
+      schrift(c,24);c.textAlign='center';c.lineJoin='round';for(const f of F){c.globalAlpha=Math.min(1,f.a*1.5);c.lineWidth=5;c.strokeStyle='#fff';c.strokeText(f.s,f.x,f.y);c.fillStyle='#a8322d';c.fillText(f.s,f.x,f.y)}c.globalAlpha=1;
+      c.restore();const q=Math.min(1,x/ZIEL);
+      c.fillStyle='rgba(10,20,30,.35)';box(c,20,16,w0-40,10,5);c.fill();c.fillStyle='#f08a3c';box(c,20,16,Math.max(10,(w0-40)*q),10,5);c.fill();em(c,'🏡',w0-20,20,24);em(c,'🦊',20+(w0-40)*q,20,24);
+      if(DU&&!over){const X=w0*.2,Y=h0-78;c.globalAlpha=p.duck?1:.82;kreis(c,X,Y+4,46,'rgba(8,20,28,.55)');kreis(c,X,Y+(p.duck?3:0),44,p.duck?'#f08a3c':'#2f7785');poly(c,'#fff',X-15,Y-22,X+15,Y-22,X,Y-4);schrift(c,16);c.textAlign='center';c.fillStyle='#fff';c.fillText('Ducken',X,Y+18);c.globalAlpha=1}
+      if(t<3.2){c.textAlign='center';c.lineJoin='round';const z=(s,n,Y)=>{schrift(c,n);c.lineWidth=6;c.strokeStyle='rgba(12,28,38,.75)';c.strokeText(s,w0/2,Y);c.fillStyle='#fff';c.fillText(s,w0/2,Y)};z(`Level ${lv}: ${L.i}`,28,h0*.17);
+        ({1:['Tippen = springen','2× tippen = höher springen'],2:['Die Stämme sinken – schnell weiter!','Pilze werfen dich hoch'],3:['Knopf unten links halten = ducken','Sonst tippen = springen'],4:['Schneebälle rollen auf dich zu','Stege brechen – schnell weiter!'],5:['Dein Licht wird schwächer','Fang Glühwürmchen!']})[lv].forEach((s,i)=>z(s,19,h0*.17+34+i*27))}}});
+  if(g.test)g.test({get s(){return{x,y:p.y,t,O,p,lives,over,pts,ZIEL,v:V0+VA*t,X:x+fx(),letzt,inv,bereit:!!B}},spr,duck:an=>{finger=an?'b':null;duck(an)},tick:ltick,lspr,inv:()=>{inv=1e9}});
   return b}
 
 // ---------- 2. Stapel-Fuchs (Reihen füllen) ----------
@@ -171,6 +239,13 @@ function stapel(g){
   return{pause(){hold=null;bu.pause()},resume:bu.resume,stop(){bu.stop();window.removeEventListener('pointerup',los);window.removeEventListener('pointercancel',los)}}}
 
 // ---------- 3. Bilder-Puzzle (Teile tauschen) ----------
+function fuchs(c,ph,air){ // Seitenansicht, Pfoten bei 0/0
+  const o='#e8743f',d='#c4562a',sw=Math.sin(ph),leg=(x,a,f)=>{c.strokeStyle=f;c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(x,-16);c.lineTo(x+(air?a*9:Math.sin(ph+a)*10),air?-5:-2-Math.max(0,Math.cos(ph+a))*5);c.stroke()};
+  leg(-12,air?-1:2.6,d);leg(12,air?1:.6,d);
+  c.save();c.translate(-19,-24);c.rotate(sw*.12+(air?.25:0));c.fillStyle=o;c.beginPath();c.moveTo(2,5);c.quadraticCurveTo(-14,12,-32,-2);c.quadraticCurveTo(-39,-10,-40,-18);c.quadraticCurveTo(-20,-20,2,-6);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(-29,0);c.quadraticCurveTo(-39,-8,-40,-18);c.quadraticCurveTo(-32,-18,-26,-16);c.quadraticCurveTo(-31,-8,-29,0);c.fill();c.restore();
+  oval(c,-1,-22,23,12,o);oval(c,10,-16,12,6,'#fff3e6');leg(-15,air?-1.2:0,o);leg(15,air?1.2:3.4,o);
+  c.save();c.translate(22,-36+(air?-2:Math.abs(sw)*1.5));poly(c,d,-11,-6,-9,-23,0,-10);poly(c,o,-3,-9,5,-24,10,-7);poly(c,'#40251c',2,-13,5,-20,7,-12);oval(c,1,0,13.5,11.5,o);
+  c.fillStyle='#fff3e6';c.beginPath();c.moveTo(4,1);c.quadraticCurveTo(14,-2,23,4);c.quadraticCurveTo(14,11,3,10);c.quadraticCurveTo(-3,6,4,1);c.fill();kreis(c,23,3.5,3,'#2a1a16');kreis(c,6,-3,2.3,'#2a1a16');kreis(c,6.8,-3.8,.8,'#fff');c.restore()}
 const saat=n=>()=>(n=(n*16807)%2147483647)/2147483647;
 const BILDER=[
   ['Der Fuchs im Wald',(c,S,r)=>{c.fillStyle=verl(c,S*.7,'#6cc0e5','#e8f6e4');c.fillRect(0,0,S,S);em(c,'☀️',110,105,150);[[300,90],[560,150],[430,210]].forEach(([x,y],i)=>em(c,'☁️',x,y,110+i*24));
@@ -263,7 +338,7 @@ function kart(g){
       if(cd>.6){gr(String(Math.ceil(cd-.6)),92);schrift(c,18);c.fillStyle='#1f5560';c.fillText('Links oder rechts halten = lenken',w/2,h*.36)}else if(cd>0)gr('Los!',70);else if(mt>0)gr(msg,48)}})}
 
 window.SPIELE=[
-  {id:'lauf',name:'Fuchs-Lauf',ic:'🦊',c:'red',txt:'5 Level – schaffst du alle?',how:'Der Fuchs rennt von allein. <b>Tippen</b> = springen, <b>noch einmal tippen</b> = höher springen. Spring über Hindernisse und Bäche, sammle Trauben und bring den Fuchs nach Hause. Du hast 3 Herzen. Jedes geschaffte Level öffnet das nächste.',unit:'Punkte',stufen:1,lv:LV.slice(1).map((l,i)=>[i+1,'Level '+(i+1),l.n]),run:lauf},
+  {id:'lauf',name:'Fuchs-Lauf',ic:'🦊',c:'red',txt:'5 Level – schaffst du alle?',how:'Der Fuchs rennt von allein. <b>Tippen</b> = springen, <b>noch einmal tippen</b> = höher springen, ab Level 3 gibt es einen Knopf zum <b>Ducken</b>. Jedes Level hat eine eigene Aufgabe und öffnet das nächste. Du hast 3 Herzen.',unit:'Punkte',stufen:1,lv:LV.slice(1).map((l,i)=>[i+1,'Level '+(i+1),l.n]),run:lauf},
   {id:'kart',name:'Fuchs-Kart',ic:'🏎️',c:'teal',txt:'3 Runden gegen 5 Tiere',how:'Du gibst automatisch Gas. <b>Links oder rechts halten</b> = lenken. ⚡ gibt Turbo, 🍇 macht dich schneller. Weich den Pfützen aus und bleib auf der Straße.',low:1,run:kart},
   {id:'stapel',name:'Stapel-Fuchs',ic:'🧱',c:'gold',txt:'Reihen füllen, 3 Minuten',how:'Schieb und dreh die Steine. <b>Volle Reihen</b> verschwinden – mehrere auf einmal geben viel mehr Punkte. Du hast 3 Minuten. Es geht mit den Knöpfen oder mit dem Finger: wischen = schieben, tippen = drehen, schnell nach unten = fallen lassen.',unit:'Punkte',run:stapel},
   {id:'puzzle',name:'Bilder-Puzzle',ic:'🧩',c:'red',txt:'Bild wieder zusammensetzen',how:'<b>Tippe zwei Teile an</b>, dann tauschen sie den Platz. Teile ohne Rand sitzen schon richtig. Du hast so viel Zeit, wie du willst.',low:1,lv:[[3,'Leicht','9 Teile'],[4,'Mittel','16 Teile'],[5,'Schwer','25 Teile']],run:puzzle}];
