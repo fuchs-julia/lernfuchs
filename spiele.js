@@ -69,7 +69,7 @@ function ltick(p,v,dt,O,inv){
   return ev}
 function lauf(g,lv){
   const L=LV[lv]||LV[1],[V0,V1]=L.v,DAUER=L.T,VA=(V1-V0)/DAUER,ZIEL=V0*DAUER+VA*DAUER*DAUER/2,Z=.8,FS=.78,DU=lv>2;
-  let B=null,t=0,x=0,lives=3,inv=0,pts=0,over=0,nx=640,ph=0,W=487,HH=930,O=[],F=[],ST=[],letzt='',hz=false,ruck=0,licht=1,nr=1,schutz=0,tore=0,ende_=0,finger=null,duT=0;const fx=()=>Math.min(140,W*.21);
+  let B=null,t=0,x=0,lives=3,inv=0,pts=0,over=0,nx=640,ph=0,W=487,HH=930,O=[],F=[],ST=[],letzt='',hz=false,ruck=0,licht=1,nr=1,halt=0,schutz=0,tore=0,ende_=0,finger=null,duT=0;const fx=()=>Math.min(140,W*.21);
   const p={X:fx(),y:0,vy:0,jumps:0,ground:true,buf:0,duck:false,T:0,tr:{},auf:0};
   if(LWELT!==L.w){[...LTEILE,'see'].forEach(n=>delete LBILD[LWELT+'_'+n]);LWELT=L.w}
   Promise.all(['fuchs','schatten','dinge',...LTEILE.map(n=>L.w+'_'+n),...(LSEE.includes(L.w)?[L.w+'_see']:[])].map(bild)).then(a=>{const[f,s,d,hi,fe,mi,na,bo,te,me,se]=a;let fu=f;
@@ -124,16 +124,17 @@ function lauf(g,lv){
     if(L.dunkel&&nr%2){it('gw',nx-60,-80)}
     nx+=MU[k](nx,v)+v*(rnd(...L.ab)+.1)}}
   const staub=(n,X,f,Y=0)=>{if(!g.rm)for(let i=0;i<n;i++)ST.push({x:X+rnd(-14,14),y:Y-rnd(0,5),vx:rnd(-70,10),vy:-rnd(10,f?230:50),r:rnd(3,f?5:9),a:1,f})};
-  const spr=()=>{if(over||!B)return;const b=p.ground,Y=p.y;if(lspr(p)&&b)staub(5,p.X,0,Y)};
+  const spr=()=>{if(over||!B||halt>0)return;const b=p.ground,Y=p.y;if(lspr(p)&&b)staub(5,p.X,0,Y)};
   const duck=an=>{if(!DU||over)return;p.duck=an;if(an)duT=.32};
   const hud=()=>g.hud(`<span aria-label="${lives} Herzen">${'❤️'.repeat(lives)}${'🤍'.repeat(3-lives)}</span><b>${pts}</b>`);hud();
   const ruf=(s,X,Y)=>F.push({x:X-x,y:Y,s,a:1});
   const ende=win=>{over=.01;if(win){pts+=lives*50;hud()}setTimeout(()=>g.end({score:pts,big:win?'🏡':'🍇',t:win?(lv<5?`Level ${lv} geschafft!`:'Alle 5 Level geschafft!'):'Gut gelaufen!',txt:`${win?'':`${Math.floor(x/ZIEL*100)} % der Strecke · `}${pts} Punkte${win?` · ${lives} ${lives===1?'Herz':'Herzen'} übrig`:''}`,win}),win?1500:1200)};
-  const autsch=(s,X)=>{lives--;inv=2;ruck=.3;hud();for(const o of O)if((o.wa||o.ty==='dornen')&&Math.abs(o.x-X)<o.b/2+40)schutz=Math.max(schutz,o.x+o.b/2);if(!lives){p.vy=-600;ende(false);return true}ruf(s,X,p.y-70);ruf(lives>1?`Noch ${lives} Herzen`:'Noch 1 Herz',X+40,p.y-104)};
+  const autsch=(s,X)=>{lives--;inv=2;ruck=.3;hud();for(const o of O)if((o.wa||o.ty==='dornen')&&Math.abs(o.x-X)<o.b/2+40)schutz=Math.max(schutz,o.x+o.b/2);if(!lives){p.vy=-600;ende(false);return true}halt=1.3;ruf(s,X,p.y-70)};
   const linksUnten=(X,Y)=>DU&&X<W*Z*.45&&Y>HH*Z*.6;
   const b=buehne(g.el,{size:(w,h)=>{W=w/Z;HH=h/Z},down:(X,Y,id)=>{if(linksUnten(X,Y)){finger=id;duck(true)}else spr()},up:(X,Y,id)=>{if(id===finger){finger=null}},
     key:(k,d,r)=>{if(k==='ArrowDown'){if(d&&!r){finger='k';duck(true)}if(!d&&finger==='k')finger=null;return true}if([' ','ArrowUp','Enter'].includes(k)){if(d&&!r)spr();return true}},
-    step(dt){if(!B)return;F=F.filter(f=>(f.a-=dt*1.4)>0);F.forEach(f=>{f.y-=40*dt});ST=ST.filter(s=>(s.a-=dt*(s.f?1.7:2.4))>0);ST.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.f)s.vy+=700*dt;else s.r+=16*dt});ruck=Math.max(0,ruck-dt);
+    step(dt){if(!B)return;if(halt>0){halt-=dt;ruck=Math.max(0,ruck-dt);return} // kurze Pause nach einem Treffer
+      F=F.filter(f=>(f.a-=dt*1.4)>0);F.forEach(f=>{f.y-=40*dt});ST=ST.filter(s=>(s.a-=dt*(s.f?1.7:2.4))>0);ST.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.f)s.vy+=700*dt;else s.r+=16*dt});ruck=Math.max(0,ruck-dt);
       if(over){over+=dt;if(lives){x+=190*dt;ph+=190*dt/150;p.y=Math.min(0,p.y+500*dt)}else{p.vy+=LGR*dt;p.y+=p.vy*dt}return}
       t+=dt;const v=V0+VA*t;x+=v*dt;ph+=v*dt/150;inv=Math.max(0,inv-dt);if(p.X<schutz)inv=Math.max(inv,1.2); // ein Fehler kostet nur ein Herz: geschützt bis hinter See oder Dornen
       licht=Math.max(0,licht-dt/11);duT-=dt;if(p.duck&&finger===null&&duT<=0)p.duck=false;neu();
@@ -180,7 +181,7 @@ function lauf(g,lv){
       if(!(over&&lives&&x-ZIEL>150)){const luft=!ground&&!over,i=luft?(p.vy<-260?12:p.vy<240?13:14):p.duck?15+Math.floor(((ph*1.2%1)+1)%1*4):Math.floor(((ph%1)+1)%1*12),fw=B.fu.width/5,fh=B.fu.height/4,bw=170*FS,bh=115*FS,X0=-97.5*FS-12,Y0=-97.5*FS;
         let bod=0;const X=x+fx();for(const o of O)if((o.pl||o.blk)&&Math.abs(o.x-X)<o.b/2+6){const Y=ly(o,p);if(y<=Y+2&&Y<bod)bod=Y}const hoch=bod-y,k=Math.max(.3,1-hoch/330);
         if(lives){c.save();c.translate(fx()+hoch*.12,bod);c.scale(k,k);c.globalAlpha=.95*k*k;const a=B.s.width/5,e=B.s.height/4;c.drawImage(B.s,i%5*a,Math.floor(i/5)*e,a,e,X0,Y0,bw*1.25,bh);c.restore()}
-        c.save();c.translate(fx(),y);if(over&&!lives)c.rotate(over*3);if(inv&&!over)c.globalAlpha=Math.floor(inv*9)%2?1:.45;
+        c.save();c.translate(fx(),y);if(over&&!lives)c.rotate(over*3);if(inv&&!over&&halt<=0)c.globalAlpha=Math.floor(inv*9)%2?1:.45;
         if(over&&lives)c.globalAlpha=cl((150-(x-ZIEL))/30,0,1);
         c.drawImage(B.fu,i%5*fw,Math.floor(i/5)*fh,fw,fh,X0,Y0,bw,bh);c.restore()}
       // Wetter
@@ -196,9 +197,10 @@ function lauf(g,lv){
       c.restore();const q=Math.min(1,x/ZIEL);
       c.fillStyle='rgba(10,20,30,.35)';box(c,20,16,w0-40,10,5);c.fill();c.fillStyle='#f08a3c';box(c,20,16,Math.max(10,(w0-40)*q),10,5);c.fill();em(c,'🏡',w0-20,20,24);em(c,'🦊',20+(w0-40)*q,20,24);
       if(DU&&!over){const X=w0*.2,Y=h0-78;c.globalAlpha=p.duck?1:.82;kreis(c,X,Y+4,46,'rgba(8,20,28,.55)');kreis(c,X,Y+(p.duck?3:0),44,p.duck?'#f08a3c':'#2f7785');poly(c,'#fff',X-15,Y-22,X+15,Y-22,X,Y-4);schrift(c,16);c.textAlign='center';c.fillStyle='#fff';c.fillText('Ducken',X,Y+18);c.globalAlpha=1}
-      if(t<3.2){c.textAlign='center';c.lineJoin='round';const z=(s,n,Y)=>{schrift(c,n);c.lineWidth=6;c.strokeStyle='rgba(12,28,38,.75)';c.strokeText(s,w0/2,Y);c.fillStyle='#fff';c.fillText(s,w0/2,Y)};z(`Level ${lv}: ${L.i}`,28,h0*.17);
+      if(halt>0){c.fillStyle='rgba(10,22,30,.45)';c.fillRect(0,0,w0,h0);const X=w0/2,Y=h0*.4;c.fillStyle='#fff';box(c,X-130,Y-62,260,124,26);c.fill();for(let i=0;i<3;i++)em(c,i<lives?'❤️':'🤍',X+(i-1)*52,Y-20,i===lives&&!g.rm?40+14*Math.max(0,halt-.9)/.4:40);schrift(c,24);c.textAlign='center';c.fillStyle='#a8322d';c.fillText(lives>1?`Noch ${lives} Herzen`:'Noch 1 Herz',X,Y+40)}
+      if(t<3.2&&halt<=0){c.textAlign='center';c.lineJoin='round';const z=(s,n,Y)=>{schrift(c,n);c.lineWidth=6;c.strokeStyle='rgba(12,28,38,.75)';c.strokeText(s,w0/2,Y);c.fillStyle='#fff';c.fillText(s,w0/2,Y)};z(`Level ${lv}: ${L.i}`,28,h0*.17);
         ({1:['Tippen = springen','2× tippen = höher springen'],2:['Die Stämme sinken – schnell weiter!','Pilze werfen dich hoch'],3:['Knopf unten links halten = ducken','Sonst tippen = springen'],4:['Schneebälle rollen auf dich zu','Stege brechen – schnell weiter!'],5:['Dein Licht wird schwächer','Fang Glühwürmchen!']})[lv].forEach((s,i)=>z(s,19,h0*.17+34+i*27))}}});
-  if(g.test)g.test({get s(){return{x,y:p.y,t,O,p,lives,over,pts,ZIEL,v:V0+VA*t,X:x+fx(),letzt,inv,bereit:!!B}},spr,duck:an=>{finger=an?'b':null;duck(an)},tick:ltick,lspr,inv:()=>{inv=1e9}});
+  if(g.test)g.test({get s(){return{x,y:p.y,t,O,p,lives,over,pts,ZIEL,v:V0+VA*t,X:x+fx(),letzt,inv,halt,bereit:!!B}},spr,duck:an=>{finger=an?'b':null;duck(an)},tick:ltick,lspr,inv:()=>{inv=1e9}});
   return b}
 
 // ---------- 2. Stapel-Fuchs (Reihen füllen) ----------

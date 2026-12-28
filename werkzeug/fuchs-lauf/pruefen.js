@@ -16,7 +16,7 @@ function planen(T,s,H){const O=s.O.filter(o=>!o.it&&o.x+(o.b||0)/2>s.X-60&&o.x-(
 const gauss=()=>Math.sqrt(-2*Math.log(Math.random()+1e-9))*Math.cos(6.283*Math.random());let WO={};
 async function lauf(lv,jit,patz){let end=null,T;raf=null;const r=spiel.run({el:el(),rm:true,hud(){},end:e=>end=e,test:t=>T=t},lv);await new Promise(r=>setImmediate(r));let t=0,plan=[],k=0,herz=3;raf(0);
   while(!end&&t<120){t+=1/60;raf(t*1000);const s=T.s;if(!s.bereit)continue;
-    if(s.lives<herz){const o=s.O.filter(o=>!o.it&&!o.pl).sort((a,b)=>(Math.abs(a.x-s.X)-(a.b||0)/2)-(Math.abs(b.x-s.X)-(b.b||0)/2))[0];const n=o?o.von+':'+o.ty:'?';if(process.env.LOG)console.log(n,'y',Math.round(s.y),'v',Math.round(s.v),s.O.filter(q=>!q.it&&Math.abs(q.x-s.X)<450).map(q=>q.ty+Math.round(q.x-s.X)+(q.b?'b'+q.b:'')).join(' '));WO[n]=(WO[n]||0)+1;plan=[];T.duck(false)}herz=s.lives;if(s.over)continue;
+    if(s.lives<herz){const o=s.O.filter(o=>!o.it&&!o.pl).sort((a,b)=>(Math.abs(a.x-s.X)-(a.b||0)/2)-(Math.abs(b.x-s.X)-(b.b||0)/2))[0];const n=o?o.von+':'+o.ty:'?';if(process.env.LOG)console.log(n,'y',Math.round(s.y),'v',Math.round(s.v),s.O.filter(q=>!q.it&&Math.abs(q.x-s.X)<450).map(q=>q.ty+Math.round(q.x-s.X)+(q.b?'b'+q.b:'')).join(' '));WO[n]=(WO[n]||0)+1;plan=[];T.duck(false)}herz=s.lives;if(s.over||s.halt>0)continue;
     while(plan.length&&t>=plan[0][0]){const a=plan.shift()[1];a==='s'?T.spr():T.duck(a==='d')}
     if(plan.length||k++%4)continue;let A=planen(T,s,60);if(A.schlecht)A=planen(T,s,44);if(A.length){const weg=Math.random()<patz;plan=weg?[]:A.map(([d,a])=>[t+Math.max(0,d+gauss()*jit),a]).sort((a,b)=>a[0]-b[0]);if(weg)k=-14}}
   r.stop();return{win:!!(end&&end.win),t,score:end&&end.score,p:T.s.x/T.s.ZIEL,l:T.s.lives}}
