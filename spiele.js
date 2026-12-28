@@ -1,6 +1,6 @@
 // Belohnungsspiele der Spielecke (window.SPIELE). Eine Runde kostet Füchse, siehe index.html („Füchse & Spielecke“).
-// Jedes Spiel: {id,name,ic,c,txt,how,low,lv,run(g,lv)}; low = kleiner ist besser (Zeit), lv = Schwierigkeiten.
-// g = {el, hud(html), end({score,big,t,txt,win}), rm}; run() gibt {pause(),resume(),stop()} zurück.
+// Jedes Spiel: {id,name,ic,c,txt,how,low,lv,stufen,run(g,lv)}; low = kleiner ist besser (Zeit), lv = Schwierigkeiten, stufen = jede wird erst durch die vorherige frei.
+// g = {el, hud(html), end({score,big,t,txt,win}), fehler() = Bilder nicht geladen, Füchse zurück, rm}; run() gibt {pause(),resume(),stop()} zurück.
 // Bei jeder Änderung an dieser Datei die Nummer in index.html erhöhen (spiele.js?v=…).
 (()=>{
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[ri(0,a.length-1)],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -30,55 +30,106 @@ function buehne(host,o){
   L.forEach(([t,n,f])=>t.addEventListener(n,f,{passive:false}));
   return{pause(){on=false},resume(){on=true},stop(){on=false;cancelAnimationFrame(raf);ro.disconnect();L.forEach(([t,n,f])=>t.removeEventListener(n,f));cv.remove()},get on(){return on}}}
 
-// ---------- 1. Fuchs-Lauf (Springen und Sammeln) ----------
-function fuchs(c,ph,air){ // Seitenansicht, Pfoten bei 0/0
-  const o='#e8743f',d='#c4562a',sw=Math.sin(ph),leg=(x,a,f)=>{c.strokeStyle=f;c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(x,-16);c.lineTo(x+(air?a*9:Math.sin(ph+a)*10),air?-5:-2-Math.max(0,Math.cos(ph+a))*5);c.stroke()};
-  leg(-12,air?-1:2.6,d);leg(12,air?1:.6,d);
-  c.save();c.translate(-19,-24);c.rotate(sw*.12+(air?.25:0));c.fillStyle=o;c.beginPath();c.moveTo(2,5);c.quadraticCurveTo(-14,12,-32,-2);c.quadraticCurveTo(-39,-10,-40,-18);c.quadraticCurveTo(-20,-20,2,-6);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(-29,0);c.quadraticCurveTo(-39,-8,-40,-18);c.quadraticCurveTo(-32,-18,-26,-16);c.quadraticCurveTo(-31,-8,-29,0);c.fill();c.restore();
-  oval(c,-1,-22,23,12,o);oval(c,10,-16,12,6,'#fff3e6');leg(-15,air?-1.2:0,o);leg(15,air?1.2:3.4,o);
-  c.save();c.translate(22,-36+(air?-2:Math.abs(sw)*1.5));poly(c,d,-11,-6,-9,-23,0,-10);poly(c,o,-3,-9,5,-24,10,-7);poly(c,'#40251c',2,-13,5,-20,7,-12);oval(c,1,0,13.5,11.5,o);
-  c.fillStyle='#fff3e6';c.beginPath();c.moveTo(4,1);c.quadraticCurveTo(14,-2,23,4);c.quadraticCurveTo(14,11,3,10);c.quadraticCurveTo(-3,6,4,1);c.fill();kreis(c,23,3.5,3,'#2a1a16');kreis(c,6,-3,2.3,'#2a1a16');kreis(c,6.8,-3.8,.8,'#fff');c.restore()}
-
-function lauf(g){
-  const DAUER=70,V0=215,VA=2.4,ZIEL=V0*DAUER+VA*DAUER*DAUER/2,GR=2100;
-  let t=0,x=0,y=0,vy=0,jumps=0,buf=0,ground=true,lives=3,inv=0,pts=0,over=0,nx=520,ph=0,W=390,O=[],F=[];const fx=()=>Math.min(110,W*.25);
-  const add=(ty,X,Y,w,h)=>O.push({ty,x:X,y:Y||0,w,h}),bogen=(X,n,hh)=>{for(let i=0;i<n;i++){const u=n>1?i/(n-1):.5;add('b',X+(u-.5)*n*30,-34-Math.sin(u*Math.PI)*hh,24,24)}};
-  const hind=X=>{const k=pick(t<12?['st','pi']:['st','pi','fe','ig']);k==='st'?add(k,X,0,38,30):k==='pi'?add(k,X,0,34,36):k==='fe'?add(k,X,0,52,34):add(k,X,0,36,28)};
-  function neu(){while(nx<x+W+300&&nx<ZIEL-500){const v=V0+VA*t,k=Math.random();
-    if(k<.38){hind(nx);if(Math.random()<.75)bogen(nx,5,92);nx+=v*rnd(1,1.5)}
-    else if(k<.68){const b=rnd(150,230);add('pl',nx+b/2,-88,b,16);for(let i=0;i<4;i++)add('b',nx+b*(i+.5)/4,-116,24,24);if(t>8)hind(nx+b*.55);nx+=b+v*rnd(.9,1.3)}
-    else if(k<.8){for(let i=0;i<5;i++)add('b',nx+i*34,-24,24,24);nx+=170+v*.7}
-    else if(k<.92&&t>20){hind(nx);hind(nx+v*.95);bogen(nx+v*.47,3,20);nx+=v*2.1}
-    else{add('gb',nx,-150,30,30);nx+=v*.9}}}
-  const spr=()=>{if(over)return;if(jumps<2){vy=jumps?-640:-770;jumps++;ground=false;buf=0}else buf=.13};
-  const hud=()=>g.hud(`<span>${'❤️'.repeat(lives)}${'🤍'.repeat(3-lives)}</span><b>${pts}</b>`);hud();
-  const ende=win=>{over=.01;if(win){pts+=lives*50;hud()}setTimeout(()=>g.end({score:pts,big:win?'🏡':'🍇',t:win?'Zu Hause angekommen!':'Gut gelaufen!',txt:`${pts} Punkte${win?` · ${lives} ${lives===1?'Herz':'Herzen'} übrig`:''}`,win}),win?1300:1100)};
-  const b=buehne(g.el,{size:w=>{W=w},down:spr,key:(k,d,r)=>{if([' ','ArrowUp','Enter'].includes(k)){if(d&&!r)spr();return true}},
-    step(dt){F=F.filter(f=>(f.a-=dt*1.4)>0);F.forEach(f=>{f.y-=40*dt});if(over){over+=dt;if(lives){x+=120*dt;ph+=12*dt;y=Math.min(0,y+500*dt)}else{vy+=GR*dt;y+=vy*dt}return}
-      t+=dt;const v=V0+VA*t;x+=v*dt;ph+=v*dt*.075;inv=Math.max(0,inv-dt);buf-=dt;neu();const X=x+fx(),py=y;vy+=GR*dt;y+=vy*dt;ground=false;
-      if(vy>=0){for(const o of O)if(o.ty==='pl'&&Math.abs(o.x-X)<o.w/2+8&&py<=o.y+1&&y>=o.y){y=o.y;ground=true}if(y>=0){y=0;ground=true}if(ground){vy=0;jumps=0;if(buf>0)spr()}}
-      for(const o of O){if(o.ty==='ig')o.x-=35*dt;if(o.ty==='pl'||o.x<x-60||o.x>X+80)continue;const dx=Math.abs(o.x-X);
-        if(o.ty==='b'||o.ty==='gb'){if(dx<34&&Math.abs(o.y-(y-24))<36){o.x=-1e9;const n=o.ty==='b'?10:50;pts+=n;F.push({x:X-x,y:y-60,s:'+'+n,a:1});hud()}}
-        else if(!inv&&dx<o.w/2+10&&y>-o.h+7){lives--;inv=1.7;hud();if(!lives){vy=-600;return ende(false)}F.push({x:X-x,y:y-60,s:'Autsch!',a:1})}}
-      O=O.filter(o=>o.x+o.w>x-80);if(x>=ZIEL)ende(true)},
-    draw(c,w,h){const gy=Math.round(h*.74),p=x/ZIEL;c.fillStyle=verl(c,gy,p<.55?'#7cc7e8':'#6a6fb5',p<.55?'#d9f1f5':'#ffc38a');c.fillRect(0,0,w,h);kreis(c,w*.78,h*(.14+p*.32),30,p<.55?'#fff3c4':'#ffe08a');
-      const wel=(sp,yy,f,am,l)=>{c.fillStyle=f;c.beginPath();c.moveTo(0,h);for(let i=0;i<=w+20;i+=20){const q=(i+x*sp)/l;c.lineTo(i,yy+Math.sin(q)*am+Math.sin(q*2.3+1)*am*.5)}c.lineTo(w,h);c.fill()};
-      for(let i=0;i<4;i++){const q=((i*210-x*.06)%840+840)%840-120;c.globalAlpha=.8;oval(c,q,h*.13+i%2*60,40,14,'#fff');oval(c,q+16,h*.13+i%2*60-11,22,15,'#fff');c.globalAlpha=1}
-      wel(.12,gy-120,'#9ccfb0',26,130);wel(.25,gy-62,'#6fb488',20,95);
-      for(let i=0;i<9;i++){const s=95,q=((i*s-x*.45)%(9*s)+9*s)%(9*s)-60,k=60+i*37%34;c.fillStyle='#7a5236';c.fillRect(q-4,gy-22,8,24);poly(c,'#3f8a5c',q-24,gy-16,q,gy-16-k,q+24,gy-16);poly(c,'#4c9d6b',q-18,gy-16-k*.42,q,gy-24-k,q+18,gy-16-k*.42)}
-      c.fillStyle='#8b5e3c';c.fillRect(0,gy,w,h-gy);c.fillStyle='#74492c';for(let i=0;i<14;i++){const q=((i*61-x)%854+854)%854-30;oval(c,q,gy+44+i*53%Math.max(40,h-gy-60),9,5,'#74492c')}c.fillStyle='#5cb270';c.fillRect(0,gy-3,w,20);c.fillStyle='#7ccd8b';c.fillRect(0,gy-3,w,6);
-      c.save();c.translate(0,gy);
-      if(ZIEL-x<w+300){const q=ZIEL-x+fx()+100;oval(c,q,0,72,64,'#74492c');oval(c,q,2,64,56,'#8b5e3c');oval(c,q-8,4,30,38,'#2f1c12');c.fillStyle='#5cb270';c.fillRect(q-84,-2,168,18);em(c,'🏁',q+34,-86,42)}
-      for(const o of O){const q=o.x-x;if(q<-160||q>w+160)continue;
-        if(o.ty==='pl'){c.fillStyle='#74492c';box(c,q-o.w/2,o.y,o.w,18,9);c.fill();c.fillStyle='#5cb270';box(c,q-o.w/2,o.y-3,o.w,10,5);c.fill()}
-        else if(o.ty==='b')em(c,'🍇',q,o.y+(g.rm?0:Math.sin(t*4+o.x)*3),25);else if(o.ty==='gb')em(c,'🌟',q,o.y+(g.rm?0:Math.sin(t*4)*4),34);
-        else if(o.ty==='st'){c.fillStyle='#7a4a2b';c.fillRect(q-17,-28,34,29);poly(c,'#7a4a2b',-23+q,1,-14+q,-12,14+q,-12,23+q,1);oval(c,q,-28,17,6,'#e2b98a');oval(c,q,-28,9,3,'#c99a66')}
-        else if(o.ty==='fe'){poly(c,'#7f8790',q-29,1,q-22,-24,q-4,-37,q+18,-28,q+29,1);poly(c,'#a3abb3',q-19,-20,q-4,-34,q+7,-26,q-7,-13)}
-        else em(c,o.ty==='pi'?'🍄':'🦔',q,-17,40)}
-      if(!inv||Math.floor(inv*9)%2===0||over){c.save();c.translate(fx(),y);if(over&&!lives)c.rotate(over*3);fuchs(c,ph,!ground&&!over);c.restore()}
-      schrift(c,20);c.textAlign='center';for(const f of F){c.globalAlpha=Math.min(1,f.a);c.lineWidth=4;c.strokeStyle='#fff';c.strokeText(f.s,f.x,f.y);c.fillStyle='#a8322d';c.fillText(f.s,f.x,f.y)}c.globalAlpha=1;c.restore();
-      c.fillStyle='rgba(255,255,255,.55)';box(c,20,16,w-40,10,5);c.fill();c.fillStyle='#e8743f';box(c,20,16,Math.max(10,(w-40)*Math.min(1,p)),10,5);c.fill();em(c,'🏡',w-20,20,24);em(c,'🦊',20+(w-40)*Math.min(1,p),20,24);
-      if(t<3.2){schrift(c,22);c.textAlign='center';c.fillStyle='#1f5560';c.fillText('Tippen = springen',w/2,h*.36);c.fillText('2× tippen = höher springen',w/2,h*.36+30)}}});
+// ---------- 1. Fuchs-Lauf (Springen und Sammeln, 5 Level) ----------
+// Bilder: in Blender modelliert, Licht und Schatten fertig eingerechnet (werkzeug/fuchs-lauf), liegen in bilder/fuchs-lauf.
+// LV: Welt, Tempo am Anfang und Ende, Dauer in Sekunden, Abstand nach einem Muster (in Sekunden Laufzeit), Muster mit Häufigkeit.
+const LV=[0,
+  {w:'sommer',n:'Sommerwald',v:[255,365],T:50,ab:[1,1.35],m:{ein:4,igel:2,steg:3,bach:3,gold:1,zwei:1},ton:null},
+  {w:'herbst',n:'Herbstwald',v:[280,400],T:55,ab:[.95,1.25],m:{ein:3,igel:2,steg:3,bach:3,holz:2,zwei:3,gold:1},ton:'#ffe9cf'},
+  {w:'abend',n:'Abendwald',v:[305,430],T:55,ab:[.95,1.2],m:{ein:2,igel:2,steg:2,bach:3,holz:2,zwei:3,rabe:3,furt:2,gold:1},ton:'#ffcfae'},
+  {w:'winter',n:'Winterwald',v:[325,455],T:60,ab:[.92,1.15],m:{ein:1,igel:2,steg:2,bach:2,breit:2,holz:2,zwei:3,drei:2,rabe:3,furt:2,turm:2,gold:1},ton:'#eef4ff'},
+  {w:'nacht',n:'Mondnacht',v:[345,485],T:60,ab:[.9,1.1],m:{igel:2,steg:2,breit:3,holz:2,zwei:2,drei:3,rabe:3,furt:3,turm:3,gold:1},ton:'#8d9ce0'}];
+const LA={"rabe0":[[0,0,170,170],-0.8,0.9,1],"rabe1":[[172,0,170,170],-0.8,0.9,1],"rabe2":[[344,0,170,170],-0.8,0.9,1],"rabe3":[[516,0,170,170],-0.8,0.9,1],"traube":[[0,172,64,88],-0.3,0.32,1],"stern":[[66,172,84,84],-0.42,0.42,1],"herz":[[152,172,72,76],-0.36,0.4,1],"bach1.9":[[0,0,390,700],-1.95,1.0],"bach2.8":[[392,0,480,700],-2.4,1.0],"bau":[[874,0,500,285],-2.4,2.5],"turm":[[0,702,250,270],-1.05,2.35],"holz":[[252,702,240,155],-1.05,1.15],"fels":[[494,702,235,135],-1.05,1.0],"stumpf":[[731,702,220,130],-0.95,0.95],"pilze":[[953,702,200,130],-0.85,0.95],"igel0":[[1155,702,160,100],-0.75,0.75],"igel1":[[1317,702,160,100],-0.75,0.75],"steg3":[[0,974,340,70],-1.9,0.34],"steg4":[[342,974,460,70],-2.5,0.34]};
+// Trefferflächen: [halbe Breite, Höhe]
+const HB={stumpf:[17,29],pilze:[19,31],fels:[29,35],holz:[38,46],turm:[25,96],igel:[17,22]};
+const LBILD={},bild=n=>LBILD[n]||(LBILD[n]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>{delete LBILD[n];no(new Error(n))};i.src=`bilder/fuchs-lauf/${n}.webp?v=1`}));
+const LTEILE=['himmel','fern','mitte','nah','boden','teile'];
+let LWELT='';
+function lauf(g,lv){
+  const L=LV[lv]||LV[1],[V0,V1]=L.v,DAUER=L.T,VA=(V1-V0)/DAUER,ZIEL=V0*DAUER+VA*DAUER*DAUER/2,GR=2100,Z=.85,FS=.78;
+  let B=null,t=0,x=0,y=0,vy=0,jumps=0,buf=0,ground=true,lives=3,inv=0,pts=0,over=0,nx=620,ph=0,W=460,O=[],F=[],ST=[],letzt='',hz=false,ruck=0;const fx=()=>Math.min(130,W*.22);
+  // Bilder laden; von der vorherigen Welt nichts im Speicher behalten
+  if(LWELT!==L.w){LTEILE.forEach(n=>delete LBILD[LWELT+'_'+n]);LWELT=L.w}
+  Promise.all(['fuchs','schatten','dinge',...LTEILE.map(n=>L.w+'_'+n)].map(bild)).then(a=>{const[f,s,d,hi,fe,mi,na,bo,te]=a;let fu=f;
+    if(L.ton){fu=document.createElement('canvas');fu.width=f.width;fu.height=f.height;const k=fu.getContext('2d');k.drawImage(f,0,0);k.globalCompositeOperation='multiply';k.fillStyle=L.ton;k.fillRect(0,0,fu.width,fu.height);k.globalCompositeOperation='destination-in';k.drawImage(f,0,0)}
+    B={fu,s,d,hi,fe,mi,na,bo,te}}).catch(()=>{if(g.fehler)g.fehler()});
+  const add=(ty,X,Y,o)=>{const e={ty,x:X,X0:X,y:Y||0,...o};O.push(e);return e},T=(X,Y)=>add('b',X,Y),bogen=(X,n,hh)=>{for(let i=0;i<n;i++){const u=n>1?i/(n-1):.5;T(X+(u-.5)*n*32,-38-Math.sin(u*Math.PI)*hh)}};
+  const hart=(k,X)=>add(k,X,0,{h:1,u:k==='igel'?-38-lv*6:0}),klein=()=>pick(['stumpf','pilze','fels']),bach=(X,b)=>add(b>100?'bach2.8':'bach1.9',X,0,{b}),steg=(X,b)=>add(b>200?'steg4':'steg3',X,-88,{b,pl:1}),rabe=X=>add('rabe',X,-112,{u:-60-lv*8});
+  // Jedes Muster steht ab nx und gibt seine Länge zurück; v = Tempo dort
+  const MU={
+    ein:(X,v)=>{hart(klein(),X);if(Math.random()<.6)bogen(X,5,90);return 0},
+    igel:(X,v)=>{hart('igel',X);if(Math.random()<.4)bogen(X,3,92);return 0},
+    zwei:(X,v)=>{hart(klein(),X);hart(pick(['igel','stumpf','pilze']),X+v*.94);bogen(X+v*.47,3,0);return v*.94},
+    drei:(X,v)=>{hart(klein(),X);hart('igel',X+v*.93);hart(klein(),X+v*1.86);bogen(X+v*.93,3,92);return v*1.86},
+    holz:(X,v)=>{hart('holz',X);bogen(X,5,104);return v*.05},
+    turm:(X,v)=>{hart('turm',X);bogen(X,5,150);return v*.3},
+    bach:(X,v)=>{bach(X,95);bogen(X,5,90);return v*.05},
+    breit:(X,v)=>{bach(X,140);bogen(X,5,100);return v*.12},
+    steg:(X,v)=>{const b=pick([160,220]),M=X+b/2;steg(M,b);for(let i=0;i<4;i++)T(X+b*(i+.5)/4,-122);hart(pick(['fels','pilze','igel']),M+rnd(-20,30));if(lv>2&&Math.random()<.5)hart(klein(),X+b+v*.72);else return b;return b+v*.72},
+    furt:(X,v)=>{bach(X+90,140);bach(X+90+v*.78,95);steg(X+90,160);for(let i=0;i<4;i++)T(X+40+i*34,-122);return 90+v*.85},
+    rabe:(X,v)=>{rabe(X);for(let i=0;i<5;i++)T(X-68+i*34,-26);if(lv>3||Math.random()<.5){hart(klein(),X+v*.7);return v*.7}return 0},
+    gold:(X,v)=>{add('gb',X,-205,{});return v*-.2}};
+  const LOS=Object.entries(L.m).flatMap(([k,n])=>Array(n).fill(k));
+  function neu(){while(nx<x+W+500&&nx<ZIEL-620){const v=Math.sqrt(V0*V0+2*VA*nx);let k=pick(LOS);if(k===letzt)k=pick(LOS);if(k==='gold'&&letzt==='gold')k='ein';letzt=k;
+    if(!hz&&nx>ZIEL*.55){hz=true;add('hz',nx,-150,{});nx+=v*.8}
+    nx+=MU[k](nx,v)+v*rnd(...L.ab)}}
+  const staub=(n,X,f)=>{if(!g.rm)for(let i=0;i<n;i++)ST.push({x:X+rnd(-14,14),y:-rnd(0,5),vx:rnd(-70,10),vy:-rnd(10,f?230:50),r:rnd(3,f?5:9),a:1,f})};
+  const spr=()=>{if(over||!B)return;if(jumps<2){vy=jumps?-640:-770;if(ground&&y>=0)staub(5,x+fx());jumps++;ground=false;buf=0}else buf=.13};
+  const hud=()=>g.hud(`<span aria-label="${lives} Herzen">${'❤️'.repeat(lives)}${'🤍'.repeat(3-lives)}</span><b>${pts}</b>`);hud();
+  const ruf=(s,X,Y)=>F.push({x:X-x,y:Y,s,a:1});
+  const ende=win=>{over=.01;if(win){pts+=lives*50;hud()}setTimeout(()=>g.end({score:pts,big:win?'🏡':'🍇',t:win?(lv<5?`Level ${lv} geschafft!`:'Alle 5 Level geschafft!'):'Gut gelaufen!',txt:`${win?'':`${Math.floor(x/ZIEL*100)} % der Strecke · `}${pts} Punkte${win?` · ${lives} ${lives===1?'Herz':'Herzen'} übrig`:''}`,win}),win?1500:1200)};
+  const autsch=(s,X)=>{lives--;inv=1.6;ruck=.3;hud();if(!lives){vy=-600;ende(false);return true}ruf(s,X,y-70)};
+  const b=buehne(g.el,{size:w=>{W=w/Z},down:spr,key:(k,d,r)=>{if([' ','ArrowUp','Enter'].includes(k)){if(d&&!r)spr();return true}},
+    step(dt){if(!B)return;F=F.filter(f=>(f.a-=dt*1.4)>0);F.forEach(f=>{f.y-=40*dt});ST=ST.filter(s=>(s.a-=dt*(s.f?1.7:2.4))>0);ST.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.f)s.vy+=700*dt;else s.r+=16*dt});ruck=Math.max(0,ruck-dt);
+      if(over){over+=dt;if(lives){x+=190*dt;ph+=190*dt/150;y=Math.min(0,y+500*dt)}else{vy+=GR*dt;y+=vy*dt}return}
+      t+=dt;const v=V0+VA*t;x+=v*dt;ph+=v*dt/150;inv=Math.max(0,inv-dt);buf-=dt;neu();const X=x+fx(),py=y,vor=ground;vy+=GR*dt;y+=vy*dt;ground=false;
+      for(const o of O)if(o.u)o.x=o.X0+o.u*(o.X0-X)/v; // läuft/fliegt entgegen und ist genau an seinem Platz, wenn der Fuchs kommt
+      if(vy>=0){for(const o of O)if(o.pl&&Math.abs(o.x-X)<o.b/2+10&&py<=o.y+1&&y>=o.y){y=o.y;ground=true}
+        if(y>=0){y=0;const w=inv?0:O.find(o=>o.b&&!o.pl&&Math.abs(o.x-X)<o.b/2-9);if(w){staub(16,X,1);if(autsch('Platsch!',X))return;vy=-640;jumps=1}else ground=true}
+        if(ground){if(!vor&&vy>300)staub(4,X);vy=0;jumps=0;if(buf>0)spr()}}
+      for(const o of O){if(o.b||o.x<x-60||o.x>X+90)continue;const dx=Math.abs(o.x-X);
+        if(o.ty==='b'||o.ty==='gb'||o.ty==='hz'){if(dx<36&&Math.abs(o.y-(y-28))<38){o.x=-1e9;if(o.ty==='hz'&&lives<3){lives++;ruf('+1 Herz',X,y-66)}else{const n=o.ty==='b'?10:50;pts+=n;ruf('+'+n,X,y-66)}hud()}}
+        else if(inv)continue;else if(o.ty==='rabe'){if(dx<32&&o.y>y-62&&o.y<y+10&&autsch('Kra!',X))return}
+        else if(dx<HB[o.ty][0]+14&&y>-HB[o.ty][1]+6&&autsch('Autsch!',X))return}
+      O=O.filter(o=>o.x+(o.b||0)>x-160);if(x>=ZIEL)ende(true)},
+    draw(c,w0,h0){if(!B){c.fillStyle='#17323c';c.fillRect(0,0,w0,h0);schrift(c,22);c.textAlign='center';c.fillStyle='#fff';c.fillText('Der Wald wird geladen …',w0/2,h0/2);return}
+      c.save();c.scale(Z,Z);const w=w0/Z,h=h0/Z,gy=Math.round(h*.75),wk=ruck&&!g.rm?Math.sin(ruck*70)*ruck*14:0;c.translate(0,wk);
+      const hw=Math.max(w,(gy+40)*900/1100),hh=hw*1100/900;c.drawImage(B.hi,(w-hw)*(.3+.5*Math.min(1,x/ZIEL)),-10,hw,hh);
+      // Ebenen wiederholen sich alle 800 (Ferne: 600) Punkte; sp = Tempo gegenüber dem Weg, u = Unterkante
+      const eb=(i,sp,u,bw)=>{const H=bw*i.height/i.width;for(let q=-((x*sp)%bw);q<w;q+=bw)c.drawImage(i,q,u-H,bw+.6,H)};
+      eb(B.fe,.07,gy-120,600);eb(B.mi,.2,gy-38,800);eb(B.na,.5,gy+4,800);
+      eb(B.bo,1,gy+300,800);if(h>gy+296){c.fillStyle='#1c120c';c.fillRect(0,gy+296,w,h-gy)}
+      const ti=c.createLinearGradient(0,gy+40,0,Math.min(h,gy+300));ti.addColorStop(0,'rgba(20,10,6,0)');ti.addColorStop(1,'rgba(20,10,6,.62)');c.fillStyle=ti;c.fillRect(0,gy+40,w,h);
+      c.translate(0,gy);
+      const teil=(n,q,Y=0)=>{const[a,X,ob,all]=LA[n],i=all?B.d:B.te;c.drawImage(i,a[0],a[1],a[2],a[3],q+X*50,Y-ob*50,a[2]/2,a[3]/2)};
+      for(const o of O)if(o.b&&!o.pl)teil(o.ty,o.x-x);
+      if(ZIEL-x<w+400)teil('bau',ZIEL-x+fx()+215);
+      for(const o of O)if(o.pl)teil(o.ty,o.x-x);
+      const sw=g.rm?0:1;
+      for(const o of O){const q=o.x-x;if(o.b||q<-160||q>w+160)continue;
+        if(o.ty==='b')teil('traube',q,o.y+sw*Math.sin(t*4+o.X0)*3);else if(o.ty==='gb'||o.ty==='hz'){const s=c.createRadialGradient(q,o.y,4,q,o.y,40);s.addColorStop(0,o.ty==='gb'?'rgba(255,226,120,.75)':'rgba(255,170,170,.7)');s.addColorStop(1,'rgba(255,226,120,0)');c.fillStyle=s;c.fillRect(q-40,o.y-40,80,80);teil(o.ty==='gb'?'stern':'herz',q,o.y+sw*Math.sin(t*4)*4)}
+        else if(o.ty==='rabe'){teil('rabe'+[0,1,2,3][Math.floor(t*9+o.X0)%4],q,o.y);c.globalAlpha=.22;oval(c,q+16,-4,20,4,'#0a0c18');c.globalAlpha=1}
+        else teil(o.ty==='igel'?'igel'+Math.floor(t*7)%2:o.ty,q)}
+      for(const s of ST){c.globalAlpha=s.a*(s.f?.85:.35);kreis(c,s.x-x,s.y,s.r,s.f?'#d5eef5':L.w==='winter'?'#fff':'#cdb08a')}c.globalAlpha=1;
+      // Fuchs: 12 Laufbilder, 3 Sprungbilder; der Schatten bleibt am Boden
+      const imB=over&&lives&&x-ZIEL>150;
+      if(!imB){const luft=!ground&&!over,i=luft?(vy<-260?12:vy<240?13:14):Math.floor(((ph%1)+1)%1*12),fw=B.fu.width/5,fh=B.fu.height/3,bw=170*FS,bh=115*FS,X0=-97.5*FS-12,Y0=-97.5*FS;
+        let bod=0;for(const o of O)if(o.pl&&Math.abs(o.x-x-fx())<o.b/2+6&&y<=o.y+2)bod=o.y;const hoch=bod-y,k=Math.max(.35,1-hoch/330);
+        if(lives){c.save();c.translate(fx()+hoch*.12,bod);c.scale(k,k);c.globalAlpha=.95*k*k;const a=B.s.width/5,e=B.s.height/3;c.drawImage(B.s,i%5*a,Math.floor(i/5)*e,a,e,X0,Y0,bw*1.25,bh);c.restore()}
+        c.save();c.translate(fx(),y);if(over&&!lives)c.rotate(over*3);if(inv&&!over)c.globalAlpha=Math.floor(inv*9)%2?1:.45;
+        if(over&&lives)c.globalAlpha=cl((150-(x-ZIEL))/30,0,1);
+        c.drawImage(B.fu,i%5*fw,Math.floor(i/5)*fh,fw,fh,X0,Y0,bw,bh);c.restore()}
+      schrift(c,23);c.textAlign='center';c.lineJoin='round';for(const f of F){c.globalAlpha=Math.min(1,f.a*1.5);c.lineWidth=5;c.strokeStyle='#fff';c.strokeText(f.s,f.x,f.y);c.fillStyle='#a8322d';c.fillText(f.s,f.x,f.y)}c.globalAlpha=1;
+      // Wetter
+      if(!g.rm){const m=(n,f)=>{for(let i=0;i<n;i++)f(i,(i*97.3)%1000/1000,(i*61.7)%1000/1000)},um=(a,b)=>((a%b)+b)%b,uh=performance.now()/1000;
+        if(L.w==='winter')m(46,(i,p,q)=>{c.globalAlpha=.55+.4*q;kreis(c,um(p*w*3+Math.sin(uh+i)*14-x*(.3+q*.5),w+20)-10,um(q*h+uh*(40+p*45),h)-gy,1.2+q*2.2,'#fff')});
+        else if(L.w==='herbst')m(12,(i,p,q)=>{c.save();c.translate(um(p*w*3+Math.sin(uh*1.3+i)*26-x*(.4+q*.4),w+20)-10,um(q*h+uh*(36+p*26),gy)-gy);c.rotate(uh*(1+p)+i);c.globalAlpha=.9;oval(c,0,0,5.5,2.2+2*Math.abs(Math.sin(uh*2+i)),['#c8501c','#d98a24','#a8321c'][i%3]);c.restore()});
+        else if(L.w==='nacht')m(14,(i,p,q)=>{const X=um(p*w*3-x*(.5+q*.3)+Math.sin(uh*.8+i)*20,w+20)-10,Y=-30-q*190+Math.sin(uh*1.1+i*2)*14;c.globalAlpha=.25+.75*Math.max(0,Math.sin(uh*2.2+i*1.7));kreis(c,X,Y,7,'rgba(210,255,120,.18)');kreis(c,X,Y,1.9,'#eaff9a')});
+        c.globalAlpha=1}
+      c.restore();const p=Math.min(1,x/ZIEL);
+      c.fillStyle='rgba(10,20,30,.35)';box(c,20,16,w0-40,10,5);c.fill();c.fillStyle='#f08a3c';box(c,20,16,Math.max(10,(w0-40)*p),10,5);c.fill();em(c,'🏡',w0-20,20,24);em(c,'🦊',20+(w0-40)*p,20,24);
+      if(t<3){c.textAlign='center';c.lineJoin='round';const z=(s,n,Y)=>{schrift(c,n);c.lineWidth=6;c.strokeStyle='rgba(12,28,38,.75)';c.strokeText(s,w0/2,Y);c.fillStyle='#fff';c.fillText(s,w0/2,Y)};z(`Level ${lv}: ${L.n}`,28,h0*.2);if(lv<2){z('Tippen = springen',20,h0*.2+34);z('2× tippen = höher springen',20,h0*.2+62)}else if(lv===3)z('Raben fliegen tief: unten bleiben!',20,h0*.2+34)}}});
+  if(g.test)g.test({get s(){return{x,y,vy,t,O,jumps,ground,lives,over,pts,ZIEL,v:V0+VA*t,X:x+fx(),bereit:!!B}},spr,inv:()=>{inv=1e9}});
   return b}
 
 // ---------- 2. Stapel-Fuchs (Reihen füllen) ----------
@@ -212,7 +263,7 @@ function kart(g){
       if(cd>.6){gr(String(Math.ceil(cd-.6)),92);schrift(c,18);c.fillStyle='#1f5560';c.fillText('Links oder rechts halten = lenken',w/2,h*.36)}else if(cd>0)gr('Los!',70);else if(mt>0)gr(msg,48)}})}
 
 window.SPIELE=[
-  {id:'lauf',name:'Fuchs-Lauf',ic:'🦊',c:'red',txt:'Springen, sammeln, ins Ziel',how:'Der Fuchs rennt von allein. <b>Tippen</b> = springen, <b>noch einmal tippen</b> = höher springen. Sammle Trauben und bring den Fuchs nach Hause. Du hast 3 Herzen.',unit:'Punkte',run:lauf},
+  {id:'lauf',name:'Fuchs-Lauf',ic:'🦊',c:'red',txt:'5 Level – schaffst du alle?',how:'Der Fuchs rennt von allein. <b>Tippen</b> = springen, <b>noch einmal tippen</b> = höher springen. Spring über Hindernisse und Bäche, sammle Trauben und bring den Fuchs nach Hause. Du hast 3 Herzen. Jedes geschaffte Level öffnet das nächste.',unit:'Punkte',stufen:1,lv:LV.slice(1).map((l,i)=>[i+1,'Level '+(i+1),l.n]),run:lauf},
   {id:'kart',name:'Fuchs-Kart',ic:'🏎️',c:'teal',txt:'3 Runden gegen 5 Tiere',how:'Du gibst automatisch Gas. <b>Links oder rechts halten</b> = lenken. ⚡ gibt Turbo, 🍇 macht dich schneller. Weich den Pfützen aus und bleib auf der Straße.',low:1,run:kart},
   {id:'stapel',name:'Stapel-Fuchs',ic:'🧱',c:'gold',txt:'Reihen füllen, 3 Minuten',how:'Schieb und dreh die Steine. <b>Volle Reihen</b> verschwinden – mehrere auf einmal geben viel mehr Punkte. Du hast 3 Minuten. Es geht mit den Knöpfen oder mit dem Finger: wischen = schieben, tippen = drehen, schnell nach unten = fallen lassen.',unit:'Punkte',run:stapel},
   {id:'puzzle',name:'Bilder-Puzzle',ic:'🧩',c:'red',txt:'Bild wieder zusammensetzen',how:'<b>Tippe zwei Teile an</b>, dann tauschen sie den Platz. Teile ohne Rand sitzen schon richtig. Du hast so viel Zeit, wie du willst.',low:1,lv:[[3,'Leicht','9 Teile'],[4,'Mittel','16 Teile'],[5,'Schwer','25 Teile']],run:puzzle}];

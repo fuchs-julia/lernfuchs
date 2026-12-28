@@ -556,7 +556,7 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 #gOv h2{font-size:30px;margin:6px 0 4px;color:var(--red)}#gOv p{margin:0 0 16px;font-weight:700;color:var(--mute)}#gOv .rek{display:inline-block;background:color-mix(in srgb,var(--ochre) 28%,transparent);color:inherit;border-radius:99px;padding:5px 14px;font-weight:900;margin-bottom:16px}
 </style>
 <div id="play" class="hide" role="dialog" aria-label="Spiel"><div class="gtop"><button class="gx" id="gQuit" aria-label="Pause">❚❚</button><div id="gHud"></div></div><div id="gEl"></div><div id="gOv" class="hide"></div></div>
-<script src="spiele.js?v=1"></script>
+<script src="spiele.js?v=2"></script>
 <script>
 {
 // ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
@@ -1634,12 +1634,14 @@ const fxCard=()=>`<button class="spk" data-act="spiel"><span aria-hidden="true">
 const SP=window.SPIELE||[],spHi=(g,lv)=>{const v=fxS().hi[g.id+(lv||'')];return v===undefined?'':g.low?SPIELZEIT(v):v+' '+g.unit};
 function spielPage(){view('spiel');const n=fxS().n,ok=n>=FXR;
   $('spBody').innerHTML=`<div class="fxh"><h2>🦊 ${fxW(n)}</h2><p>${fxRun()}</p><div class="fxd" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<n?'':'no'}">🦊</i>`).join('')}</div></div>
-  ${SP.map(g=>{const hi=g.lv?g.lv.map(([l,nm])=>spHi(g,l)&&`${nm} ${spHi(g,l)}`).filter(Boolean).join(' · '):spHi(g);
+  ${SP.map(g=>{const hi=g.stufen?g.lv.map(([l])=>spHi(g,l)&&`L${l}: ${fxS().hi[g.id+l]}`).filter(Boolean).join(' · '):g.lv?g.lv.map(([l,nm])=>spHi(g,l)&&`${nm} ${spHi(g,l)}`).filter(Boolean).join(' · '):spHi(g);
     return`<button class="tile ${g.c}${ok?'':' lock'}" data-sp="${g.id}"><span class="bg" aria-hidden="true">${g.ic}</span><h2>${g.name}</h2><p>${g.txt}</p><div class="tfoot"><span>${hi?'🏅 '+hi:'Noch kein Rekord'}</span><span class="tpill">${ok?'Spielen':'🔒'} · ${FXR} 🦊</span></div></button>`}).join('')}
   <h2 class="hh">So bekommst du Füchse</h2><ul class="fxr"><li><span>Übung geschafft, pro Stern</span><b>1 🦊</b></li><li><span>Alles für heute geschafft</span><b>+${FXB} 🦊</b></li><li><span>Alte Übung wiederholt</span><b>1 🦊</b></li><li><span>Beim Wiederholen neue Sterne geholt, pro Stern</span><b>1 🦊</b></li><li><span>Vokabeln oder Buchaufgabe abgehakt</span><b>1 🦊</b></li></ul>`}
+// Freigeschaltete Stufe je Spiel: S.fx.st={spiel:höchste offene Stufe}
+const spAuf=g=>g.stufen?Math.min(g.lv.length,(fxS().st||{})[g.id]||1):99;
 let spLv=0;
-$('spBody').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const g=SP.find(x=>x.id===b.dataset.sp),ok=fxS().n>=FXR;spLv=g.lv?g.lv[0][0]:0;
-  openSheet(`<h2>${g.ic} ${g.name}</h2><p>${g.how}</p>${g.lv&&ok?`<div class="lvs">${g.lv.map(([l,nm,t],i)=>`<button data-lv="${l}" class="${i?'':'on'}" aria-pressed="${!i}">${nm}<small>${t}</small></button>`).join('')}</div>`:''}${ok?`<button class="btn go" data-play="${g.id}">Spielen · ${FXR} 🦊</button>`:`<p><b>${fxRun()}</b> Mach eine Übung, dann geht es los!</p>`}`)});
+$('spBody').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const g=SP.find(x=>x.id===b.dataset.sp),ok=fxS().n>=FXR;const auf=spAuf(g),an=g.stufen?auf:g.lv?g.lv[0][0]:0;spLv=an;
+  openSheet(`<h2>${g.ic} ${g.name}</h2><p>${g.how}</p>${g.lv&&ok?`<div class="lvs">${g.lv.map(([l,nm,t])=>`<button data-lv="${l}" class="${l===an?'on':''}" aria-pressed="${l===an}"${g.stufen&&l>auf?' disabled':''}>${g.stufen&&l>auf?'🔒 ':''}${nm}<small>${t}</small></button>`).join('')}</div>`:''}${ok?`<button class="btn go" data-play="${g.id}">Spielen · ${FXR} 🦊</button>`:`<p><b>${fxRun()}</b> Mach eine Übung, dann geht es los!</p>`}`)});
 sheet.addEventListener('click',e=>{const l=e.target.closest('[data-lv]');if(l){spLv=+l.dataset.lv;panel.querySelectorAll('[data-lv]').forEach(x=>{x.classList.toggle('on',x===l);x.setAttribute('aria-pressed',x===l)});return}
   const b=e.target.closest('[data-play]');if(b){sheet.classList.add('hide');spStart(b.dataset.play,spLv)}});
 let spG=null; // laufendes Spiel {run,fertig}
@@ -1648,11 +1650,11 @@ function spStop(){if(spG){spG.weg=true;spG.run.stop();spG=null}$('gEl').innerHTM
 function spZu(){spStop();$('play').classList.add('hide');document.body.style.overflow='';goBack()}
 function spStart(id,lv){const g=SP.find(x=>x.id===id),f=fxS();if(!g||f.n<FXR)return;f.n-=FXR;save();spStop();
   $('play').classList.remove('hide');document.body.style.overflow='hidden';$('gHud').innerHTML='';$('gQuit').classList.remove('hide');const me=spG={fertig:false};
-  me.run=g.run({el:$('gEl'),rm:matchMedia('(prefers-reduced-motion: reduce)').matches,hud:h=>{if(!me.weg)$('gHud').innerHTML=h},
-    end:r=>{if(me.weg||me.fertig)return;me.fertig=true;me.run.pause();$('gQuit').classList.add('hide');const k=g.id+(lv||''),alt=f.hi[k],neu=r.score>0&&(alt===undefined||(g.low?r.score<alt:r.score>alt));if(neu){f.hi[k]=r.score;save()}
+  me.run=g.run({el:$('gEl'),test:window.SPIELTEST,fehler:()=>{if(me.weg||me.fertig)return;me.fertig=true;me.run.pause();f.n+=FXR;save();$('gQuit').classList.add('hide');spOv(`<div class="big">📡</div><h2>Kein Internet</h2><p>Die Bilder konnten nicht geladen werden. Du hast deine ${FXR} Füchse zurückbekommen.</p><button class="btn go" data-g="zu">Okay</button>`)},rm:matchMedia('(prefers-reduced-motion: reduce)').matches,hud:h=>{if(!me.weg)$('gHud').innerHTML=h},
+    end:r=>{if(me.weg||me.fertig)return;me.fertig=true;me.run.pause();$('gQuit').classList.add('hide');const k=g.id+(lv||''),alt=f.hi[k],neu=r.score>0&&(alt===undefined||(g.low?r.score<alt:r.score>alt));if(neu)f.hi[k]=r.score;const wl=g.stufen&&r.win&&lv<g.lv.length?g.lv[lv]:null,frei=wl&&spAuf(g)<wl[0];if(frei)(f.st=f.st||{})[g.id]=wl[0];if(neu||frei)save();
       spOv(`<div class="big">${r.big}</div><h2>${r.t}</h2><p>${r.txt}</p>${neu?`<div class="rek">🏅 ${alt===undefined?'Dein erster Rekord!':'Neuer Rekord!'}</div>`:alt!==undefined?`<div class="rek">Rekord: ${spHi(g,lv)}</div>`:''}
-        ${f.n>=FXR?`<button class="btn go" data-g="neu">Nochmal · ${FXR} 🦊</button><div class="gap"></div><button class="btn soft" data-g="zu">Fertig</button>`:'<button class="btn go" data-g="zu">Fertig</button>'}<p style="margin:14px 0 0">Du hast noch ${fxW(f.n)}.</p>`);if(r.win||neu&&alt!==undefined)confetti()}},lv);
-  $('gOv').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const a=b.dataset.g;if(a==='neu')spStart(id,lv);else if(a==='zu')spZu();else{$('gOv').classList.add('hide');if(spG)spG.run.resume()}}}
+        ${frei?`<p><b>🔓 ${wl[1]} ist offen: ${wl[2]}</b></p>`:''}${wl&&f.n>=FXR?`<button class="btn go" data-g="next">Weiter: ${wl[1]} · ${FXR} 🦊</button><div class="gap"></div>`:''}${f.n>=FXR?`<button class="btn ${wl?'soft':'go'}" data-g="neu">Nochmal · ${FXR} 🦊</button><div class="gap"></div><button class="btn soft" data-g="zu">Fertig</button>`:'<button class="btn go" data-g="zu">Fertig</button>'}<p style="margin:14px 0 0">Du hast noch ${fxW(f.n)}.</p>`);if(r.win||neu&&alt!==undefined)confetti()}},lv);
+  $('gOv').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const a=b.dataset.g;if(a==='neu')spStart(id,lv);else if(a==='next')spStart(id,lv+1);else if(a==='zu')spZu();else{$('gOv').classList.add('hide');if(spG)spG.run.resume()}}}
 function spPause(){if(!spG||spG.fertig||!$('gOv').classList.contains('hide'))return;spG.run.pause();spOv(`<div class="big">⏸️</div><h2>Pause</h2><p>Wenn du aufhörst, sind die ${FXR} Füchse für diese Runde weg.</p><button class="btn go" data-g="weiter">Weiter spielen</button><div class="gap"></div><button class="btn soft" data-g="zu">Aufhören</button>`)}
 $('gQuit').onclick=spPause;document.addEventListener('visibilitychange',()=>{if(document.hidden)spPause()});
 
