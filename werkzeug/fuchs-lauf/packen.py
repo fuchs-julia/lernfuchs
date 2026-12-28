@@ -1,10 +1,13 @@
 # Macht aus den gerenderten Bildern die WebP-Dateien fürs Spiel und gibt die Positionen (Konstante LA in spiele.js) aus.
 import sys,os,json,numpy as np
-from PIL import Image,ImageFilter
+from PIL import Image
 from scipy.ndimage import gaussian_filter
 I,O=sys.argv[1:3]; os.makedirs(O,exist_ok=True); WE=sys.argv[3].split(',') if len(sys.argv)>3 else ['sommer','herbst','abend','winter','nacht']
 def lade(n,rest=12):
-    a=np.asarray(Image.open(f'{I}/{n}.png').convert('RGBA')).astype(np.float32); a[...,3]=np.clip((a[...,3]-rest)*255/(255-rest),0,255); return a
+    a=np.asarray(Image.open(f'{I}/{n}.png').convert('RGBA')).astype(np.float32); a[...,3]=np.clip((a[...,3]-rest)*255/(255-rest),0,255)
+    if n.startswith('nacht'): a[...,:3]=255*(a[...,:3]/255)**.72*1.12       # Nacht aufhellen, damit man Hindernisse gut sieht
+    if n.startswith('abend'): g=a[...,:3].mean(-1,keepdims=True); a[...,:3]=g+(a[...,:3]-g)*.74
+    return a
 def bild(a): return Image.fromarray(np.clip(a,0,255).astype(np.uint8),'RGBA')
 def sp(i,n,q=82): i.save(f'{O}/{n}.webp',quality=q,method=6,alpha_quality=88); print(n,i.size,os.path.getsize(f'{O}/{n}.webp')//1024,'KB')
 def bogen(L,breit):
@@ -30,7 +33,7 @@ def himmel(w):
     a,b,c,hl,sch,me,(sx,sy,sg,sf)=HI[w]; W,H=900,1100; rs=np.random.default_rng(len(w)*7); y=np.linspace(0,1,H)[:,None,None]; a,b,c=[np.array(q,np.float32) for q in(a,b,c)]
     z=np.where(y<.5,a+(b-a)*y*2,b+(c-b)*(y*2-1))*np.ones((1,W,1)); X,Y=np.meshgrid(np.arange(W)/W,np.arange(H)/W); r=np.hypot(X-sx,Y-sy*H/W)
     if w=='nacht':
-        n=420; px,py=rs.integers(2,W-2,n),(rs.random(n)**1.4*H*.7).astype(int); st=np.zeros((H,W),np.float32); st[py,px]=rs.random(n)**3*900+90; st=np.asarray(Image.fromarray(st).filter(ImageFilter.GaussianBlur(.8))); z+=st[...,None]*np.array([.9,.95,1])
+        n=420; px,py=rs.integers(2,W-2,n),(rs.random(n)**1.4*H*.7).astype(int); st=np.zeros((H,W),np.float32); st[py,px]=rs.random(n)**3*900+90; st=gaussian_filter(st,.8); z+=st[...,None]*np.array([.9,.95,1])
     f=np.array(sf,np.float32); z+=(f-z)*(np.exp(-r/.05)*.55+np.exp(-r/.22)*.38)[...,None]*(1 if w!='nacht' else .55)
     sb=np.clip((sg-r)*W/1.6,0,1)[...,None]
     if w=='nacht': m=rauschen(W,H,rs,60,60,4); f=f*(1-.55*np.clip((m-.46)*5,0,1)[...,None]*.6)
@@ -38,7 +41,7 @@ def himmel(w):
     n=rauschen(W,H,rs,420,130,7); n2=np.roll(n,(-16,14),(0,1)); d=np.clip((n-me)*7,0,1); d=d*d*(3-2*d)*np.clip(1.25-Y*W/H*1.2,.15,1); li=np.clip(.62+(n-n2)*9,0,1)[...,None]; wo=np.array(sch,np.float32)*(1-li)+np.array(hl,np.float32)*li
     z=z*(1-d[...,None]*.88)+wo*d[...,None]*.88; z+=rs.normal(0,1.1,z.shape); Image.fromarray(np.clip(z,0,255).astype(np.uint8)).save(f'{O}/{w}_himmel.webp',quality=80,method=6)
 # linke und obere Kante jedes Bildes in Einheiten (wie in wald.py)
-KA=dict(stumpf=(-.95,.95),pilze=(-.85,.95),fels=(-1.05,1.0),turm=(-1.05,2.35),holz=(-1.05,1.15),igel0=(-.75,.75),igel1=(-.75,.75),bau=(-2.4,2.5),steg3=(-1.9,.34),steg4=(-2.5,.34),traube=(-.3,.32),stern=(-.42,.42),herz=(-.36,.4),**{f'rabe{i}':(-.8,.9) for i in range(4)},**{'bach1.9':(-1.95,1.0),'bach2.8':(-2.4,1.0)})
+KA=dict(stumpf=(-.95,.95),pilze=(-.85,.95),fels=(-1.05,1.0),turm=(-1.05,2.35),holz=(-1.05,1.15),igel0=(-.75,.75),igel1=(-.75,.75),bau=(-2.4,2.5),steg3=(-1.9,2.1),steg4=(-2.5,2.1),traube=(-.3,.32),stern=(-.42,.42),herz=(-.36,.4),**{f'rabe{i}':(-.8,.9) for i in range(4)},**{'bach1.9':(-1.95,1.0),'bach2.8':(-2.4,1.0)})
 LA={}
 # ---- Fuchs ----
 if len(sys.argv)<=3 or 'fuchs' in WE:

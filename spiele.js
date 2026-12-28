@@ -34,12 +34,12 @@ function buehne(host,o){
 // Bilder: in Blender modelliert, Licht und Schatten fertig eingerechnet (werkzeug/fuchs-lauf), liegen in bilder/fuchs-lauf.
 // LV: Welt, Tempo am Anfang und Ende, Dauer in Sekunden, Abstand nach einem Muster (in Sekunden Laufzeit), Muster mit Häufigkeit.
 const LV=[0,
-  {w:'sommer',n:'Sommerwald',v:[255,365],T:50,ab:[1,1.35],m:{ein:4,igel:2,steg:3,bach:3,gold:1,zwei:1},ton:null},
-  {w:'herbst',n:'Herbstwald',v:[280,400],T:55,ab:[.95,1.25],m:{ein:3,igel:2,steg:3,bach:3,holz:2,zwei:3,gold:1},ton:'#ffe9cf'},
-  {w:'abend',n:'Abendwald',v:[305,430],T:55,ab:[.95,1.2],m:{ein:2,igel:2,steg:2,bach:3,holz:2,zwei:3,rabe:3,furt:2,gold:1},ton:'#ffcfae'},
-  {w:'winter',n:'Winterwald',v:[325,455],T:60,ab:[.92,1.15],m:{ein:1,igel:2,steg:2,bach:2,breit:2,holz:2,zwei:3,drei:2,rabe:3,furt:2,turm:2,gold:1},ton:'#eef4ff'},
-  {w:'nacht',n:'Mondnacht',v:[345,485],T:60,ab:[.9,1.1],m:{igel:2,steg:2,breit:3,holz:2,zwei:2,drei:3,rabe:3,furt:3,turm:3,gold:1},ton:'#8d9ce0'}];
-const LA={"rabe0":[[0,0,170,170],-0.8,0.9,1],"rabe1":[[172,0,170,170],-0.8,0.9,1],"rabe2":[[344,0,170,170],-0.8,0.9,1],"rabe3":[[516,0,170,170],-0.8,0.9,1],"traube":[[0,172,64,88],-0.3,0.32,1],"stern":[[66,172,84,84],-0.42,0.42,1],"herz":[[152,172,72,76],-0.36,0.4,1],"bach1.9":[[0,0,390,700],-1.95,1.0],"bach2.8":[[392,0,480,700],-2.4,1.0],"bau":[[874,0,500,285],-2.4,2.5],"turm":[[0,702,250,270],-1.05,2.35],"holz":[[252,702,240,155],-1.05,1.15],"fels":[[494,702,235,135],-1.05,1.0],"stumpf":[[731,702,220,130],-0.95,0.95],"pilze":[[953,702,200,130],-0.85,0.95],"igel0":[[1155,702,160,100],-0.75,0.75],"igel1":[[1317,702,160,100],-0.75,0.75],"steg3":[[0,974,340,70],-1.9,0.34],"steg4":[[342,974,460,70],-2.5,0.34]};
+  {w:'sommer',n:'Sommerwald',v:[270,390],T:50,ab:[.98,1.3],m:{ein:4,igel:2,steg:3,bach:3,gold:1,zwei:1},ton:null},
+  {w:'herbst',n:'Herbstwald',v:[295,425],T:55,ab:[.94,1.22],m:{ein:3,igel:2,steg:3,bach:3,holz:2,zwei:3,gold:1},ton:'#ffe9cf'},
+  {w:'abend',n:'Abendwald',v:[315,455],T:55,ab:[.92,1.18],m:{ein:2,igel:2,steg:2,bach:3,holz:2,zwei:3,rabe:3,furt:2,gold:1},ton:'#ffcfae'},
+  {w:'winter',n:'Winterwald',v:[335,485],T:60,ab:[.9,1.12],m:{ein:1,igel:2,steg:2,bach:2,breit:2,holz:2,zwei:3,drei:2,rabe:3,furt:2,turm:2,gold:1},ton:'#eef4ff'},
+  {w:'nacht',n:'Mondnacht',v:[355,520],T:60,ab:[.87,1.07],m:{igel:2,steg:2,breit:3,holz:2,zwei:2,drei:3,rabe:3,furt:3,turm:3,gold:1},ton:'#8d9ce0'}];
+const LA={"rabe0":[[0,0,170,170],-0.8,0.9,1],"rabe1":[[172,0,170,170],-0.8,0.9,1],"rabe2":[[344,0,170,170],-0.8,0.9,1],"rabe3":[[516,0,170,170],-0.8,0.9,1],"traube":[[0,172,64,88],-0.3,0.32,1],"stern":[[66,172,84,84],-0.42,0.42,1],"herz":[[152,172,72,76],-0.36,0.4,1],"bach1.9":[[0,0,390,700],-1.95,1.0],"bach2.8":[[392,0,480,700],-2.4,1.0],"bau":[[874,0,500,285],-2.4,2.5],"turm":[[0,702,250,270],-1.05,2.35],"steg3":[[252,702,490,245],-1.9,2.1],"steg4":[[744,702,610,245],-2.5,2.1],"holz":[[0,974,240,155],-1.05,1.15],"fels":[[242,974,235,135],-1.05,1.0],"stumpf":[[479,974,220,130],-0.95,0.95],"pilze":[[701,974,200,130],-0.85,0.95],"igel0":[[903,974,160,100],-0.75,0.75],"igel1":[[1065,974,160,100],-0.75,0.75]};
 // Trefferflächen: [halbe Breite, Höhe]
 const HB={stumpf:[17,29],pilze:[19,31],fels:[29,35],holz:[38,46],turm:[25,96],igel:[17,22]};
 const LBILD={},bild=n=>LBILD[n]||(LBILD[n]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(i));i.onerror=()=>{delete LBILD[n];no(new Error(n))};i.src=`bilder/fuchs-lauf/${n}.webp?v=1`}));
@@ -56,18 +56,18 @@ function lauf(g,lv){
   const add=(ty,X,Y,o)=>{const e={ty,x:X,X0:X,y:Y||0,...o};O.push(e);return e},T=(X,Y)=>add('b',X,Y),bogen=(X,n,hh)=>{for(let i=0;i<n;i++){const u=n>1?i/(n-1):.5;T(X+(u-.5)*n*32,-38-Math.sin(u*Math.PI)*hh)}};
   const hart=(k,X)=>add(k,X,0,{h:1,u:k==='igel'?-38-lv*6:0}),klein=()=>pick(['stumpf','pilze','fels']),bach=(X,b)=>add(b>100?'bach2.8':'bach1.9',X,0,{b}),steg=(X,b)=>add(b>200?'steg4':'steg3',X,-88,{b,pl:1}),rabe=X=>add('rabe',X,-112,{u:-60-lv*8});
   // Jedes Muster steht ab nx und gibt seine Länge zurück; v = Tempo dort
-  const MU={
+  const E=1.04-lv*.025,MU={
     ein:(X,v)=>{hart(klein(),X);if(Math.random()<.6)bogen(X,5,90);return 0},
     igel:(X,v)=>{hart('igel',X);if(Math.random()<.4)bogen(X,3,92);return 0},
-    zwei:(X,v)=>{hart(klein(),X);hart(pick(['igel','stumpf','pilze']),X+v*.94);bogen(X+v*.47,3,0);return v*.94},
-    drei:(X,v)=>{hart(klein(),X);hart('igel',X+v*.93);hart(klein(),X+v*1.86);bogen(X+v*.93,3,92);return v*1.86},
+    zwei:(X,v)=>{hart(klein(),X);hart(pick(['igel','stumpf','pilze']),X+v*E);bogen(X+v*E/2,3,0);return v*E},
+    drei:(X,v)=>{hart(klein(),X);hart('igel',X+v*E);hart(klein(),X+v*E*2);bogen(X+v*E,3,92);return v*E*2},
     holz:(X,v)=>{hart('holz',X);bogen(X,5,104);return v*.05},
     turm:(X,v)=>{hart('turm',X);bogen(X,5,150);return v*.3},
     bach:(X,v)=>{bach(X,95);bogen(X,5,90);return v*.05},
     breit:(X,v)=>{bach(X,140);bogen(X,5,100);return v*.12},
-    steg:(X,v)=>{const b=pick([160,220]),M=X+b/2;steg(M,b);for(let i=0;i<4;i++)T(X+b*(i+.5)/4,-122);hart(pick(['fels','pilze','igel']),M+rnd(-20,30));if(lv>2&&Math.random()<.5)hart(klein(),X+b+v*.72);else return b;return b+v*.72},
-    furt:(X,v)=>{bach(X+90,140);bach(X+90+v*.78,95);steg(X+90,160);for(let i=0;i<4;i++)T(X+40+i*34,-122);return 90+v*.85},
-    rabe:(X,v)=>{rabe(X);for(let i=0;i<5;i++)T(X-68+i*34,-26);if(lv>3||Math.random()<.5){hart(klein(),X+v*.7);return v*.7}return 0},
+    steg:(X,v)=>{const b=pick([160,220]),M=X+b/2;steg(M,b);for(let i=0;i<4;i++)T(X+b*(i+.5)/4,-122);hart(pick(['fels','pilze','igel']),M+rnd(-20,30));if(lv>2&&Math.random()<.5)hart(klein(),X+b+v*(1.02-lv*.03));else return b;return b+v*(1.02-lv*.03)},
+    furt:(X,v)=>{bach(X+90,140);bach(X+150+v*.8,95);steg(X+90,220);for(let i=0;i<4;i++)T(X+15+i*50,-122);return 150+v*.85},
+    rabe:(X,v)=>{rabe(X);for(let i=0;i<5;i++)T(X-68+i*34,-26);if(lv>3||Math.random()<.5){hart(klein(),X+v*(.98-lv*.03));return v*(.98-lv*.03)}return 0},
     gold:(X,v)=>{add('gb',X,-205,{});return v*-.2}};
   const LOS=Object.entries(L.m).flatMap(([k,n])=>Array(n).fill(k));
   function neu(){while(nx<x+W+500&&nx<ZIEL-620){const v=Math.sqrt(V0*V0+2*VA*nx);let k=pick(LOS);if(k===letzt)k=pick(LOS);if(k==='gold'&&letzt==='gold')k='ein';letzt=k;
@@ -90,7 +90,7 @@ function lauf(g,lv){
       for(const o of O){if(o.b||o.x<x-60||o.x>X+90)continue;const dx=Math.abs(o.x-X);
         if(o.ty==='b'||o.ty==='gb'||o.ty==='hz'){if(dx<36&&Math.abs(o.y-(y-28))<38){o.x=-1e9;if(o.ty==='hz'&&lives<3){lives++;ruf('+1 Herz',X,y-66)}else{const n=o.ty==='b'?10:50;pts+=n;ruf('+'+n,X,y-66)}hud()}}
         else if(inv)continue;else if(o.ty==='rabe'){if(dx<32&&o.y>y-62&&o.y<y+10&&autsch('Kra!',X))return}
-        else if(dx<HB[o.ty][0]+14&&y>-HB[o.ty][1]+6&&autsch('Autsch!',X))return}
+        else if(dx<HB[o.ty][0]+13&&y>-HB[o.ty][1]+6&&autsch('Autsch!',X))return}
       O=O.filter(o=>o.x+(o.b||0)>x-160);if(x>=ZIEL)ende(true)},
     draw(c,w0,h0){if(!B){c.fillStyle='#17323c';c.fillRect(0,0,w0,h0);schrift(c,22);c.textAlign='center';c.fillStyle='#fff';c.fillText('Der Wald wird geladen …',w0/2,h0/2);return}
       c.save();c.scale(Z,Z);const w=w0/Z,h=h0/Z,gy=Math.round(h*.75),wk=ruck&&!g.rm?Math.sin(ruck*70)*ruck*14:0;c.translate(0,wk);
@@ -108,7 +108,7 @@ function lauf(g,lv){
       const sw=g.rm?0:1;
       for(const o of O){const q=o.x-x;if(o.b||q<-160||q>w+160)continue;
         if(o.ty==='b')teil('traube',q,o.y+sw*Math.sin(t*4+o.X0)*3);else if(o.ty==='gb'||o.ty==='hz'){const s=c.createRadialGradient(q,o.y,4,q,o.y,40);s.addColorStop(0,o.ty==='gb'?'rgba(255,226,120,.75)':'rgba(255,170,170,.7)');s.addColorStop(1,'rgba(255,226,120,0)');c.fillStyle=s;c.fillRect(q-40,o.y-40,80,80);teil(o.ty==='gb'?'stern':'herz',q,o.y+sw*Math.sin(t*4)*4)}
-        else if(o.ty==='rabe'){teil('rabe'+[0,1,2,3][Math.floor(t*9+o.X0)%4],q,o.y);c.globalAlpha=.22;oval(c,q+16,-4,20,4,'#0a0c18');c.globalAlpha=1}
+        else if(o.ty==='rabe'){const s=c.createRadialGradient(q,o.y,6,q,o.y,46);s.addColorStop(0,'rgba(255,240,215,.6)');s.addColorStop(1,'rgba(255,240,215,0)');c.fillStyle=s;c.fillRect(q-46,o.y-46,92,92);teil('rabe'+[0,1,2,3][Math.floor(t*9+o.X0)%4],q,o.y);c.globalAlpha=.22;oval(c,q+16,-4,20,4,'#0a0c18');c.globalAlpha=1}
         else teil(o.ty==='igel'?'igel'+Math.floor(t*7)%2:o.ty,q)}
       for(const s of ST){c.globalAlpha=s.a*(s.f?.85:.35);kreis(c,s.x-x,s.y,s.r,s.f?'#d5eef5':L.w==='winter'?'#fff':'#cdb08a')}c.globalAlpha=1;
       // Fuchs: 12 Laufbilder, 3 Sprungbilder; der Schatten bleibt am Boden
