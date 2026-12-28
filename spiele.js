@@ -281,65 +281,16 @@ function puzzle(g,n){
       if(!fin&&t<8&&!zuege){schrift(c,16);c.textAlign='center';c.fillStyle='#8a5600';c.fillText('Tippe zwei Teile an – sie tauschen den Platz.',w/2,oy+S*n+34)}
       if(!fin&&zuege){schrift(c,15);c.textAlign='center';c.fillStyle='#8a5600';c.fillText('Teile ohne Rand sitzen schon richtig.',w/2,oy+S*n+34)}}})}
 
-// ---------- 4. Fuchs-Kart (Rennen, 3 Runden) ----------
-const SEG=200,RB=2000,CH=1000,CD=.84,PZ=CH*CD,SICHT=130,VMAX=9000,TIERE=[['🐻','#3f74c9'],['🐰','#8a63c9'],['🐸','#4fae6d'],['🐼','#444b57'],['🐱','#e3a72f']];
-function strecke(){const s=[];let y=0;const e=(a,b,p)=>a+(b-a)*(.5-Math.cos(p*Math.PI)/2),st=(n,k,hh)=>{const y0=y,y1=y+hh;for(let i=0;i<n;i++){const p=i/n,cu=k*Math.sin(Math.PI*Math.min(1,Math.min(p,1-p)*3)/2),a=e(y0,y1,p),b=e(y0,y1,(i+1)/n);s.push({y1:a,y2:b,k:cu,d:[],it:[]})}y=y1};
-  st(70,0,0);st(90,2.6,0);st(60,0,1500);st(90,-3.4,-600);st(50,0,-900);st(110,4,900);st(60,-2,900);st(80,-4,-700);st(60,0,1200);st(90,3,-1500);st(80,-2.4,700);st(70,3.6,-900);st(90,0,-600);
-  s.forEach((q,i)=>{if(i%5===0){const z=i>s.length*.55?['🌴','🌵','🌴','🌻']:['🌲','🌳','🌲','🍄'];const l=Math.random()<.5?-1:1;q.d.push([pick(z),l*rnd(1.45,2.1)]);if(Math.random()<.7)q.d.push([pick(z),-l*rnd(1.5,3)])}
-    if(i>40&&i%46===0){const x=pick([-.55,0,.55]);for(let j=0;j<4;j++)s[Math.min(s.length-1,i+j*4)].it.push({ty:'b',x})}if(i>60&&i%113===20)q.it.push({ty:'z',x:pick([-.5,0,.5])});if(i>80&&i%71===35)q.it.push({ty:'p',x:pick([-.6,-.1,.5])})});return s}
-function kartBild(c,x,y,w,farbe,tier,lenk,blitz){ // y = Boden, w = Breite
-  c.save();c.translate(x,y);c.scale(w/100,w/100);oval(c,0,0,54,8,'rgba(0,0,0,.28)');c.rotate(lenk*.07);
-  if(blitz){poly(c,'#ffd34d',-20,-14,-12,14+Math.random()*12,-4,-14);poly(c,'#ff8a3c',4,-14,12,14+Math.random()*12,20,-14)}
-  const rad=X=>{c.fillStyle='#23262c';box(c,X-11,-31,22,32,7);c.fill();c.fillStyle='#565c66';c.fillRect(X-11,-19,22,3);c.fillRect(X-11,-11,22,3)};rad(-41);rad(41);
-  if(tier==='🦊'){c.save();c.translate(lenk*4,0);poly(c,'#c4562a',-24,-70,-22,-102,-3,-82);poly(c,'#c4562a',24,-70,22,-102,3,-82);poly(c,'#40251c',-20,-80,-19,-94,-10,-83);poly(c,'#40251c',20,-80,19,-94,10,-83);oval(c,0,-66,27,24,'#e8743f');c.restore();oval(c,0,-42,22,16,'#c4562a')}
-  else em(c,tier,lenk*3,-66,54);
-  c.fillStyle=farbe;box(c,-34,-44,68,34,12);c.fill();c.fillStyle='rgba(255,255,255,.28)';box(c,-28,-40,56,8,4);c.fill();c.fillStyle='rgba(0,0,0,.22)';box(c,-30,-18,60,9,4);c.fill();kreis(c,-24,-24,4,'#ffd9a0');kreis(c,24,-24,4,'#ffd9a0');
-  if(tier==='🦊'){c.save();c.translate(0,-20);c.rotate(lenk*-.35);oval(c,0,-12,9,18,'#e8743f');oval(c,0,-26,7,9,'#fff');c.restore()}c.restore()}
-function kart(g){
-  const Tr=strecke(),N=Tr.length,LEN=N*SEG,RUNDEN=3,sg=i=>Tr[((i%N)+N)%N];
-  let d=-1500,px=.45,v=0,cd=3.6,t=0,turbo=0,beeren=0,stoss=0,ende=0,rutsch=0,hx=0,lenk=0,msg='',mt=0,taste=0,platz=6;const fi=new Map();
-  const K=TIERE.map(([a,f],i)=>({a,f,d:-1200+i*260,x:i%2?.5:-.5,v:0,b:.865+i*.022,w:rnd(0,6)}));
-  const sag=s=>{msg=s;mt=1.3},hud=()=>g.hud(`<span>Runde ${cl(Math.floor(d/LEN)+1,1,RUNDEN)}/${RUNDEN} · 🍇 ${beeren}</span><b>${platz}. Platz</b>`);hud();let la=0;
-  return buehne(g.el,{down(x,y,id){fi.set(id,x<g.el.clientWidth/2?-1:1)},move(x,y,id){if(fi.has(id))fi.set(id,x<g.el.clientWidth/2?-1:1)},up(x,y,id){fi.delete(id)},
-    key(k,dn){const m={ArrowLeft:-1,ArrowRight:1}[k];if(!m)return false;if(dn)taste=m;else if(taste===m)taste=0;return true},
-    step(dt){mt-=dt;if(cd>0){const a=Math.ceil(cd);cd-=dt;if(cd>.6)return;if(a&&cd<=.6&&!v)v=1}
-      if(!ende)t+=dt;turbo=Math.max(0,turbo-dt);stoss=Math.max(0,stoss-dt);rutsch=Math.max(0,rutsch-dt);
-      let s=taste||[...fi.values()].pop()||0;const q=sg(Math.floor(d/SEG)),vp=v/VMAX;if(ende)s=cl(-px*2+q.k*.12,-1,1);lenk+=(s-lenk)*Math.min(1,dt*9);
-      px=cl(px+dt*vp*(lenk*2.1-q.k*.33),-1.7,1.7);hx+=q.k*vp*dt*22;
-      let mx=VMAX*(1+Math.min(12,beeren)*.006);if(Math.abs(px)>1.08)mx*=.45;if(rutsch)mx*=.55;if(turbo)mx*=1.4;if(ende)mx*=.6;v+=v<mx?Math.min(mx-v,(turbo?14000:3900)*dt):Math.max(mx-v,-9500*dt);
-      const vor=d;d+=v*dt;if(!ende)for(let i=Math.floor(vor/SEG)+1;i<=Math.floor(d/SEG);i++)for(const o of sg(i).it){if(o.weg===Math.floor(i/N)||Math.abs(o.x-px)>(o.ty==='b'?.34:.3))continue;if(o.ty==='b'){o.weg=Math.floor(i/N);beeren++}else if(o.ty==='z'){turbo=1.3;sag('Turbo!')}else if(!turbo){rutsch=.7;sag('Platsch!')}}
-      for(const o of K){const ab=o.d-d,m=VMAX*o.b*(ab>5000?.9:ab<-5000?1.05:1)*(ende?.95:1);o.v+=Math.min(m-o.v,3600*dt);const l=o.v*dt;o.d+=l;o.w+=dt*.5;const zx=Math.sin(o.w)*.6;o.x+=(zx-o.x)*dt*.8;
-        for(const u of K)if(u!==o&&Math.abs(u.d-o.d)<500&&Math.abs(u.x-o.x)<.45)o.x+=(o.x<u.x?-1:1)*dt*.5;
-        if(!stoss&&!ende&&Math.abs(ab)<380&&Math.abs(o.x-px)<.4){stoss=.6;const r=px<o.x?-1:1;px+=r*.16;o.x-=r*.12;if(ab>0){v=Math.min(v,o.v*.82)}else o.v*=.85}}
-      platz=1+K.filter(o=>o.d>d).length;if(!ende){la-=dt;if(la<0){la=.15;hud()}if(d>=LEN*RUNDEN){hud();ende=.01;const p=platz;sag(p===1?'Gewonnen!':'Im Ziel!');const s=Math.round(t*10)/10;setTimeout(()=>g.end({score:s,big:['🏆','🥈','🥉'][p-1]||'🏁',t:p===1?'Gewonnen!':`${p}. Platz!`,txt:`${zeit(s)} Minuten für ${RUNDEN} Runden`,win:p<=3}),1700)}}},
-    draw(c,w,h){const hy=h*.4,kx=w*.25,ky=h*.47,cam=d-PZ,b0=Math.floor(cam/SEG),cx=px*RB*.7,ps=sg(Math.floor(d/SEG)),pp=(d/SEG)-Math.floor(d/SEG),cy=CH+ps.y1+(ps.y2-ps.y1)*pp;
-      c.fillStyle=verl(c,hy*1.3,'#5bb8e8','#d8f1f7');c.fillRect(0,0,w,h);em(c,'☀️',w*.8,h*.1,54);
-      [['#a9d3c0',.5,46,120],['#84bf97',1,28,70]].forEach(([f,p,a,l])=>{c.fillStyle=f;c.beginPath();c.moveTo(0,h);for(let i=0;i<=w+16;i+=16){const q=(i+hx*p)/l;c.lineTo(i,hy-14-a*.5+Math.sin(q)*a*.5+Math.sin(q*2.1+2)*a*.3)}c.lineTo(w,h);c.fill()});
-      c.fillStyle='#7cc47e';c.fillRect(0,hy+4,w,h);
-      const L=[];let x=0,dx=-sg(b0).k*((cam/SEG)-b0),mxy=h+400;
-      const pr=(yy,z,off)=>{const s=CD/Math.max(1,z);return{s,x:w/2+s*(off-cx)*kx,y:Math.round(hy+s*(cy-yy)*ky),b:s*RB*kx}};
-      for(let n=0;n<SICHT;n++){const i=b0+n,q=sg(i),z1=i*SEG-cam,z2=z1+SEG,a=pr(q.y1,z1,x),b=pr(q.y2,z2,x+dx);x+=dx;dx+=q.k;const vis=z1>60&&b.y<mxy&&b.y<a.y;L.push({q,i,a,b,clip:mxy,ok:z1>60});if(!vis)continue;
-        const h1=Math.floor(i/3)%2,W=(f,u)=>poly(c,f,a.x-a.b*u,a.y,a.x+a.b*u,a.y,b.x+b.b*u,b.y,b.x-b.b*u,b.y);
-        c.fillStyle=h1?'#7cc47e':'#70b973';c.fillRect(0,b.y,w,a.y-b.y);W(h1?'#fff':'#d9574f',1.13);const z=((i%N)+N)%N;W(z<2?'#fff':h1?'#6d7480':'#666d78',1);
-        if(z<2){for(let k=0;k<8;k++)if((k+z)%2){const u=-1+k/4,o=u+.25;poly(c,'#23262c',a.x+a.b*u,a.y,a.x+a.b*o,a.y,b.x+b.b*o,b.y,b.x+b.b*u,b.y)}}
-        else if(h1)for(const u of[-.33,.33])poly(c,'rgba(255,255,255,.75)',a.x+a.b*(u-.012),a.y,a.x+a.b*(u+.012),a.y,b.x+b.b*(u+.012),b.y,b.x+b.b*(u-.012),b.y);
-        for(const o of q.it){if(o.ty==='z')poly(c,'#ffd34d',a.x+a.b*(o.x-.2),a.y,a.x+a.b*(o.x+.2),a.y,b.x+b.b*(o.x+.2),b.y,b.x+b.b*(o.x-.2),b.y);else if(o.ty==='p')oval(c,(a.x+b.x)/2+a.b*o.x,(a.y+b.y)/2,a.b*.2,Math.max(1,(a.y-b.y)*.8),'#7a5236')}
-        mxy=b.y}
-      const ich=()=>{const s=CD/PZ,X=w/2+s*(px*RB-cx)*kx,Y=hy+s*CH*ky,hop=g.rm?0:Math.abs(px)>1.08?rnd(-3,3):0;kartBild(c,X,Y+hop,w*.23,'#a8322d','🦊',lenk+(rutsch?Math.sin(rutsch*25)*2:0),turbo>0)};let mal=false;
-      for(let n=SICHT-1;n>=0;n--){const l=L[n];if(!mal&&(l.i+1)*SEG<=d){ich();mal=true}if(!l.ok)continue;const a=l.a,b=l.b;c.save();c.beginPath();c.rect(0,0,w,l.clip);c.clip();
-        for(const[e,o]of l.q.d){const s=a.b*(e==='🍄'||e==='🌻'?.5:1.25);if(s>3)em(c,e,a.x+a.b*o,a.y-s*.49,s)}
-        for(const o of l.q.it){if(o.ty==='b'&&o.weg!==Math.floor(l.i/N)&&a.b*.22>2)em(c,'🍇',a.x+a.b*o.x,a.y-a.b*.14,a.b*.22);if(o.ty==='z'&&a.b*.2>4)em(c,'⚡',a.x+a.b*o.x,a.y-a.b*.12,a.b*.2)}
-        if(((l.i%N)+N)%N===0){const H=a.b*1.1;c.fillStyle='#8a5600';c.fillRect(a.x-a.b*1.2,a.y-H,a.b*.06,H);c.fillRect(a.x+a.b*1.14,a.y-H,a.b*.06,H);c.fillStyle='#a8322d';c.fillRect(a.x-a.b*1.2,a.y-H,a.b*2.4,H*.24);c.fillStyle='#fff';c.textAlign='center';schrift(c,Math.max(1,H*.18));c.fillText(l.i>=N*RUNDEN?'ZIEL':'LERNFUCHS-RENNEN',a.x,a.y-H*.82)}
-        for(const o of K)if(Math.floor(o.d/SEG)===l.i){const p=o.d/SEG-l.i,W=a.b+(b.b-a.b)*p;kartBild(c,a.x+(b.x-a.x)*p+W*o.x,a.y+(b.y-a.y)*p,W*.46,o.f,o.a,0)}
-        c.restore()}
-      if(!mal)ich();
-      if(t<6||cd>0){c.globalAlpha=.75;for(const s of[-1,1]){const X=w/2+s*w*.36,Y=h*.9;kreis(c,X,Y,32,'rgba(255,255,255,.85)');poly(c,'#1f5560',X+s*14,Y,X-s*8,Y-14,X-s*8,Y+14)}c.globalAlpha=1}
-      const gr=(s,n)=>{schrift(c,n);c.textAlign='center';c.lineWidth=10;c.lineJoin='round';c.strokeStyle='#fff';c.strokeText(s,w/2,h*.3);c.fillStyle='#a8322d';c.fillText(s,w/2,h*.3)};
-      if(cd>.6){gr(String(Math.ceil(cd-.6)),92);schrift(c,18);c.fillStyle='#1f5560';c.fillText('Links oder rechts halten = lenken',w/2,h*.36)}else if(cd>0)gr('Los!',70);else if(mt>0)gr(msg,48)}})}
+// ---------- 4. Fuchs-Kart (3D-Rennen, 5 Strecken) ----------
+// Liegt in eigenen Dateien im Ordner kart und wird erst beim Spielen geladen. Bei jeder Änderung dort KV erhöhen.
+const KV=1;
+function kart(g,lv){const z={halt:false,pause(){z.halt=true},resume(){z.halt=false},stop(){z.weg=true}};
+  import('./kart/kart.js?v='+KV).then(m=>{if(!z.weg)return m.starte(g,lv,z)}).catch(e=>{console.error(e);if(!z.weg)g.fehler(/WebGL/i.test(e&&e.message)?'Dieses Gerät kann das 3D-Bild gerade nicht zeigen.':'')});
+  return{pause:()=>z.pause(),resume:()=>z.resume(),stop:()=>{z.weg=true;z.stop()}}}
 
 window.SPIELE=[
   {id:'lauf',name:'Fuchs-Lauf',ic:'🦊',c:'red',txt:'5 Level – schaffst du alle?',how:'Der Fuchs rennt von allein. <b>Tippen</b> = springen, <b>noch einmal tippen</b> = höher springen, ab Level 3 gibt es einen Knopf zum <b>Ducken</b>. Jedes Level hat eine eigene Aufgabe und öffnet das nächste. Du hast 3 Herzen.',unit:'Punkte',stufen:1,lv:LV.slice(1).map((l,i)=>[i+1,'Level '+(i+1),l.n]),run:lauf},
-  {id:'kart',name:'Fuchs-Kart',ic:'🏎️',c:'teal',txt:'3 Runden gegen 5 Tiere',how:'Du gibst automatisch Gas. <b>Links oder rechts halten</b> = lenken. ⚡ gibt Turbo, 🍇 macht dich schneller. Weich den Pfützen aus und bleib auf der Straße.',low:1,run:kart},
+  {id:'kart',name:'Fuchs-Kart',ic:'🏎️',c:'teal',txt:'5 Strecken – werde Erster!',how:'Du gibst automatisch Gas. Halte den Daumen <b>links oder rechts vom Lenkrad</b>: je weiter außen, desto stärker lenkst du. Kisten geben dir ⚡ Turbo, 🌰 Eicheln zum Werfen oder eine 🫧 Schutzblase. <b>Wirst du Erster, öffnet sich die nächste Strecke.</b>',low:1,stufen:1,lv:[[1,'Strecke 1','Waldrunde'],[2,'Strecke 2','Seebrücke'],[3,'Strecke 3','Leuchtturm-Bucht'],[4,'Strecke 4','Eistunnel'],[5,'Strecke 5','Pilzwald bei Nacht']],run:kart},
   {id:'stapel',name:'Stapel-Fuchs',ic:'🧱',c:'gold',txt:'Reihen füllen, 3 Minuten',how:'Schieb und dreh die Steine. <b>Volle Reihen</b> verschwinden – mehrere auf einmal geben viel mehr Punkte. Du hast 3 Minuten. Es geht mit den Knöpfen oder mit dem Finger: wischen = schieben, tippen = drehen, schnell nach unten = fallen lassen.',unit:'Punkte',run:stapel},
   {id:'puzzle',name:'Bilder-Puzzle',ic:'🧩',c:'red',txt:'Bild wieder zusammensetzen',how:'<b>Tippe zwei Teile an</b>, dann tauschen sie den Platz. Teile ohne Rand sitzen schon richtig. Du hast so viel Zeit, wie du willst.',low:1,lv:[[3,'Leicht','9 Teile'],[4,'Mittel','16 Teile'],[5,'Schwer','25 Teile']],run:puzzle}];
 window.SPIELZEIT=zeit;
