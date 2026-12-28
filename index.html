@@ -274,7 +274,7 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 </style>
 
 <style>
-:root{--cP:light-dark(#c8322d,#ff7a73);--cS:light-dark(#1f6fd1,#6fb0ff);--cAO:light-dark(#21894a,#5fd38c);--cDO:light-dark(#d36f00,#ffb04d);--cAD:light-dark(#7b45c4,#c29bff)}
+:root{--cP:light-dark(#c8322d,#ff7a73);--cS:light-dark(#1f6fd1,#6fb0ff);--cAO:light-dark(#21894a,#5fd38c);--cDO:light-dark(#d36f00,#ffb04d);--cAD:light-dark(#7b45c4,#c29bff);--cAT:light-dark(#b8326f,#ff8ab8);--cK:light-dark(#5f6670,#b4bac3);--cV:light-dark(#8a6d00,#e8c65a)}
 .det-card .k{color:var(--teal)}
 .steps{display:flex;gap:6px;flex:1;justify-content:center}
 .steps span{font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px;border:2px solid var(--line);color:var(--mute);white-space:nowrap}
@@ -308,7 +308,10 @@ input[type=text],textarea{width:100%;font:inherit;font-size:20px;padding:14px 16
 .r-AO{border-color:var(--cAO)!important;color:var(--cAO)}.lw.r-AO{background:color-mix(in srgb,var(--cAO) 13%,var(--card));color:inherit}.lw.r-AO i{color:var(--cAO)}
 .r-DO{border-color:var(--cDO)!important;color:var(--cDO)}.lw.r-DO{background:color-mix(in srgb,var(--cDO) 13%,var(--card));color:inherit}.lw.r-DO i{color:var(--cDO)}
 .r-AD{border-color:var(--cAD)!important;color:var(--cAD)}.lw.r-AD{background:color-mix(in srgb,var(--cAD) 13%,var(--card));color:inherit}.lw.r-AD i{color:var(--cAD)}
-.pal.on.r-S{background:var(--cS)}.pal.on.r-AO{background:var(--cAO)}.pal.on.r-DO{background:var(--cDO)}.pal.on.r-AD{background:var(--cAD)}
+.r-AT{border-color:var(--cAT)!important;color:var(--cAT)}.lw.r-AT{background:color-mix(in srgb,var(--cAT) 13%,var(--card));color:inherit}.lw.r-AT i{color:var(--cAT)}
+.r-K{border-color:var(--cK)!important;color:var(--cK)}.lw.r-K{background:color-mix(in srgb,var(--cK) 13%,var(--card));color:inherit}.lw.r-K i{color:var(--cK)}.pal.on.r-K{background:var(--cK)}
+.r-V{border-color:var(--cV)!important;color:var(--cV)}.lw.r-V{background:color-mix(in srgb,var(--cV) 13%,var(--card));color:inherit}.lw.r-V i{color:var(--cV)}.pal.on.r-V{background:var(--cV)}
+.pal.on.r-AT{background:var(--cAT)}.pal.on.r-S{background:var(--cS)}.pal.on.r-AO{background:var(--cAO)}.pal.on.r-DO{background:var(--cDO)}.pal.on.r-AD{background:var(--cAD)}
 .pal.r-X{color:var(--mute);border-color:var(--line)}.pal.on.r-X{background:var(--mute)}
 .solx{font-family:Georgia,serif;font-size:23px;margin:6px 0 10px}
 .stars{font-size:34px;color:var(--ochre);letter-spacing:4px}
@@ -481,11 +484,38 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 .pre.fkp.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,var(--card))}.pre.fkp.on .onum{background:var(--teal)}
 .fkn{font-size:14px;font-weight:800;color:#fff;background:var(--teal);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:2px}
 .btn:disabled{opacity:.45}.fksh .cday.sel{background:var(--teal);border-color:var(--teal)}
+/* Mathe: gleiche Bausteine wie Englisch, aber in Blau (--teal wird im Bereich .ma umgefärbt) */
+.ma{--teal:light-dark(#3a4fb0,#7f93f2)}
+.subj.ma.on{background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+.tile.blue{background:linear-gradient(135deg,#7488ea,#3a4fb0);box-shadow:0 14px 28px -16px rgba(58,79,176,.9)}
+.t-blue .tic{background:linear-gradient(135deg,#7488ea,#3a4fb0)}.t-blue .tx small{color:light-dark(#3a4fb0,#9aabff)}.t-blue .go2{background:#3a4fb0}.task.t-blue.dn .go2{background:var(--ok)}
+#run.ma .tag.gold{background:linear-gradient(135deg,#7488ea,#3a4fb0)}
+#run.ma .mgo,.ma .mgo,.ma.fksh .mgo{background:#3a4fb0;box-shadow:0 4px 0 #26357c}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.82em;margin:0 2px}.fr i{font-style:normal;padding:0 4px}.fr i+i{border-top:2px solid currentColor}
+.rech{display:block;margin-top:8px;padding:12px 14px;border-radius:14px;font-size:26px;text-align:center;background:color-mix(in srgb,var(--teal) 11%,var(--card))}
+.dg{display:flex;justify-content:center;gap:10px;font-weight:900;font-size:22px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--teal) 11%,var(--card))}
+.mq small{font-size:19px;font-weight:700}.mq .btab{font-weight:700;margin:12px 0 0}.mq .btab td,.mq .btab th{font-size:19px!important}
+.kos,.fig{display:block;width:100%;max-width:330px;margin:12px auto;touch-action:manipulation}
+.kos .gr{stroke:var(--line);stroke-width:1}.kos .ax{stroke:var(--ink);stroke-width:1.6;fill:none}.kos text,.fig text{font:700 10px Nunito,sans-serif;fill:var(--mute);text-anchor:middle}.kos .nm,.fig text{font-size:13px;font-weight:900;fill:var(--ink)}
+.kos .g0{stroke:var(--teal);stroke-width:3;fill:none}.kos .pt,.fig .pt{fill:var(--ink)}
+.kos .tp{fill:var(--ochre);stroke:var(--ink);stroke-width:2}.kos .tr{fill:var(--ok)}.kos .tw{fill:var(--bad)}
+#pk .kos{cursor:pointer;max-width:360px}
+.fig .ln{stroke:var(--ink);stroke-width:2.2;fill:none}.fig .ort{stroke:var(--red);stroke-width:3;fill:none}.fig .hl{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4;fill:none}.fig .rw{stroke:var(--teal);stroke-width:1.8;fill:none}
+.kpad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 14px}
+.kpad button{min-height:50px;border-radius:14px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-size:22px;font-weight:900}.kpad button:active{transform:translateY(2px);box-shadow:none}.kpad .op{color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--card))}
+#run.ma #inp{text-align:center;font-weight:900;font-size:24px}
+.bk{border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 10px;background:var(--card)}
+.bkh{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;min-height:44px}.bkh small{display:block;color:var(--mute);font-size:14px;font-weight:700}.bkh>span{flex:1;overflow-wrap:anywhere}.bkh button{min-width:44px;min-height:44px;color:var(--mute);font-weight:800;font-size:15px}
+.bkr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.bkr button{min-height:48px;border-radius:14px;border:2px solid var(--line);font-weight:800;font-size:15px}
+.bkr .on.gut{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok)}.bkr .on.schwer{background:color-mix(in srgb,var(--ochre) 24%,var(--card));border-color:var(--ochre)}
+.bkf{display:grid;grid-template-columns:92px 1fr;gap:0 10px}.bkf .lbl{margin:6px 0;font-size:15px}.bkf input[type=text]{min-height:52px;padding:10px 12px;font-size:18px}.bkf .btn{grid-column:1/-1;margin-top:12px}
+.bknow{border-radius:20px;padding:14px 16px;margin:0 0 16px;text-align:left;background:color-mix(in srgb,#3a4fb0 12%,var(--card));border:2px solid color-mix(in srgb,#3a4fb0 45%,transparent)}.bknow b{font-size:19px}.bknow ul{margin:6px 0 0;padding-left:20px;font-weight:700}
 </style>
 <script src="faecher/musik-3-blechblaeser.js?v=1"></script>
 <script src="faecher/geschichte-7-aegypten.js?v=1"></script>
 <script src="faecher/ium-7-binaersystem.js?v=1"></script>
 <script src="faecher/englisch-7-zeitformen.js?v=6"></script>
+<script src="faecher/mathe-7.js?v=2"></script>
 <script>
 {
 // ---------- Inhalt: 20 Recaps aus dem Lernplan (Stand Lektion 9) ----------
@@ -553,7 +583,7 @@ const day=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(
 const $=id=>document.getElementById(id);
 let STACK=['start'];
 // Seiten mit Ziel: 'fach:mus3' (Fach-Seite), 'ka:mus3-blech' (eine Klassenarbeit)
-const PAGES={start:()=>hub(),lat:()=>lat(),home:f=>home(f),dhome:()=>dHome(),fach:a=>fachPage(a),ka:a=>kaPage(a)};
+const PAGES={mat:a=>maTopic(a),start:()=>hub(),lat:()=>lat(),home:f=>home(f),dhome:()=>dHome(),fach:a=>fachPage(a),ka:a=>kaPage(a)};
 const runPage=(p,f)=>{const i=p.indexOf(':');i<0?PAGES[p](f):PAGES[p.slice(0,i)](p.slice(i+1))};
 function openPage(p){STACK.push(p);runPage(p)}
 function backPage(){if(STACK.length>1)STACK.pop();runPage(STACK[STACK.length-1])}
@@ -712,7 +742,7 @@ $('openSet').onclick=()=>{let code='';try{code=btoa(unescape(encodeURIComponent(
 
 
 // ---------- Satz-Detektiv: Sätze aus der Grammatik-Übersicht (Lektion 1–9) ----------
-const RN={P:'Prädikat',S:'Subjekt',AO:'Akkusativobjekt',DO:'Dativobjekt',AD:'Adverbiale'};
+const RN={P:'Prädikat',S:'Subjekt',AO:'Akkusativobjekt',DO:'Dativobjekt',AD:'Adverbiale',AT:'Attribut',K:'Bindewort',V:'Anrede'};
 const PERS={'1s':'1. Sg. (ich)','2s':'2. Sg. (du)','3s':'3. Sg. (er/sie/es)','1p':'1. Pl. (wir)','2p':'2. Pl. (ihr)','3p':'3. Pl. (sie)'};
 // w: [lateinisch, Satzglied, Lupe] · ch: [deutscher Baustein, Satzglied, 1 = Verb]
 const D=[
@@ -738,8 +768,8 @@ const D=[
  ch:[['Titus','S'],['liebt','P',1],['das neue Spiel','AO']],note:'KNG-Kongruenz: Das Adjektiv passt sich in Kasus, Numerus und Genus an sein Substantiv an und bekommt dieselbe Farbe.'},
 {lv:2,w:[['Titus','S','Nom. Sg. m. – Titus (Name)'],['magna','AO','Akk. Pl. n. von magnus, -a, -um – groß. KNG zu templa. (Der Nom. Sg. f. sieht genauso aus!)'],['templa','AO','Akk. Pl. n. von templum, -ī – Tempel. Neutrum: Nom. und Akk. sind gleich.'],['videt','P','3. Pers. Sg. Präsens von vidēre – sehen']],pers:'3s',temp:'Präsens',
  ch:[['Titus','S'],['sieht','P',1],['große Tempel','AO']],note:'Adjektive für Menge, Maß oder Größe wie magnus stehen meist vor ihrem Substantiv.'},
-{lv:2,w:[['Serva','S','Nom. Sg. f. von serva, -ae – Sklavin'],['amīcae','S','Gen. Sg. f. von amīca, -ae – der Freundin (Attribut zu serva). Achtung: -ae kann auch Dat. Sg. oder Nom. Pl. sein!'],['equum','AO','Akk. Sg. m. von equus, -ī – Pferd'],['avī','AO','Gen. Sg. m. von avus, -ī – des Großvaters (Attribut zu equum)'],['timet','P','3. Pers. Sg. Präsens von timēre – fürchten']],pers:'3s',temp:'Präsens',
- ch:[['die Sklavin der Freundin','S'],['fürchtet','P',1],['das Pferd des Großvaters','AO']],note:'Genitiv der Zugehörigkeit: Frage „wessen?“. Er gehört zu seinem Bezugswort und bekommt dessen Farbe.'},
+{lv:2,w:[['Serva','S','Nom. Sg. f. von serva, -ae – Sklavin'],['amīcae','AT','Gen. Sg. f. von amīca, -ae – der Freundin (Attribut zu serva). Achtung: -ae kann auch Dat. Sg. oder Nom. Pl. sein!'],['equum','AO','Akk. Sg. m. von equus, -ī – Pferd'],['avī','AT','Gen. Sg. m. von avus, -ī – des Großvaters (Attribut zu equum)'],['timet','P','3. Pers. Sg. Präsens von timēre – fürchten']],pers:'3s',temp:'Präsens',
+ ch:[['die Sklavin der Freundin','S'],['fürchtet','P',1],['das Pferd des Großvaters','AO']],note:'Genitiv der Zugehörigkeit: Frage „wessen?“. Ein Nomen im Genitiv ist ein Attribut: Es erklärt sein Bezugswort genauer (amīcae → serva, avī → equum).'},
 {lv:3,w:[['Templum','S','Nom. Sg. n. von templum, -ī – Tempel'],['novum','P','Nom. Sg. n. von novus, -a, -um – neu. Prädikatsnomen!'],['est','P','3. Pers. Sg. Präsens von esse – sein']],pers:'3s',temp:'Präsens',
  ch:[['der Tempel','S'],['ist','P',1],['neu','P']],note:'Prädikatsnomen: Adjektiv (oder Substantiv) + Form von esse bilden zusammen das Prädikat: novum est = ist neu.'},
 {lv:3,w:[['Servus','S','Nom. Sg. m. von servus, -ī – Sklave'],['et','S','und – verbindet hier zwei Subjekte'],['serva','S','Nom. Sg. f. von serva, -ae – Sklavin'],['novī','P','Nom. Pl. m. von novus, -a, -um – neu. Prädikatsnomen!'],['sunt','P','3. Pers. Pl. Präsens von esse – sein']],pers:'3p',temp:'Präsens',
@@ -750,11 +780,246 @@ const D=[
  ch:[['der Gladiator','S'],['kämpfte','P',1],['viele Jahre lang','AD'],['im Amphitheater','AD']],note:'Akkusativ der zeitlichen Ausdehnung: Frage „wie lange?“. multōs annōs = viele Jahre lang.'},
 {lv:3,w:[['Secundus','S','Nom. Sg. m. – Secundus (Name)'],['amīcam','AO','Akk. Sg. f. von amīca, -ae – Freundin'],['diū','AD','Adverb – lange'],['dēsīderābat','P','3. Pers. Sg. Imperfekt von dēsīderāre – sich sehnen nach (-ba- = Imperfekt)']],pers:'3s',temp:'Imperfekt',
  ch:[['Secundus','S'],['sehnte sich','P',1],['lange','AD'],['nach seiner Freundin','AO']],note:'Das Imperfekt beschreibt Zustände und andauernde Handlungen im Hintergrund. Man übersetzt es mit dem Präteritum: er sehnte sich.'},
-{lv:3,w:[['Uxōrēs','S','Nom. Pl. von uxor, -ōris – Ehefrau'],['senātōrum','S','Gen. Pl. von senātor, -ōris – der Senatoren (Attribut zu uxōrēs)'],['mercātōrī','DO','Dat. Sg. von mercātor, -ōris – Händler'],['nūntium','AO','Akk. Sg. m. von nūntius, -ī – Nachricht'],['mittunt','P','3. Pers. Pl. Präsens von mittere – schicken']],pers:'3p',temp:'Präsens',
- ch:[['die Ehefrauen der Senatoren','S'],['schicken','P',1],['dem Händler','DO'],['eine Nachricht','AO']],note:'Mehrdeutige Endungen: erst Grundform und Klasse bestimmen, dann die möglichen Formen, dann den Zusammenhang prüfen.'}
+{lv:3,w:[['Uxōrēs','S','Nom. Pl. von uxor, -ōris – Ehefrau'],['senātōrum','AT','Gen. Pl. von senātor, -ōris – der Senatoren (Attribut zu uxōrēs)'],['mercātōrī','DO','Dat. Sg. von mercātor, -ōris – Händler'],['nūntium','AO','Akk. Sg. m. von nūntius, -ī – Nachricht'],['mittunt','P','3. Pers. Pl. Präsens von mittere – schicken']],pers:'3p',temp:'Präsens',
+ ch:[['die Ehefrauen der Senatoren','S'],['schicken','P',1],['dem Händler','DO'],['eine Nachricht','AO']],note:'Mehrdeutige Endungen: erst Grundform und Klasse bestimmen, dann die möglichen Formen, dann den Zusammenhang prüfen.'},
+// Stufe 4–5: Sätze aus dem Arbeitsheft (Training 1, Lektion 2–7), Übersetzung aus dem Lösungsteil · ch[2]: 1 = Verb, 2 = muss ganz ans Ende · q:1 = Fragesatz
+{lv:4,w:[['Servī','S','Nom. Pl. m. von servus, -ī – Sklave'],['tabulam','AO','Akk. Sg. f. von tabula, -ae – Tafel'],['statim','AD','Adverb – sofort'],['praebent','P','3. Pers. Pl. Präsens von praebēre – geben, hinhalten'],['puellae','DO','Dat. Sg. f. von puella, -ae – Mädchen (wem?). Achtung: -ae kann auch Gen. Sg. oder Nom. Pl. sein!']],pers:'3p',temp:'Präsens',
+ ch:[['die Sklaven','S'],['geben','P',1],['die Tafel','AO'],['sofort','AD'],['dem Mädchen','DO']],note:'praebēre braucht zwei Objekte: wem? (Dativobjekt) und was? (Akkusativobjekt).'},
+{lv:4,w:[['Nunc','AD','Adverb – nun, jetzt'],['puella','S','Nom. Sg. f. von puella, -ae – Mädchen'],['scelerātō','DO','Dat. Sg. m. von scelerātus, -ī – Verbrecher. Achtung: Der Abl. Sg. sieht genauso aus!'],['equum','AO','Akk. Sg. m. von equus, -ī – Pferd'],['praebet','P','3. Pers. Sg. Präsens von praebēre – geben, hinhalten']],pers:'3s',temp:'Präsens',
+ ch:[['nun','AD'],['gibt','P',1],['das Mädchen','S'],['dem Verbrecher','DO'],['das Pferd','AO']],note:'Wem gibt das Mädchen das Pferd? Dem Verbrecher – scelerātō ist hier Dativobjekt.'},
+{lv:4,w:[['Īnsulae','S','Nom. Pl. f. von īnsula, -ae – Wohnblock'],['Rōmae','AT','Gen. Sg. f. von Rōma, -ae – Roms (Attribut zu īnsulae)'],['Cornēliae','DO','Dat. Sg. f. – Cornelia (Name), wem?'],['et','DO','und – verbindet hier zwei Dativobjekte'],['Iūliae','DO','Dat. Sg. f. – Julia (Name), wem?'],['placent','P','3. Pers. Pl. Präsens von placēre – gefallen']],pers:'3p',temp:'Präsens',
+ ch:[['Roms Wohnblöcke','S'],['gefallen','P',1],['Cornelia und Julia','DO']],note:'placēre (gefallen) steht mit dem Dativ: Wem gefallen die Wohnblöcke? Cornelia und Julia.'},
+{lv:4,w:[['Umbrae','S','Nom. Pl. f. von umbra, -ae – Schatten'],['īnsulārum','AT','Gen. Pl. f. von īnsula, -ae – der Wohnblöcke (Attribut zu umbrae)'],['laetitiam','AO','Akk. Sg. f. von laetitia, -ae – Freude'],['puellārum','AT','Gen. Pl. f. von puella, -ae – der Mädchen (Attribut zu laetitiam)'],['augent','P','3. Pers. Pl. Präsens von augēre – vergrößern']],pers:'3p',temp:'Präsens',
+ ch:[['die Schatten der Wohnblöcke','S'],['vergrößern','P',1],['die Freude der Mädchen','AO']],note:'Zwei Genitive, zwei Attribute: Jeder Genitiv erklärt sein Bezugswort genauer (wessen Schatten? wessen Freude?).'},
+{lv:4,w:[['Dominus','S','Nom. Sg. m. von dominus, -ī – Herr'],['viārum','AT','Gen. Pl. f. von via, -ae – der Straßen (Attribut zu dominus)'],['servōs','AO','Akk. Pl. m. von servus, -ī – Sklave'],['monet','P','3. Pers. Sg. Präsens von monēre – ermahnen']],pers:'3s',temp:'Präsens',
+ ch:[['der Herr der Straßen','S'],['ermahnt','P',1],['die Sklaven','AO']],note:'dominus viārum – der Herr der Straßen, also der Straßenmeister. Der Genitiv ist Attribut zu dominus.'},
+{lv:4,w:[['Puellae','S','Nom. Pl. f. von puella, -ae – Mädchen'],['lacrimās','AO','Akk. Pl. f. von lacrima, -ae – Träne'],['servōrum','AT','Gen. Pl. m. von servus, -ī – der Sklaven (Attribut zu lacrimās)'],['vident','P','3. Pers. Pl. Präsens von vidēre – sehen']],pers:'3p',temp:'Präsens',
+ ch:[['die Mädchen','S'],['sehen','P',1],['die Tränen der Sklaven','AO']],note:'Genitiv der Zugehörigkeit: Wessen Tränen? Die Tränen der Sklaven.'},
+{lv:4,w:[['Lacrimae','S','Nom. Pl. f. von lacrima, -ae – Träne'],['servōrum','AT','Gen. Pl. m. von servus, -ī – der Sklaven (Attribut zu lacrimae)'],['puellās','AO','Akk. Pl. f. von puella, -ae – Mädchen'],['movent','P','3. Pers. Pl. Präsens von movēre – bewegen']],pers:'3p',temp:'Präsens',
+ ch:[['die Tränen der Sklaven','S'],['bewegen','P',1],['die Mädchen','AO']],note:'Hier sind die Tränen das Subjekt (Nominativ) und die Mädchen das Objekt (Akkusativ).'},
+{lv:4,w:[['Nōs','S','Personalpronomen, Nom. Pl. – wir'],['vōbīs','DO','Personalpronomen, Dat. Pl. – euch (wem?)'],['frūmentum','AO','Akk. Sg. n. von frūmentum, -ī – Getreide'],['praebēmus','P','1. Pers. Pl. Präsens von praebēre – geben, hinhalten']],pers:'1p',temp:'Präsens',
+ ch:[['wir','S'],['geben','P',1],['euch','DO'],['Getreide','AO']],note:'nōs steht als Subjekt da, obwohl die Endung -mus schon „wir“ sagt. So wird „wir“ betont.'},
+{lv:4,w:[['Unde','AD','Fragewort – woher?'],['puerī','S','Nom. Pl. m. von puer, -ī – Junge'],['puellaeque','S','Nom. Pl. f. von puella, -ae – Mädchen; -que = und'],['veniunt','P','3. Pers. Pl. Präsens von venīre – kommen']],pers:'3p',temp:'Präsens',q:1,
+ ch:[['woher','AD'],['kommen','P',1],['die Jungen und Mädchen','S']],note:'-que wird an das Wort angehängt und heißt „und“: puerī puellaeque – die Jungen und Mädchen.'},
+{lv:4,w:[['Quid','AO','Fragewort, Akk. – was?'],['ibi','AD','Adverb – dort'],['aspicis','P','2. Pers. Sg. Präsens von aspicere – erblicken']],pers:'2s',temp:'Präsens',q:1,
+ ch:[['was','AO'],['erblickst','P',1],['du','S'],['dort','AD']],note:'Das Subjekt steckt in der Endung: -s = du. Auch im Fragesatz steht das Verb im Deutschen an 2. Stelle.'},
+{lv:4,w:[['Saepe','AD','Adverb – oft'],['fīliam','AO','Akk. Sg. f. von fīlia, -ae – Tochter'],['Quīntī','AT','Gen. Sg. m. – des Quintus (Attribut zu fīliam)'],['rogat','P','3. Pers. Sg. Präsens von rogāre – fragen']],pers:'3s',temp:'Präsens',
+ ch:[['oft','AD'],['fragt','P',1],['er','S'],['die Tochter des Quintus','AO']],note:'Kein Nominativ im Satz? Dann steckt das Subjekt in der Endung: -t = er.'},
+{lv:4,w:[['Tum','AD','Adverb – dann, da'],['Iūlia','S','Nom. Sg. f. – Julia (Name)'],['sīc','AD','Adverb – so'],['respondet','P','3. Pers. Sg. Präsens von respondēre – antworten']],pers:'3s',temp:'Präsens',
+ ch:[['dann','AD'],['antwortet','P',1],['Julia','S'],['so','AD']],note:'Adverbien wie tum und sīc sind Adverbiale: Sie sagen, wann und wie etwas geschieht.'},
+{lv:5,w:[['Pretia','S','Nom. Pl. n. von pretium, -ī – Preis. Neutrum: Nom. und Akk. Pl. sind gleich!'],['ōrnāmentōrum','AT','Gen. Pl. n. von ōrnāmentum, -ī – der Schmuckstücke (Attribut zu pretia)'],['discipulōs','AO','Akk. Pl. m. von discipulus, -ī – Schüler'],['terrent','P','3. Pers. Pl. Präsens von terrēre – erschrecken']],pers:'3p',temp:'Präsens',
+ ch:[['die Preise der Schmuckstücke','S'],['erschrecken','P',1],['die Schüler','AO']],note:'pretia kann Nom. oder Akk. Pl. sein. discipulōs ist sicher Akkusativ – also sind die Preise das Subjekt.'},
+{lv:5,w:[['Ibi','AD','Adverb – dort'],['servī','S','Nom. Pl. m. von servus, -ī – Sklave'],['sedent','P','3. Pers. Pl. Präsens von sedēre – sitzen'],['et','P','und – verbindet hier zwei Prädikate'],['tacent','P','3. Pers. Pl. Präsens von tacēre – schweigen']],pers:'3p',temp:'Präsens',
+ ch:[['dort','AD'],['sitzen','P',1],['die Sklaven','S'],['und schweigen','P',2]],note:'Ein Satz kann zwei Prädikate haben: sedent et tacent. „und schweigen“ kommt im Deutschen ans Ende.'},
+{lv:5,w:[['Itaque','AD','Adverb – deshalb'],['avus','S','Nom. Sg. m. von avus, -ī – Großvater'],['multōs','AO','Akk. Pl. m. von multus, -a, -um – viel. KNG zu servōs.'],['servōs','AO','Akk. Pl. m. von servus, -ī – Sklave'],['addūcit','P','3. Pers. Sg. Präsens von addūcere – heranführen (ad + dūcere)']],pers:'3s',temp:'Präsens',
+ ch:[['deshalb','AD'],['führt','P',1],['der Großvater','S'],['viele Sklaven','AO'],['heran','P',2]],note:'Kompositum: ad-dūcere = heranführen. Im deutschen Satz rückt „heran“ ganz ans Ende.'},
+{lv:5,w:[['Eudoxus','S','Nom. Sg. m. – Eudoxus (Name)'],['cum','AD','Präposition – mit Ablativ: mit'],['discipulīs','AD','Abl. Pl. m. von discipulus, -ī – Schüler'],['ē','AD','Präposition – mit Ablativ: aus'],['lūdō','AD','Abl. Sg. m. von lūdus, -ī – Schule'],['ad','AD','Präposition – mit Akkusativ: zu'],['forum','AD','Akk. Sg. n. von forum, -ī – Forum, Marktplatz'],['properat','P','3. Pers. Sg. Präsens von properāre – eilen']],pers:'3s',temp:'Präsens',
+ ch:[['Eudoxus','S'],['eilt','P',1],['mit den Schülern','AD'],['aus der Schule','AD'],['zum Forum','AD']],note:'Drei Adverbiale aus Präposition + Nomen: mit wem? woher? wohin? Jede Präposition bekommt die Farbe ihres Nomens.'},
+{lv:5,w:[['Tandem','AD','Adverb – endlich'],['discipulī','S','Nom. Pl. m. von discipulus, -ī – Schüler'],['cum','AD','Präposition – mit Ablativ: mit'],['Eudoxō','AD','Abl. Sg. m. – Eudoxus (Name)'],['ex','AD','Präposition – mit Ablativ: aus'],['umbrā','AD','Abl. Sg. f. von umbra, -ae – Schatten'],['in','AD','Präposition – mit Akkusativ: in … hinein (wohin?)'],['basilicam','AD','Akk. Sg. f. von basilica, -ae – Markthalle'],['properant','P','3. Pers. Pl. Präsens von properāre – eilen']],pers:'3p',temp:'Präsens',
+ ch:[['endlich','AD'],['eilen','P',1],['die Schüler','S'],['zusammen mit Eudoxus','AD'],['aus dem Schatten','AD'],['in die Markthalle','AD']],note:'in + Akkusativ = wohin? → in basilicam: in die Markthalle. ex umbrā (Ablativ) = woher?'},
+{lv:5,w:[['Itaque','AD','Adverb – deshalb'],['discipulī','S','Nom. Pl. m. von discipulus, -ī – Schüler'],['sine','AD','Präposition – mit Ablativ: ohne'],['ōrnāmentīs','AD','Abl. Pl. n. von ōrnāmentum, -ī – Schmuckstück'],['ē','AD','Präposition – mit Ablativ: aus'],['basilicā','AD','Abl. Sg. f. von basilica, -ae – Markthalle'],['iterum','AD','Adverb – wieder'],['ad','AD','Präposition – mit Akkusativ: zu'],['lūdum','AD','Akk. Sg. m. von lūdus, -ī – Schule'],['properant','P','3. Pers. Pl. Präsens von properāre – eilen']],pers:'3p',temp:'Präsens',
+ ch:[['deshalb','AD'],['eilen','P',1],['die Schüler','S'],['ohne Schmuckstücke','AD'],['aus der Markthalle','AD'],['wieder','AD'],['zur Schule','AD']],note:'Viele Adverbiale in einem Satz: deshalb, ohne Schmuckstücke, aus der Markthalle, wieder, zur Schule. Das Prädikat steht trotzdem am Ende.'},
+{lv:5,w:[['Profectō','AD','Adverb – sicherlich'],['honor','S','Nom. Sg. m. von honor, -ōris – Ehre'],['Aulī','AT','Gen. Sg. m. – des Aulus (Attribut zu honor)'],['in','AD','Präposition – mit Ablativ: in (wo?)'],['cīvitāte','AD','Abl. Sg. f. von cīvitās, -ātis – Gemeinde'],['nostrā','AD','Abl. Sg. f. von noster, nostra, nostrum – unser. KNG zu cīvitāte.'],['magnus','P','Nom. Sg. m. von magnus, -a, -um – groß. Prädikatsnomen!'],['est','P','3. Pers. Sg. Präsens von esse – sein']],pers:'3s',temp:'Präsens',
+ ch:[['sicherlich','AD'],['ist','P',1],['die Ehre des Aulus','S'],['in unserer Gemeinde','AD'],['groß','P',2]],note:'Prädikatsnomen: magnus est = ist groß. Im Deutschen steht „groß“ am Satzende.'},
+// Stufe 6: Imperfekt + Perfekt (Arbeitsheft Lektion 7–9: lateinischer Text auf der Aufgabenseite, deutsch aus dem Lösungsteil – oder umgekehrt)
+{lv:6,w:[['Pompēiānī','S','Nom. Pl. m. – die Pompejaner'],['multōs','AD','Akk. Pl. m. von multus, -a, -um – viel. KNG zu annōs.'],['annōs','AD','Akk. Pl. m. von annus, -ī – Jahr. Akkusativ der zeitlichen Ausdehnung (wie lange?)'],['urbem','AO','Akk. Sg. f. von urbs, urbis – Stadt'],['aedificiīs','AD','Abl. Pl. n. von aedificium, -ī – Gebäude. Ablativ des Mittels (womit?)'],['pulchrīs','AD','Abl. Pl. n. von pulcher, pulchra, pulchrum – schön. KNG zu aedificiīs.'],['ōrnābant','P','3. Pers. Pl. Imperfekt von ōrnāre – schmücken (-ba- = Imperfekt)']],pers:'3p',temp:'Imperfekt',
+ ch:[['die Pompejaner','S'],['schmückten','P',1],['viele Jahre lang','AD'],['ihre Stadt','AO'],['mit schönen Gebäuden','AD']],note:'Imperfekt = Hintergrund, etwas dauert an: Viele Jahre lang schmückten die Pompejaner ihre Stadt.'},
+{lv:6,w:[['Dē','AD','Präposition – mit Ablativ: von … herab'],['montibus','AD','Abl. Pl. m. von mōns, montis – Berg'],['aquam','AO','Akk. Sg. f. von aqua, -ae – Wasser'],['fontium','AT','Gen. Pl. m. von fōns, fontis – der Quellen (Attribut zu aquam)'],['in','AD','Präposition – mit Akkusativ: in … hinein (wohin?)'],['urbem','AD','Akk. Sg. f. von urbs, urbis – Stadt'],['dēdūcēbant','P','3. Pers. Pl. Imperfekt von dēdūcere – (herab)leiten, wegführen']],pers:'3p',temp:'Imperfekt',
+ ch:[['von den Bergen','AD'],['leiteten','P',1],['sie','S'],['das Wasser der Quellen','AO'],['in die Stadt','AD']],note:'Das Subjekt steckt in der Endung -nt: sie (die Pompejaner).'},
+{lv:6,w:[['Mōtus','S','Nom. Sg. m. – Bewegung; mōtus terrae = Erdbeben'],['terrae','AT','Gen. Sg. f. von terra, -ae – der Erde (Attribut zu mōtus)'],['multa','AO','Akk. Pl. n. von multus, -a, -um – viel. KNG zu aedificia.'],['aedificia','AO','Akk. Pl. n. von aedificium, -ī – Gebäude'],['antīqua','AO','Akk. Pl. n. von antīquus, -a, -um – alt. KNG zu aedificia.'],['et','AO','und – verbindet zwei Adjektive'],['nova','AO','Akk. Pl. n. von novus, -a, -um – neu. KNG zu aedificia.'],['dēlet','P','3. Pers. Sg. Präsens von dēlēre – zerstören']],pers:'3s',temp:'Präsens',
+ ch:[['das Erdbeben','S'],['zerstört','P',1],['viele alte und neue Gebäude','AO']],note:'mōtus terrae – die Bewegung der Erde – übersetzt man mit einem Wort: das Erdbeben.'},
+{lv:6,w:[['Multitūdō','S','Nom. Sg. f. von multitūdō, -inis – (große) Zahl, Menge'],['hominum','AT','Gen. Pl. m. von homō, hominis – Mensch (Attribut zu multitūdō)'],['statim','AD','Adverb – sofort'],['vītam','AO','Akk. Sg. f. von vīta, -ae – Leben'],['āmittit','P','3. Pers. Sg. Präsens von āmittere – verlieren']],pers:'3s',temp:'Präsens',
+ ch:[['eine große Zahl von Menschen','S'],['verliert','P',1],['sofort','AD'],['das Leben','AO']],note:'multitūdō ist Singular, also steht auch das Prädikat im Singular: āmittit.'},
+{lv:6,w:[['Itaque','AD','Adverb – deshalb'],['ē','AD','Präposition – mit Ablativ: aus'],['portīs','AD','Abl. Pl. f. von porta, -ae – Tor'],['urbis','AT','Gen. Sg. f. von urbs, urbis – der Stadt (Attribut zu portīs)'],['in','AD','Präposition – mit Akkusativ: in … hinein (wohin?)'],['agrōs','AD','Akk. Pl. m. von ager, agrī – Feld, Acker'],['properant','P','3. Pers. Pl. Präsens von properāre – eilen']],pers:'3p',temp:'Präsens',
+ ch:[['deshalb','AD'],['eilen','P',1],['sie','S'],['aus den Toren der Stadt','AD'],['auf die Felder','AD']],note:'Auch in einem Adverbiale kann ein Genitiv-Attribut stecken: ē portīs urbis – aus den Toren der Stadt.'},
+{lv:6,w:[['Ibi','AD','Adverb – dort'],['diū','AD','Adverb – lange'],['manēbant','P','3. Pers. Pl. Imperfekt von manēre – bleiben']],pers:'3p',temp:'Imperfekt',
+ ch:[['dort','AD'],['blieben','P',1],['sie','S'],['lange','AD']],note:'-ba- zeigt das Imperfekt: manē-ba-nt – sie blieben.'},
+{lv:6,w:[['Nōn','S','nōn sōlum … sed etiam – nicht nur … sondern auch. Verbindet hier zwei Subjekte.'],['sōlum','S','nōn sōlum – nicht nur'],['mulierēs','S','Nom. Pl. f. von mulier, mulieris – Frau'],['sed','S','sed etiam – sondern auch'],['etiam','S','sed etiam – sondern auch'],['virī','S','Nom. Pl. m. von vir, virī – Mann'],['mortem','AO','Akk. Sg. f. von mors, mortis – Tod'],['ante','AD','Präposition – mit Akkusativ: vor'],['oculōs','AD','Akk. Pl. m. von oculus, -ī – Auge'],['habuērunt','P','3. Pers. Pl. Perfekt von habēre – haben (-u- + -ērunt)']],pers:'3p',temp:'Perfekt',
+ ch:[['nicht nur die Frauen, sondern auch die Männer','S'],['hatten','P',1],['den Tod','AO'],['vor Augen','AD']],note:'nōn sōlum … sed etiam verbindet zwei Subjekte, wie et. Darum bekommt alles die Farbe des Subjekts.'},
+{lv:6,w:[['Herī','AD','Adverb – gestern'],['prīmum','AD','Adverb – zum ersten Mal'],['in','AD','Präposition – mit Ablativ: in (wo?)'],['urbe','AD','Abl. Sg. f. von urbs, urbis – Stadt'],['eram','P','1. Pers. Sg. Imperfekt von esse – sein']],pers:'1s',temp:'Imperfekt',
+ ch:[['gestern','AD'],['war','P',1],['ich','S'],['zum ersten Mal','AD'],['in der Stadt','AD']],note:'eram ist Imperfekt von esse: eram, erās, erat … – ich war.'},
+{lv:6,w:[['Post','AD','Präposition – mit Akkusativ: nach'],['negōtia','AD','Akk. Pl. n. von negōtium, -ī – Geschäft'],['mea','AD','Akk. Pl. n. von meus, -a, -um – mein. KNG zu negōtia.'],['ad','AD','Präposition – mit Akkusativ: zu'],['amphitheātrum','AD','Akk. Sg. n. von amphitheātrum, -ī – Amphitheater'],['properāvī','P','1. Pers. Sg. Perfekt von properāre – eilen (-v- + -ī)']],pers:'1s',temp:'Perfekt',
+ ch:[['nach meinen Geschäften','AD'],['eilte','P',1],['ich','S'],['zum Amphitheater','AD']],note:'Perfekt-Endung -ī = ich: properāv-ī – ich eilte.'},
+{lv:6,w:[['Ibi','AD','Adverb – dort'],['verba','AO','Akk. Pl. n. von verbum, -ī – Wort'],['mīra','AO','Akk. Pl. n. von mīrus, -a, -um – sonderbar. KNG zu verba.'],['audīvī','P','1. Pers. Sg. Perfekt von audīre – hören (-v- + -ī)']],pers:'1s',temp:'Perfekt',
+ ch:[['dort','AD'],['hörte','P',1],['ich','S'],['sonderbare Worte','AO']],note:'Das Perfekt übersetzt man meist mit dem Präteritum: audīvī – ich hörte.'},
+{lv:6,w:[['Nam','K','Bindewort – denn. Kein Satzglied!'],['serva','S','Nom. Sg. f. von serva, -ae – Sklavin'],['servōs','AO','Akk. Pl. m. von servus, -ī – Sklave'],['rogāvit','P','3. Pers. Sg. Perfekt von rogāre – fragen (-v- + -it)']],pers:'3s',temp:'Perfekt',
+ ch:[['denn','K',3],['eine Sklavin','S'],['fragte','P',1],['Sklaven','AO']],note:'nam (denn) ist ein Bindewort und kein Satzglied. Im Deutschen zählt „denn“ nicht mit: Das Verb steht trotzdem an 2. Stelle.'},
+{lv:6,w:[['Ego','S','Personalpronomen, Nom. Sg. – ich'],['anteā','AD','Adverb – vorher'],['mōnstra','AO','Akk. Pl. n. von mōnstrum, -ī – Ungeheuer'],['nescīvī','P','1. Pers. Sg. Perfekt von nescīre – nicht wissen, nicht kennen']],pers:'1s',temp:'Perfekt',
+ ch:[['ich','S'],['kannte','P',1],['die Ungeheuer','AO'],['vorher','AD'],['nicht','P',2]],note:'nescīre heißt „nicht kennen“. Das „nicht“ steckt im Prädikat und kommt im Deutschen ans Ende.'},
+{lv:6,w:[['Audīvistisne','P','2. Pers. Pl. Perfekt von audīre – hören; -ne macht eine Ja/Nein-Frage'],['dē','AD','Präposition – mit Ablativ: von, über'],['mōnstrīs','AD','Abl. Pl. n. von mōnstrum, -ī – Ungeheuer'],['malīs','AD','Abl. Pl. n. von malus, -a, -um – schlimm. KNG zu mōnstrīs.'],['montis','AT','Gen. Sg. m. von mōns, montis – des Berges (Attribut zu mōnstrīs)']],pers:'2p',temp:'Perfekt',q:2,
+ ch:[['habt','P',1],['ihr','S'],['von den schlimmen Ungeheuern des Berges','AD'],['gehört','P',2]],note:'-ne macht eine Ja/Nein-Frage. Dann steht das Verb im Deutschen ganz vorn: Habt ihr … gehört?'},
+{lv:6,w:[['Herī','AD','Adverb – gestern'],['servī','S','Nom. Pl. m. von servus, -ī – Sklave'],['multās','AD','Akk. Pl. f. von multus, -a, -um – viel. KNG zu hōrās.'],['hōrās','AD','Akk. Pl. f. von hōra, -ae – Stunde. Akkusativ der zeitlichen Ausdehnung (wie lange?)'],['labōrābant','P','3. Pers. Pl. Imperfekt von labōrāre – arbeiten']],pers:'3p',temp:'Imperfekt',
+ ch:[['gestern','AD'],['arbeiteten','P',1],['die Sklaven','S'],['viele Stunden lang','AD']],note:'Akkusativ der zeitlichen Ausdehnung: Wie lange? Viele Stunden lang.'},
+{lv:6,w:[['Vīneās','AO','Akk. Pl. f. von vīnea, -ae – Weinberg, Weinstock'],['cūrāvērunt','P','3. Pers. Pl. Perfekt von cūrāre – sorgen für, pflegen']],pers:'3p',temp:'Perfekt',
+ ch:[['sie','S'],['sorgten','P',1],['für die Weinstöcke','AO']],note:'cūrāre steht mit dem Akkusativ. Im Deutschen sagt man „sorgen für“.'},
+{lv:6,w:[['Aquam','AO','Akk. Sg. f. von aqua, -ae – Wasser'],['ē','AD','Präposition – mit Ablativ: aus'],['fontibus','AD','Abl. Pl. m. von fōns, fontis – Quelle'],['ad','AD','Präposition – mit Akkusativ: zu'],['vīneās','AD','Akk. Pl. f. von vīnea, -ae – Weinberg, Weinstock'],['portāvērunt','P','3. Pers. Pl. Perfekt von portāre – tragen']],pers:'3p',temp:'Perfekt',
+ ch:[['sie','S'],['trugen','P',1],['Wasser','AO'],['aus den Quellen','AD'],['zu den Weinstöcken','AD']],note:'Perfekt-Endung -ērunt = sie: portāv-ērunt – sie trugen.'},
+{lv:6,w:[['Herculēs','S','Nom. Sg. m. – Herkules'],['leōnem','AO','Akk. Sg. m. von leō, leōnis – Löwe'],['interfēcit','P','3. Pers. Sg. Perfekt von interficere – töten']],pers:'3s',temp:'Perfekt',
+ ch:[['Herkules','S'],['tötete','P',1],['den Löwen','AO']],note:'interfēcit: Perfekt mit Dehnung und Vokalwechsel (interficit → interfēcit).'},
+{lv:6,w:[['Ibi','AD','Adverb – dort'],['deīs','DO','Dat. Pl. m. von deus, -ī – Gott (wem?)'],['sacrum','AO','Akk. Sg. n. von sacrum, -ī – Opfer; sacrum facere = opfern'],['fēcit','P','3. Pers. Sg. Perfekt von facere – machen']],pers:'3s',temp:'Perfekt',
+ ch:[['dort','AD'],['opferte','P',1],['er','S'],['den Göttern','DO']],note:'sacrum facere heißt „ein Opfer machen“, also „opfern“. Im Deutschen steckt sacrum mit im Verb.'},
+{lv:6,w:[['Balbus','S','Nom. Sg. m. – Balbus (Name)'],['ut','AD','wie – leitet hier einen Vergleich ein'],['rēx','AD','Nom. Sg. m. von rēx, rēgis – König'],['bonus','AD','Nom. Sg. m. von bonus, -a, -um – gut. KNG zu rēx.'],['patriam','AO','Akk. Sg. f. von patria, -ae – Heimat'],['nostram','AO','Akk. Sg. f. von noster, nostra, nostrum – unser. KNG zu patriam.'],['basilicā','AD','Abl. Sg. f. von basilica, -ae – Markthalle. Ablativ des Mittels (womit?)'],['et','AD','und'],['portīs','AD','Abl. Pl. f. von porta, -ae – Tor'],['et','AD','und'],['mūrō','AD','Abl. Sg. m. von mūrus, -ī – Mauer'],['ōrnāvit','P','3. Pers. Sg. Perfekt von ōrnāre – schmücken']],pers:'3s',temp:'Perfekt',
+ ch:[['Balbus','S'],['schmückte','P',1],['wie ein guter König','AD'],['unsere Heimat','AO'],['mit einer Markthalle und Toren und einer Mauer','AD']],note:'ut rēx bonus – wie ein guter König: Der Vergleich sagt, wie Balbus handelt. Er ist ein Adverbiale.'},
+{lv:6,w:[['Cōnsilia','AO','Akk. Pl. n. von cōnsilium, -ī – Plan, Rat'],['bona','AO','Akk. Pl. n. von bonus, -a, -um – gut. KNG zu cōnsilia.'],['cēpit','P','3. Pers. Sg. Perfekt von capere – fassen, nehmen']],pers:'3s',temp:'Perfekt',
+ ch:[['er','S'],['fasste','P',1],['gute Pläne','AO']],note:'cōnsilia ist Neutrum Plural: Nom. und Akk. sehen gleich aus. Hier ist es das Objekt.'},
+{lv:6,w:[['Magna','AO','Akk. Pl. n. von magnus, -a, -um – groß. KNG zu facta.'],['facta','AO','Akk. Pl. n. von factum, -ī – Tat'],['fēcit','P','3. Pers. Sg. Perfekt von facere – machen, vollbringen']],pers:'3s',temp:'Perfekt',
+ ch:[['er','S'],['vollbrachte','P',1],['große Taten','AO']],note:'facere – fēcī: Perfekt mit Dehnung und Vokalwechsel.'},
+{lv:6,w:[['Sīc','AD','Adverb – so'],['leōnem','AO','Akk. Sg. m. von leō, leōnis – Löwe'],['multaque','AO','Akk. Pl. n. von multus, -a, -um – viel; -que = und. KNG zu mōnstra.'],['mōnstra','AO','Akk. Pl. n. von mōnstrum, -ī – Ungeheuer'],['mala','AO','Akk. Pl. n. von malus, -a, -um – schlimm. KNG zu mōnstra.'],['ad','AD','Präposition – mit Akkusativ: zu'],['mortem','AD','Akk. Sg. f. von mors, mortis – Tod'],['mīsit','P','3. Pers. Sg. Perfekt von mittere – schicken']],pers:'3s',temp:'Perfekt',
+ ch:[['so','AD'],['schickte','P',1],['er','S'],['einen Löwen und viele schlimme Ungeheuer','AO'],['in den Tod','AD']],note:'mittere – mīsī: s-Perfekt. mīsit – er schickte.'},
+{lv:6,w:[['Itaque','AD','Adverb – deshalb'],['multa','S','Nom. Pl. n. von multus, -a, -um – viel. KNG zu oppida.'],['oppida','S','Nom. Pl. n. von oppidum, -ī – Stadt'],['eī','DO','Dat. Sg. von is, ea, id – ihm (wem?)'],['magnōs','AO','Akk. Pl. m. von magnus, -a, -um – groß. KNG zu honōrēs.'],['honōrēs','AO','Akk. Pl. m. von honor, -ōris – Ehre'],['praestitērunt','P','3. Pers. Pl. Perfekt von praestāre – gewähren']],pers:'3p',temp:'Perfekt',
+ ch:[['deshalb','AD'],['gewährten','P',1],['ihm','DO'],['viele Städte','S'],['große Ehren','AO']],note:'oppida kann Nom. oder Akk. Pl. sein. Weil honōrēs das Objekt ist, sind die Städte das Subjekt.'},
+{lv:6,w:[['Eum','AO','Akk. Sg. m. von is, ea, id – ihn'],['ad','AD','Präposition – mit Akkusativ: zu'],['fontem','AD','Akk. Sg. m. von fōns, fontis – Quelle'],['dūximus','P','1. Pers. Pl. Perfekt von dūcere – führen (s-Perfekt: dūc-s- = dūx-)']],pers:'1p',temp:'Perfekt',
+ ch:[['wir','S'],['führten','P',1],['ihn','AO'],['zur Quelle','AD']],note:'dūcere – dūxī: s-Perfekt (c + s = x).'},
+{lv:6,w:[['Leō','S','Nom. Sg. m. von leō, leōnis – Löwe'],['in','AD','Präposition – mit Ablativ: in (wo?)'],['silvā','AD','Abl. Sg. f. von silva, -ae – Wald'],['latuit','P','3. Pers. Sg. Perfekt von latēre – verborgen sein (-u- + -it)']],pers:'3s',temp:'Perfekt',
+ ch:[['der Löwe','S'],['war','P',1],['im Wald','AD'],['verborgen','P',2]],note:'latēre heißt „verborgen sein“. Im Deutschen kommt „verborgen“ ans Ende.'},
+{lv:6,w:[['Bēstiae','S','Nom. Pl. f. von bēstia, -ae – Tier'],['vītam','AO','Akk. Sg. f. von vīta, -ae – Leben'],['āmīsērunt','P','3. Pers. Pl. Perfekt von āmittere – verlieren']],pers:'3p',temp:'Perfekt',
+ ch:[['die Tiere','S'],['verloren','P',1],['das Leben','AO']],note:'āmittere – āmīsī: s-Perfekt.'},
+{lv:6,w:[['Carrum','AO','Akk. Sg. m. von carrus, -ī – Wagen'],['ad','AD','Präposition – mit Akkusativ: zu, an'],['ōram','AD','Akk. Sg. f. von ōra, -ae – Küste'],['trāxit','P','3. Pers. Sg. Perfekt von trahere – ziehen (s-Perfekt)']],pers:'3s',temp:'Perfekt',
+ ch:[['er','S'],['zog','P',1],['den Wagen','AO'],['an die Küste','AD']],note:'Kein Nominativ? Das Subjekt steckt in der Endung -t: er (oder sie).'},
+{lv:6,w:[['Gladiātor','S','Nom. Sg. m. von gladiātor, -ōris – Gladiator'],['populum','AO','Akk. Sg. m. von populus, -ī – Volk'],['virtūte','AD','Abl. Sg. f. von virtūs, -ūtis – Tapferkeit. Ablativ des Mittels (wodurch?)'],['dēlectābat','P','3. Pers. Sg. Imperfekt von dēlectāre – erfreuen, unterhalten']],pers:'3s',temp:'Imperfekt',
+ ch:[['der Gladiator','S'],['erfreute','P',1],['das Volk','AO'],['durch seine Tapferkeit','AD']],note:'Ablativ des Mittels: wodurch? Durch seine Tapferkeit.'},
+{lv:6,w:[['Neque','AO','neque … neque – weder … noch. Verbindet hier zwei Objekte.'],['dolōrēs','AO','Akk. Pl. m. von dolor, -ōris – Schmerz'],['neque','AO','neque … neque – weder … noch'],['mortem','AO','Akk. Sg. f. von mors, mortis – Tod'],['timēbat','P','3. Pers. Sg. Imperfekt von timēre – fürchten']],pers:'3s',temp:'Imperfekt',
+ ch:[['er','S'],['fürchtete','P',1],['weder Schmerzen noch den Tod','AO']],note:'neque … neque verbindet zwei Objekte, wie et. Darum bekommt alles die Farbe des Objekts.'},
+{lv:6,w:[['Is','S','Nom. Sg. m. von is, ea, id – dieser. KNG zu magister.'],['magister','S','Nom. Sg. m. von magister, magistrī – Lehrer'],['herī','AD','Adverb – gestern'],['in','AD','Präposition – mit Ablativ: in (wo?)'],['lūdō','AD','Abl. Sg. m. von lūdus, -ī – Schule'],['fuit','P','3. Pers. Sg. Perfekt von esse – sein']],pers:'3s',temp:'Perfekt',
+ ch:[['dieser Lehrer','S'],['war','P',1],['gestern','AD'],['in der Schule','AD']],note:'is, ea, id vor einem Nomen heißt „dieser, diese, dieses“. fuit ist Perfekt von esse.'},
+{lv:6,w:[['Verba','AO','Akk. Pl. n. von verbum, -ī – Wort'],['eius','AT','Gen. Sg. von is, ea, id – sein (wörtlich: dessen). Attribut zu verba.'],['multī','S','Nom. Pl. m. von multus, -a, -um – viel. KNG zu līberī.'],['līberī','S','Nom. Pl. m. von līberī, -ōrum – Kinder'],['libenter','AD','Adverb – gern'],['audīvērunt','P','3. Pers. Pl. Perfekt von audīre – hören']],pers:'3p',temp:'Perfekt',
+ ch:[['viele Kinder','S'],['hörten','P',1],['seine Worte','AO'],['gerne','AD']],note:'eius ist ein Genitiv („dessen“) und damit Attribut. Man übersetzt es mit „sein“.'},
+{lv:6,w:[['Nam','K','Bindewort – denn. Kein Satzglied!'],['multīs','DO','Dat. Pl. m. von multus, -a, -um – viel. KNG zu virīs.'],['virīs','DO','Dat. Pl. m. von vir, virī – Mann'],['et','DO','und – verbindet zwei Dativobjekte'],['mulieribus','DO','Dat. Pl. f. von mulier, mulieris – Frau'],['Aulus','S','Nom. Sg. m. – Aulus (Name)'],['beneficia','AO','Akk. Pl. n. von beneficium, -ī – Wohltat'],['praebēbat','P','3. Pers. Sg. Imperfekt von praebēre – geben, erweisen']],pers:'3s',temp:'Imperfekt',
+ ch:[['denn','K',3],['vielen Männern und Frauen','DO'],['erwies','P',1],['Aulus','S'],['Wohltaten','AO']],note:'Wem erwies Aulus Wohltaten? Vielen Männern und Frauen – Dativobjekt.'},
+// Stufe 7: neu – nōn, Infinitiv, Bindewort, Ja/Nein-Fragen (Arbeitsheft Lektion 1–7, Latein und Deutsch aus dem Lösungsteil)
+{lv:7,w:[['Servī','S','Nom. Pl. m. von servus, -ī – Sklave'],['nōn','AD','Adverb – nicht'],['pārent','P','3. Pers. Pl. Präsens von pārēre – gehorchen']],pers:'3p',temp:'Präsens',
+ ch:[['die Sklaven','S'],['gehorchen','P',1],['nicht','AD']],note:'nōn (nicht) ist ein Adverb und damit ein Adverbiale.'},
+{lv:7,w:[['Servī','S','Nom. Pl. m. von servus, -ī – Sklave'],['pārēre','AO','Infinitiv Präsens von pārēre – gehorchen. Infinitiv als Objekt: Was müssen sie?'],['dēbent','P','3. Pers. Pl. Präsens von dēbēre – müssen']],pers:'3p',temp:'Präsens',
+ ch:[['die Sklaven','S'],['müssen','P',1],['gehorchen','AO',2]],note:'Der Infinitiv (-re) ist kein Prädikat. Bei dēbēre ist er das Objekt: Was müssen die Sklaven? Gehorchen.'},
+{lv:7,w:[['Nam','K','Bindewort – denn. Kein Satzglied!'],['linguam','AO','Akk. Sg. f. von lingua, -ae – Sprache'],['timent','P','3. Pers. Pl. Präsens von timēre – fürchten']],pers:'3p',temp:'Präsens',
+ ch:[['denn','K',3],['sie','S'],['fürchten','P',1],['die Sprache','AO']],note:'„denn“ zählt im Deutschen nicht mit: Denn sie fürchten … – das Verb steht trotzdem an 2. Stelle.'},
+{lv:7,w:[['Sed','K','Bindewort – aber. Kein Satzglied!'],['Cornēlia','S','Nom. Sg. f. – Cornelia (Name)'],['servōs','AO','Akk. Pl. m. von servus, -ī – Sklave. Gehört zum Infinitiv docēre.'],['docēre','AO','Infinitiv Präsens von docēre – unterrichten. Infinitiv als Objekt.'],['studet','P','3. Pers. Sg. Präsens von studēre – sich bemühen']],pers:'3s',temp:'Präsens',
+ ch:[['aber','K',3],['Cornelia','S'],['bemüht sich','P',1],[', die Sklaven zu unterrichten','AO',2]],note:'servōs docēre gehört zusammen und ist das Objekt zu studet: Worum bemüht sie sich? Die Sklaven zu unterrichten.'},
+{lv:7,w:[['Linguam','AO','Akk. Sg. f. von lingua, -ae – Sprache. Gehört zum Infinitiv timēre.'],['timēre','AO','Infinitiv Präsens von timēre – fürchten. Infinitiv als Objekt.'],['nōn','AD','Adverb – nicht'],['dēbētis','P','2. Pers. Pl. Präsens von dēbēre – müssen']],pers:'2p',temp:'Präsens',
+ ch:[['ihr','S'],['müsst','P',1],['die Sprache','AO'],['nicht','AD'],['fürchten','AO',2]],note:'Das Subjekt steckt in der Endung -tis: ihr. Der Infinitiv kommt im Deutschen ans Ende.'},
+{lv:7,w:[['Nam','K','Bindewort – denn. Kein Satzglied!'],['tū','S','Personalpronomen, Nom. Sg. – du'],['nunc','AD','Adverb – jetzt'],['linguam','AO','Akk. Sg. f. von lingua, -ae – Sprache'],['docēs','P','2. Pers. Sg. Präsens von docēre – lehren']],pers:'2s',temp:'Präsens',
+ ch:[['denn','K',3],['du','S'],['lehrst','P',1],['jetzt','AD'],['die Sprache','AO']],note:'tū steht da, obwohl die Endung -s schon „du“ sagt. So wird „du“ betont.'},
+{lv:7,w:[['Nōn','AD','Adverb – nicht'],['iam','AD','Adverb – schon; nōn iam = nicht mehr'],['timēmus','P','1. Pers. Pl. Präsens von timēre – fürchten']],pers:'1p',temp:'Präsens',
+ ch:[['wir','S'],['fürchten uns','P',1],['nicht mehr','AD']],note:'nōn iam heißt „nicht mehr“.'},
+{lv:7,w:[['Tum','AD','Adverb – da, dann'],['servī','S','Nom. Pl. m. von servus, -ī – Sklave'],['gaudent','P','3. Pers. Pl. Präsens von gaudēre – sich freuen'],['et','P','und – verbindet hier zwei Prädikate'],['respondent','P','3. Pers. Pl. Präsens von respondēre – antworten']],pers:'3p',temp:'Präsens',
+ ch:[['da','AD'],['freuen sich','P',1],['die Sklaven','S'],['und antworten','P',2]],note:'gaudēre heißt „sich freuen“: Im Deutschen braucht das Verb ein „sich“.'},
+{lv:7,w:[['Nam','K','Bindewort – denn. Kein Satzglied!'],['scelerātus','S','Nom. Sg. m. von scelerātus, -ī – Verbrecher'],['gladium','AO','Akk. Sg. m. von gladius, -ī – Schwert'],['tenet','P','3. Pers. Sg. Präsens von tenēre – halten']],pers:'3s',temp:'Präsens',
+ ch:[['denn','K',3],['der Verbrecher','S'],['hält','P',1],['ein Schwert','AO']],note:'Bindewörter wie nam, sed, autem verbinden Sätze. Sie sind kein Satzglied.'},
+{lv:7,w:[['Scelerātus','S','Nom. Sg. m. von scelerātus, -ī – Verbrecher'],['puellae','DO','Dat. Sg. f. von puella, -ae – Mädchen (wem?)'],['nōn','AD','Adverb – nicht'],['placet','P','3. Pers. Sg. Präsens von placēre – gefallen']],pers:'3s',temp:'Präsens',
+ ch:[['der Verbrecher','S'],['gefällt','P',1],['dem Mädchen','DO'],['nicht','AD']],note:'placēre steht mit dem Dativ: Wem gefällt der Verbrecher nicht? Dem Mädchen.'},
+{lv:7,w:[['Rīdēre','S','Infinitiv Präsens von rīdēre – lachen. Hier ist der Infinitiv das Subjekt!'],['amīcō','DO','Dat. Sg. m. von amīcus, -ī – Freund (wem?)'],['placet','P','3. Pers. Sg. Präsens von placēre – gefallen']],pers:'3s',temp:'Präsens',
+ ch:[['es','S'],['gefällt','P',1],['dem Freund','DO'],['zu lachen','S',2]],note:'Subjektsinfinitiv: Hier bildet kein Nomen, sondern der Infinitiv das Subjekt. Was gefällt? Zu lachen.'},
+{lv:7,w:[['Sed','K','Bindewort – aber. Kein Satzglied!'],['saepe','AD','Adverb – oft'],['viae','S','Nom. Pl. f. von via, -ae – Weg, Straße'],['Rōmae','AT','Gen. Sg. f. von Rōma, -ae – Roms (Attribut zu viae)'],['nōn','AD','Adverb – nicht'],['patent','P','3. Pers. Pl. Präsens von patēre – offenstehen']],pers:'3p',temp:'Präsens',
+ ch:[['aber','K',3],['oft','AD'],['stehen','P',1],['Roms Wege','S'],['nicht','AD'],['offen','P',2]],note:'patēre heißt „offenstehen“. Im Deutschen kommt „offen“ ans Ende.'},
+{lv:7,w:[['Nam','K','Bindewort – denn. Kein Satzglied!'],['ventī','S','Nom. Pl. m. von ventus, -ī – Wind'],['et','S','und – verbindet hier zwei Subjekte'],['aquae','S','Nom. Pl. f. von aqua, -ae – Wasser(massen)'],['viās','AO','Akk. Pl. f. von via, -ae – Weg'],['dēlent','P','3. Pers. Pl. Präsens von dēlēre – zerstören']],pers:'3p',temp:'Präsens',
+ ch:[['denn','K',3],['Winde und Wasser','S'],['zerstören','P',1],['die Wege','AO']],note:'Achtung: et zwischen zwei Subjekten gehört zum Subjekt. nam am Satzanfang ist ein Bindewort.'},
+{lv:7,w:[['Itaque','AD','Adverb – deshalb'],['turba','S','Nom. Sg. f. von turba, -ae – Menge'],['servōrum','AT','Gen. Pl. m. von servus, -ī – von Sklaven (Attribut zu turba)'],['viās','AO','Akk. Pl. f. von via, -ae – Weg. Gehört zum Infinitiv renovāre.'],['renovāre','AO','Infinitiv Präsens von renovāre – ausbessern. Infinitiv als Objekt.'],['dēbet','P','3. Pers. Sg. Präsens von dēbēre – müssen']],pers:'3s',temp:'Präsens',
+ ch:[['deshalb','AD'],['muss','P',1],['eine Menge von Sklaven','S'],['die Wege','AO'],['ausbessern','AO',2]],note:'turba ist Singular, also auch dēbet. Der Infinitiv renovāre ist das Objekt und kommt im Deutschen ans Ende.'},
+{lv:7,w:[['Gāius','S','Nom. Sg. m. – Gaius (Name)'],['amīcus','AT','Nom. Sg. m. von amīcus, -ī – Freund. Apposition: ein Nomen im gleichen Kasus, das Gaius genauer erklärt (besonderes Attribut).'],['Iūliam','AO','Akk. Sg. f. – Julia (Name)'],['amat','P','3. Pers. Sg. Präsens von amāre – lieben']],pers:'3s',temp:'Präsens',
+ ch:[['der Freund Gaius','S'],['liebt','P',1],['Julia','AO']],note:'Apposition: amīcus erklärt Gaius genauer und steht im gleichen Kasus. Sie ist eine besondere Art Attribut.'},
+{lv:7,w:[['Itaque','AD','Adverb – deshalb'],['vōs','S','Personalpronomen, Nom. Pl. – ihr'],['timētis','P','2. Pers. Pl. Präsens von timēre – (sich) fürchten, Angst haben']],pers:'2p',temp:'Präsens',
+ ch:[['deshalb','AD'],['habt','P',1],['ihr','S'],['Angst','P',2]],note:'timēre ohne Objekt übersetzt man gut mit „Angst haben“.'},
+{lv:7,w:[['Itaque','AD','Adverb – deshalb'],['vōs','S','Personalpronomen, Nom. Pl. – ihr'],['rīdētis','P','2. Pers. Pl. Präsens von rīdēre – lachen'],['et','P','und – verbindet hier zwei Prädikate'],['gaudētis','P','2. Pers. Pl. Präsens von gaudēre – sich freuen']],pers:'2p',temp:'Präsens',
+ ch:[['deshalb','AD'],['lacht','P',1],['ihr','S'],['und freut euch','P',2]],note:'Zwei Prädikate mit et: rīdētis et gaudētis – ihr lacht und freut euch.'},
+{lv:7,w:[['Nōs','S','Personalpronomen, Nom. Pl. – wir'],['tēcum','AD','tē + cum = mit dir'],['nōn','AD','Adverb – nicht'],['venīmus','P','1. Pers. Pl. Präsens von venīre – kommen']],pers:'1p',temp:'Präsens',
+ ch:[['wir','S'],['kommen','P',1],['nicht','AD'],['mit dir','AD']],note:'cum wird an Personalpronomen hinten angehängt: tēcum = mit dir, nōbīscum = mit uns.'},
+{lv:7,w:[['Probāsne','P','2. Pers. Sg. Präsens von probāre – für gut befinden; -ne macht eine Ja/Nein-Frage'],['pretium','AO','Akk. Sg. n. von pretium, -ī – Preis']],pers:'2s',temp:'Präsens',q:2,
+ ch:[['befindest','P',1],['du','S'],['den Preis','AO'],['für gut','P',2]],note:'-ne macht eine Ja/Nein-Frage. Im Deutschen steht das Verb dann ganz vorn.'},
+{lv:7,w:[['Placetne','P','3. Pers. Sg. Präsens von placēre – gefallen; -ne macht eine Ja/Nein-Frage'],['vōbīs','DO','Personalpronomen, Dat. Pl. – euch (wem?)'],['ōrnāmenta','AO','Akk. Pl. n. von ōrnāmentum, -ī – Schmuckstück. Objekt zum Infinitiv spectāre.'],['spectāre','S','Infinitiv Präsens von spectāre – betrachten. Der Infinitiv ist das Subjekt!']],pers:'3s',temp:'Präsens',q:2,
+ ch:[['gefällt','P',1],['es','S'],['euch','DO'],[', die Schmuckstücke zu betrachten','S',2]],note:'Was gefällt? Die Schmuckstücke zu betrachten. Der Infinitiv ist das Subjekt, ōrnāmenta ist sein Objekt.'},
+{lv:7,w:[['Sedētisne','P','2. Pers. Pl. Präsens von sedēre – sitzen; -ne macht eine Ja/Nein-Frage'],['libenter','AD','Adverb – gern'],['nōbīscum','AD','nōbīs + cum = mit uns'],['in','AD','Präposition – mit Ablativ: in (wo?)'],['umbrā','AD','Abl. Sg. f. von umbra, -ae – Schatten']],pers:'2p',temp:'Präsens',q:2,
+ ch:[['sitzt','P',1],['ihr','S'],['gerne','AD'],['mit uns','AD'],['im Schatten','AD']],note:'Ja/Nein-Frage mit -ne: Sitzt ihr …? Das Verb steht vorn.'},
+{lv:7,w:[['Invenīmusne','P','1. Pers. Pl. Präsens von invenīre – finden; -ne macht eine Ja/Nein-Frage'],['in','AD','Präposition – mit Ablativ: in (wo?)'],['templīs','AD','Abl. Pl. n. von templum, -ī – Tempel'],['tabulās','AO','Akk. Pl. f. von tabula, -ae – Gemälde, Tafel']],pers:'1p',temp:'Präsens',q:2,
+ ch:[['finden','P',1],['wir','S'],['in den Tempeln','AD'],['Gemälde','AO']],note:'tabula heißt Tafel, hier passt „Gemälde“.'},
+{lv:7,w:[['Servae','S','Nom. Pl. f. von serva, -ae – Sklavin'],['vestrae','S','Nom. Pl. f. von vester, vestra, vestrum – euer. KNG zu servae.'],['nōn','AD','Adverb – nicht'],['sunt','P','3. Pers. Pl. Präsens von esse – sein'],['pulchrae','P','Nom. Pl. f. von pulcher, pulchra, pulchrum – schön. Prädikatsnomen!']],pers:'3p',temp:'Präsens',
+ ch:[['eure Sklavinnen','S'],['sind','P',1],['nicht','AD'],['schön','P',2]],note:'Prädikatsnomen: sunt pulchrae = sind schön. „schön“ kommt im Deutschen ans Ende.'},
+{lv:7,w:[['Servī','S','Nom. Pl. m. von servus, -ī – Sklave'],['nostrī','S','Nom. Pl. m. von noster, nostra, nostrum – unser. KNG zu servī.'],['profectō','AD','Adverb – sicherlich'],['miserī','P','Nom. Pl. m. von miser, misera, miserum – unglücklich. Prädikatsnomen!'],['nōn','AD','Adverb – nicht'],['sunt','P','3. Pers. Pl. Präsens von esse – sein']],pers:'3p',temp:'Präsens',
+ ch:[['unsere Sklaven','S'],['sind','P',1],['sicherlich','AD'],['nicht','AD'],['unglücklich','P',2]],note:'miserī sunt – sind unglücklich. Zwischen Prädikatsnomen und esse steht hier nōn.'},
+{lv:7,w:[['Nōs','S','Personalpronomen, Nom. Pl. – wir'],['servīs','DO','Dat. Pl. m. von servus, -ī – Sklave (wem?)'],['nostrīs','DO','Dat. Pl. m. von noster, nostra, nostrum – unser. KNG zu servīs.'],['ut','AD','wie – leitet hier einen Vergleich ein'],['virīs','AD','Dat. Pl. m. von vir, virī – Mann'],['līberīs','AD','Dat. Pl. m. von līber, lībera, līberum – frei. KNG zu virīs.'],['imperāmus','P','1. Pers. Pl. Präsens von imperāre – befehlen']],pers:'1p',temp:'Präsens',
+ ch:[['wir','S'],['befehlen','P',1],['unseren Sklaven','DO'],['wie freien Männern','AD']],note:'imperāre steht mit dem Dativ: Wem befehlen wir? Unseren Sklaven. ut virīs līberīs ist ein Vergleich: wie?'},
+{lv:7,w:[['Puerī','S','Nom. Pl. m. von puer, -ī – Junge'],['auxilium','AO','Akk. Sg. n. von auxilium, -ī – Hilfe. Gehört zum Infinitiv praebēre.'],['tibi','DO','Personalpronomen, Dat. Sg. – dir (wem?)'],['praebēre','AO','Infinitiv Präsens von praebēre – geben. Infinitiv als Objekt.'],['nōn','AD','Adverb – nicht'],['possunt','P','3. Pers. Pl. Präsens von posse – können']],pers:'3p',temp:'Präsens',
+ ch:[['die Jungen','S'],['können','P',1],['dir','DO'],['keine Hilfe','AO'],['geben','AO',2]],note:'nōn + Objekt übersetzt man oft mit „kein“: auxilium nōn – keine Hilfe.'},
+{lv:7,w:[['Tū','S','Personalpronomen, Nom. Sg. – du'],['mihi','DO','Personalpronomen, Dat. Sg. – mir (wem?)'],['adesse','AO','Infinitiv Präsens von adesse – helfen, da sein. Infinitiv als Objekt.'],['potes','P','2. Pers. Sg. Präsens von posse – können']],pers:'2s',temp:'Präsens',
+ ch:[['du','S'],['kannst','P',1],['mir','DO'],['helfen','AO',2]],note:'posse (können) braucht einen Infinitiv als Objekt: Was kannst du? Mir helfen.'},
+{lv:7,w:[['Cūr','AD','Fragewort – warum?'],['surgere','AO','Infinitiv Präsens von surgere – aufstehen. Infinitiv als Objekt.'],['nōn','AD','Adverb – nicht'],['potestis','P','2. Pers. Pl. Präsens von posse – können']],pers:'2p',temp:'Präsens',q:1,
+ ch:[['warum','AD'],['könnt','P',1],['ihr','S'],['nicht','AD'],['aufstehen','AO',2]],note:'Frage mit Fragewort (cūr): Das Verb steht im Deutschen an 2. Stelle.'},
+{lv:7,w:[['Aquam','AO','Akk. Sg. f. von aqua, -ae – Wasser. Gehört zum Infinitiv invenīre.'],['invenīre','AO','Infinitiv Präsens von invenīre – finden. Infinitiv als Objekt.'],['nōn','AD','Adverb – nicht'],['possumus','P','1. Pers. Pl. Präsens von posse – können']],pers:'1p',temp:'Präsens',
+ ch:[['wir','S'],['können','P',1],['kein Wasser','AO'],['finden','AO',2]],note:'aquam nōn … – kein Wasser.'},
+{lv:7,w:[['Avus','S','Nom. Sg. m. von avus, -ī – Großvater'],['equōs','AO','Akk. Pl. m. von equus, -ī – Pferd. Gehört zum Infinitiv ēdūcere.'],['ē','AD','Präposition – mit Ablativ: aus'],['vīneīs','AD','Abl. Pl. f. von vīnea, -ae – Weinberg'],['ēdūcere','AO','Infinitiv Präsens von ēdūcere – herausführen. Infinitiv als Objekt.'],['nōn','AD','Adverb – nicht'],['potest','P','3. Pers. Sg. Präsens von posse – können']],pers:'3s',temp:'Präsens',
+ ch:[['der Großvater','S'],['kann','P',1],['die Pferde','AO'],['nicht','AD'],['aus den Weinbergen','AD'],['herausführen','AO',2]],note:'ē-dūcere = heraus-führen: Kompositum aus ē (heraus) und dūcere (führen).'},
+{lv:7,w:[['Nam','K','Bindewort – denn. Kein Satzglied!'],['equī','S','Nom. Pl. m. von equus, -ī – Pferd'],['carrum','AO','Akk. Sg. m. von carrus, -ī – Wagen. Gehört zum Infinitiv trahere.'],['plēnum','AO','Akk. Sg. m. von plēnus, -a, -um – voll. KNG zu carrum.'],['trahere','AO','Infinitiv Präsens von trahere – ziehen. Infinitiv als Objekt.'],['nōn','AD','Adverb – nicht'],['iam','AD','Adverb – schon; nōn iam = nicht mehr'],['possunt','P','3. Pers. Pl. Präsens von posse – können']],pers:'3p',temp:'Präsens',
+ ch:[['denn','K',3],['die Pferde','S'],['können','P',1],['den vollen Wagen','AO'],['nicht mehr','AD'],['ziehen','AO',2]],note:'nōn iam = nicht mehr. Der Infinitiv trahere kommt im Deutschen ans Ende.'},
+{lv:7,w:[['Cūr','AD','Fragewort – warum?'],['nōn','AD','Adverb – nicht'],['ad','AD','Präposition – mit Akkusativ: zu'],['mē','AD','Personalpronomen, Akk. Sg. – mich'],['venīs','P','2. Pers. Sg. Präsens von venīre – kommen']],pers:'2s',temp:'Präsens',q:1,
+ ch:[['warum','AD'],['kommst','P',1],['du','S'],['nicht','AD'],['zu mir','AD']],note:'ad mē – zu mir: Nach ad steht der Akkusativ, im Deutschen heißt es „zu mir“.'},
+{lv:7,w:[['Etiam','AD','Adverb – sogar, auch'],['apud','AD','Präposition – mit Akkusativ: bei'],['imperātōrem','AD','Akk. Sg. m. von imperātor, -ōris – Kaiser, Feldherr'],['Titum','AD','Akk. Sg. m. – Titus (Name). Apposition zu imperātōrem.'],['Aulus','S','Nom. Sg. m. – Aulus (Name)'],['summō','AD','Abl. Sg. m. von summus, -a, -um – höchster. KNG zu honōre.'],['in','AD','Präposition – mit Ablativ: in (wo?)'],['honōre','AD','Abl. Sg. m. von honor, -ōris – Ehre'],['est','P','3. Pers. Sg. Präsens von esse – sein, stehen']],pers:'3s',temp:'Präsens',
+ ch:[['sogar bei Kaiser Titus','AD'],['steht','P',1],['Aulus','S'],['in höchster Ehre','AD']],note:'summō in honōre: Das Adjektiv steht hier vor der Präposition. Alles gehört zusammen und bekommt eine Farbe.'},
+{lv:7,w:[['Serēna','S','Nom. Sg. f. – Serena (Name)'],['autem','K','Bindewort – aber. Kein Satzglied!'],['nōn','AO','nōn tantum … sed etiam – nicht nur … sondern auch. Verbindet hier zwei Objekte.'],['tantum','AO','nōn tantum – nicht nur'],['sorōrem','AO','Akk. Sg. f. von soror, -ōris – Schwester'],['sed','AO','sed etiam – sondern auch'],['etiam','AO','sed etiam – sondern auch'],['frātrem','AO','Akk. Sg. m. von frāter, frātris – Bruder'],['pulchrum','AO','Akk. Sg. m. von pulcher, pulchra, pulchrum – schön. KNG zu frātrem.'],['habet','P','3. Pers. Sg. Präsens von habēre – haben']],pers:'3s',temp:'Präsens',
+ ch:[['Serena','S'],['hat','P',1],['aber','K'],['nicht nur eine Schwester, sondern auch einen schönen Bruder','AO']],note:'autem (aber) steht nie am Satzanfang, sondern an 2. Stelle. Es ist ein Bindewort.'},
+{lv:7,w:[['Sedēre','AO','Infinitiv Präsens von sedēre – sitzen, herumsitzen. Infinitiv als Objekt.'],['nōn','AD','Adverb – nicht'],['dēbētis','P','2. Pers. Pl. Präsens von dēbēre – müssen, sollen']],pers:'2p',temp:'Präsens',
+ ch:[['ihr','S'],['sollt','P',1],['nicht','AD'],['herumsitzen','AO',2]],note:'dēbēre kann auch „sollen“ heißen: Ihr sollt nicht herumsitzen.'},
+{lv:7,w:[['Equus','S','Nom. Sg. m. von equus, -ī – Pferd'],['carrum','AO','Akk. Sg. m. von carrus, -ī – Wagen. Objekt zum Infinitiv trahere.'],['trahere','AO','Infinitiv Präsens von trahere – ziehen. Infinitiv als Objekt.'],['nōn','AD','Adverb – nicht'],['iam','AD','Adverb – schon; nōn iam = nicht mehr'],['potest','P','3. Pers. Sg. Präsens von posse – können']],pers:'3s',temp:'Präsens',
+ ch:[['das Pferd','S'],['kann','P',1],['den Wagen','AO'],['nicht mehr','AD'],['ziehen','AO',2]],note:'Bei posse übersetzt man den Infinitiv wörtlich: kann … ziehen (kein dass-Satz).'},
+{lv:7,w:[['Mihi','DO','Personalpronomen, Dat. Sg. – mir (wem?)'],['nōn','AD','Adverb – nicht'],['placet','P','3. Pers. Sg. Präsens von placēre – gefallen'],['deīs','DO','Dat. Pl. m. von deus, -ī – Gott (wem?)'],['sacra','AO','Akk. Pl. n. von sacrum, -ī – Opfer; sacra facere = opfern'],['facere','S','Infinitiv Präsens von facere – machen. Der Infinitiv ist das Subjekt!']],pers:'3s',temp:'Präsens',
+ ch:[['mir','DO'],['gefällt','P',1],['es','S'],['nicht','AD'],[', den Göttern zu opfern','S',2]],note:'Subjektsinfinitiv: Was gefällt mir nicht? Den Göttern zu opfern.'},
+{lv:7,w:[['In','AD','Präposition – mit Ablativ: in (wo?)'],['vīneā','AD','Abl. Sg. f. von vīnea, -ae – Weinberg'],['serva','S','Nom. Sg. f. von serva, -ae – Sklavin'],['parva','S','Nom. Sg. f. von parvus, -a, -um – klein. KNG zu serva.'],['carrum','AO','Akk. Sg. m. von carrus, -ī – Wagen. Objekt zum Infinitiv trahere.'],['plēnum','AO','Akk. Sg. m. von plēnus, -a, -um – voll. KNG zu carrum.'],['trahere','AO','Infinitiv Präsens von trahere – ziehen. Infinitiv als Objekt.'],['nōn','AD','Adverb – nicht'],['iam','AD','Adverb – schon; nōn iam = nicht mehr'],['potest','P','3. Pers. Sg. Präsens von posse – können']],pers:'3s',temp:'Präsens',
+ ch:[['im Weinberg','AD'],['kann','P',1],['eine kleine Sklavin','S'],['einen vollen Wagen','AO'],['nicht mehr','AD'],['ziehen','AO',2]],note:'parva gehört zu serva, plēnum zu carrum: KNG zeigt, was zusammengehört.'},
+{lv:7,w:[['Equōs','AO','Akk. Pl. m. von equus, -ī – Pferd'],['addūcit','P','3. Pers. Sg. Präsens von addūcere – herbeiführen (ad + dūcere)']],pers:'3s',temp:'Präsens',
+ ch:[['er','S'],['führt','P',1],['Pferde','AO'],['herbei','P',2]],note:'ad-dūcere = herbeiführen. „herbei“ kommt im Deutschen ans Ende.'},
+{lv:7,w:[['Equī','S','Nom. Pl. m. von equus, -ī – Pferd'],['magnī','P','Nom. Pl. m. von magnus, -a, -um – groß. Prädikatsnomen!'],['sunt','P','3. Pers. Pl. Präsens von esse – sein']],pers:'3p',temp:'Präsens',
+ ch:[['die Pferde','S'],['sind','P',1],['groß','P',2]],note:'Prädikatsnomen: magnī sunt = sind groß.'},
+{lv:7,w:[['Servae','DO','Dat. Sg. f. von serva, -ae – Sklavin (wem?). Achtung: -ae kann auch Gen. Sg. oder Nom. Pl. sein!'],['adesse','AO','Infinitiv Präsens von adesse – helfen. Infinitiv als Objekt.'],['possunt','P','3. Pers. Pl. Präsens von posse – können']],pers:'3p',temp:'Präsens',
+ ch:[['sie','S'],['können','P',1],['der Sklavin','DO'],['helfen','AO',2]],note:'adesse (helfen) steht mit dem Dativ: Wem können sie helfen? Der Sklavin.'},
+// Stufe 8: Befehle (Imperativ) und Anrede (Vokativ) – Arbeitsheft Lektion 2, 3, 6, 7, 8
+{lv:8,w:[['Servae','V','Vok. Pl. f. von serva, -ae – Sklavinnen! (Anrede)'],['praebēte','P','Imperativ Pl. von praebēre – gebt! (Stamm + -te)'],['cibōs','AO','Akk. Pl. m. von cibus, -ī – Speise']],pers:'2p',temp:'Imperativ',q:3,
+ ch:[['Sklavinnen,','V',3],['gebt','P',1],['die Speisen','AO']],note:'Imperativ Plural = Stamm + -te: praebē-te – gebt! Die Anrede (Vokativ) ist kein Satzglied.'},
+{lv:8,w:[['Domine','V','Vok. Sg. m. von dominus, -ī – Herr! (Anrede: -us wird zu -e)'],['torque','P','Imperativ Sg. von torquēre – quäle! (nur der Stamm)'],['scelerātum','AO','Akk. Sg. m. von scelerātus, -ī – Verbrecher']],pers:'2s',temp:'Imperativ',q:3,
+ ch:[['Herr,','V',3],['quäle','P',1],['den Verbrecher','AO']],note:'Vokativ der o-Deklination: -us wird zu -e (domine). Imperativ Singular = nur der Stamm: torquē.'},
+{lv:8,w:[['Dominī','V','Vok. Pl. m. von dominus, -ī – Herren! (Anrede)'],['respondēte','P','Imperativ Pl. von respondēre – antwortet!']],pers:'2p',temp:'Imperativ',q:3,
+ ch:[['Herren,','V',3],['antwortet','P',1]],note:'Im Plural sieht der Vokativ aus wie der Nominativ: dominī.'},
+{lv:8,w:[['Popule','V','Vok. Sg. m. von populus, -ī – Volk! (Anrede)'],['statim','AD','Adverb – sofort'],['tacē','P','Imperativ Sg. von tacēre – schweige!']],pers:'2s',temp:'Imperativ',q:3,
+ ch:[['Volk,','V',3],['schweige','P',1],['sofort','AD']],note:'Beim Befehl steht das Verb im Deutschen ganz vorn – nach der Anrede.'},
+{lv:8,w:[['Tandem','AD','Adverb – endlich'],['viam','AO','Akk. Sg. f. von via, -ae – Weg'],['augēte','P','Imperativ Pl. von augēre – vergrößert!']],pers:'2p',temp:'Imperativ',q:3,
+ ch:[['vergrößert','P',1],['endlich','AD'],['den Weg','AO']],note:'Kein Subjekt beim Befehl: Wer gemeint ist, zeigt die Endung (-te = ihr).'},
+{lv:8,w:[['Servī','V','Vok. Pl. m. von servus, -ī – Sklaven! (Anrede)'],['adeste','P','Imperativ Pl. von adesse – helft! (ad-es-te)'],['equīs','DO','Dat. Pl. m. von equus, -ī – Pferd (wem?)']],pers:'2p',temp:'Imperativ',q:3,
+ ch:[['Sklaven,','V',3],['helft','P',1],['den Pferden','DO']],note:'adesse (helfen) steht mit dem Dativ: Wem sollen sie helfen? Den Pferden.'},
+{lv:8,w:[['Clāmōrem','AO','Akk. Sg. m. von clāmor, -ōris – Geschrei'],['facite','P','Imperativ Pl. von facere – macht!']],pers:'2p',temp:'Imperativ',q:3,
+ ch:[['macht','P',1],['ein Geschrei','AO']],note:'facere: Imperativ Plural facite – macht!'},
+{lv:8,w:[['Tandem','AD','Adverb – endlich'],['tacē','P','Imperativ Sg. von tacēre – schweige!']],pers:'2s',temp:'Imperativ',q:3,
+ ch:[['schweige','P',1],['endlich','AD']],note:'tacē ist nur der Stamm: Imperativ Singular.'},
+// Stufe 9: Nebensätze und AcI – der ganze Nebensatz/AcI ist ein Satzglied (Adverbiale bzw. Akkusativobjekt); ein Genitiv darin bleibt Attribut
+{lv:9,ns:'AcI',w:[['Servus','S','Nom. Sg. m. von servus, -ī – Sklave'],['servam','AO','AcI: Akk. Sg. f. von serva, -ae – Sklavin. A = im dass-Satz das Subjekt.'],['clāmāre','AO','AcI: Infinitiv Präsens von clāmāre – schreien. I = im dass-Satz das Prädikat.'],['audit','P','3. Pers. Sg. Präsens von audīre – hören']],pers:'3s',temp:'Präsens',
+ ch:[['der Sklave','S'],['hört','P',1],['dass die Sklavin schreit','AO',4]],note:'AcI: A (servam) wird Subjekt, I (clāmāre) wird Prädikat im dass-Satz. Das Heft erlaubt auch: Der Sklave hört die Sklavin schreien.'},
+{lv:9,ns:'AcI',w:[['Dominus','S','Nom. Sg. m. von dominus, -ī – Herr'],['servōs','AO','AcI: Akk. Pl. m. von servus, -ī – Sklave. A = im dass-Satz das Subjekt.'],['bene','AO','AcI: Adverb – gut'],['labōrāre','AO','AcI: Infinitiv Präsens von labōrāre – arbeiten. I = im dass-Satz das Prädikat.'],['scit','P','3. Pers. Sg. Präsens von scīre – wissen']],pers:'3s',temp:'Präsens',
+ ch:[['der Herr','S'],['weiß','P',1],['dass die Sklaven gut arbeiten','AO',4]],note:'Nach Verben wie scīre (wissen), vidēre (sehen), audīre (hören) steht oft ein AcI.'},
+{lv:9,ns:'AcI',w:[['Claudia','S','Nom. Sg. f. – Claudia (Name)'],['amīcum','AO','AcI: Akk. Sg. m. von amīcus, -ī – Freund. A = im dass-Satz das Subjekt.'],['labōrāre','AO','AcI: Infinitiv Präsens von labōrāre – arbeiten. I = im dass-Satz das Prädikat.'],['scit','P','3. Pers. Sg. Präsens von scīre – wissen']],pers:'3s',temp:'Präsens',
+ ch:[['Claudia','S'],['weiß','P',1],['dass der Freund arbeitet','AO',4]],note:'1. A und I suchen. 2. „dass“ einsetzen. 3. A wird Subjekt, I wird Prädikat.'},
+{lv:9,ns:'AcI',w:[['Servus','S','Nom. Sg. m. von servus, -ī – Sklave'],['dominum','AO','AcI: Akk. Sg. m. von dominus, -ī – Herr. A = im dass-Satz das Subjekt.'],['venīre','AO','AcI: Infinitiv Präsens von venīre – kommen. I = im dass-Satz das Prädikat.'],['videt','P','3. Pers. Sg. Präsens von vidēre – sehen']],pers:'3s',temp:'Präsens',
+ ch:[['der Sklave','S'],['sieht','P',1],['dass der Herr kommt','AO',4]],note:'Der ganze AcI ist das Akkusativobjekt: Was sieht der Sklave? Dass der Herr kommt.'},
+{lv:9,ns:'AcI',w:[['Avus','S','Nom. Sg. m. von avus, -ī – Großvater'],['servum','AO','AcI: Akk. Sg. m. von servus, -ī – Sklave. A = im dass-Satz das Subjekt.'],['labōrāre','AO','AcI: Infinitiv Präsens von labōrāre – arbeiten. I = im dass-Satz das Prädikat.'],['videt','P','3. Pers. Sg. Präsens von vidēre – sehen']],pers:'3s',temp:'Präsens',
+ ch:[['der Großvater','S'],['sieht','P',1],['dass der Sklave arbeitet','AO',4]],note:'Achtung: servum ist hier nicht das Objekt von videt allein – servum labōrāre gehört als AcI zusammen.'},
+{lv:9,ns:'Nebensatz',w:[['Cūnctī','S','Nom. Pl. m. von cūnctus, -a, -um – alle. KNG zu discipulī.'],['discipulī','S','Nom. Pl. m. von discipulus, -ī – Schüler'],['magnōs','AO','Akk. Pl. m. von magnus, -a, -um – groß. KNG zu clāmōrēs.'],['clāmōrēs','AO','Akk. Pl. m. von clāmor, -ōris – Lärm, Geschrei'],['faciunt','P','3. Pers. Pl. Präsens von facere – machen'],['dum','AD','Nebensatz: dum – während (Temporalsatz)'],['magister','AD','Nebensatz: Nom. Sg. m. von magister, magistrī – Lehrer'],['ante','AD','Nebensatz: Präposition mit Akkusativ – vor'],['portam','AD','Nebensatz: Akk. Sg. f. von porta, -ae – Tor'],['lūdī','AT','Gen. Sg. m. von lūdus, -ī – der Schule (Attribut zu portam)'],['stat','AD','Nebensatz: 3. Pers. Sg. Präsens von stāre – stehen. Prädikat des Nebensatzes!']],pers:'3p',temp:'Präsens',
+ ch:[['alle Schüler','S'],['machen','P',1],['großen Lärm','AO'],['während der Lehrer vor dem Schultor steht','AD',4]],note:'dum leitet einen Temporalsatz ein (während). Der ganze Nebensatz sagt, wann etwas geschieht: Adverbiale.'},
+{lv:9,ns:'Nebensatz',w:[['Nisi','AD','Nebensatz: nisi – wenn nicht (Konditionalsatz)'],['statim','AD','Nebensatz: Adverb – sofort'],['urbem','AD','Nebensatz: Akk. Sg. f. von urbs, urbis – Stadt'],['relinquimus','AD','Nebensatz: 1. Pers. Pl. Präsens von relinquere – verlassen. Prädikat des Nebensatzes!'],['mors','S','Nom. Sg. f. von mors, mortis – Tod'],['misera','S','Nom. Sg. f. von miser, misera, miserum – erbärmlich. KNG zu mors.'],['nōs','AO','Personalpronomen, Akk. Pl. – uns'],['exspectat','P','3. Pers. Sg. Präsens von exspectāre – erwarten, warten auf']],pers:'3s',temp:'Präsens',
+ ch:[['wenn wir nicht sofort die Stadt verlassen','AD',4],['wartet','P',1],['ein erbärmlicher Tod','S'],['auf uns','AO']],note:'Steht der Nebensatz vorn, folgt im Deutschen sofort das Verb des Hauptsatzes: …, wartet ein erbärmlicher Tod auf uns.'},
+{lv:9,ns:'Nebensatz',w:[['Quia','AD','Nebensatz: quia – weil (Kausalsatz)'],['lūx','AD','Nebensatz: Nom. Sg. f. von lūx, lūcis – Licht'],['sōlis','AT','Gen. Sg. m. von sōl, sōlis – der Sonne (Attribut zu lūx)'],['nōndum','AD','Nebensatz: Adverb – noch nicht'],['dēfuit','AD','Nebensatz: 3. Pers. Sg. Perfekt von deesse – fehlen. Prädikat des Nebensatzes!'],['hominēs','S','Nom. Pl. m. von homō, hominis – Mensch'],['miserī','S','Nom. Pl. m. von miser, misera, miserum – unglücklich. KNG zu hominēs.'],['fugā','AD','Abl. Sg. f. von fuga, -ae – Flucht (Ablativ des Mittels)'],['salūtem','AO','Akk. Sg. f. von salūs, salūtis – Rettung. Objekt zum Infinitiv petere.'],['petere','AO','Infinitiv Präsens von petere – suchen. Infinitiv als Objekt.'],['voluērunt','P','3. Pers. Pl. Perfekt von velle – wollen']],pers:'3p',temp:'Perfekt',
+ ch:[['weil das Licht der Sonne noch nicht fehlte','AD',4],['wollten','P',1],['die unglücklichen Menschen','S'],['die Flucht ergreifen','AO',2]],note:'fugā salūtem petere – wörtlich „durch Flucht Rettung suchen“, im Heft: die Flucht ergreifen.'},
+{lv:9,ns:'Nebensatz',w:[['Cum','AD','Nebensatz: cum – (immer) wenn, als (Temporalsatz)'],['summus','AD','Nebensatz: Nom. Sg. m. von summus, -a, -um – höchster. KNG zu timor.'],['timor','AD','Nebensatz: Nom. Sg. m. von timor, -ōris – Angst'],['hominēs','AD','Nebensatz: Akk. Pl. m. von homō, hominis – Mensch'],['torsit','AD','Nebensatz: 3. Pers. Sg. Perfekt von torquēre – quälen. Prädikat des Nebensatzes!'],['auxilium','AO','Akk. Sg. n. von auxilium, -ī – Hilfe'],['Herculis','AT','Gen. Sg. m. – des Herkules (Attribut zu auxilium)'],['rogāvērunt','P','3. Pers. Pl. Perfekt von rogāre – bitten, fragen']],pers:'3p',temp:'Perfekt',
+ ch:[['immer wenn höchste Angst die Menschen quälte','AD',4],['baten','P',1],['sie','S'],['Herkules um Hilfe','AO']],note:'auxilium Herculis rogāre – wörtlich „die Hilfe des Herkules erbitten“, im Heft: Herkules um Hilfe bitten.'},
+{lv:9,ns:'Nebensatz',w:[['Etsī','AD','Nebensatz: etsī – auch wenn (Konzessivsatz)'],['Herculēs','AD','Nebensatz: Nom. Sg. m. – Herkules'],['Rōmānus','AD','Nebensatz: Nom. Sg. m. – Römer'],['nōn','AD','Nebensatz: Adverb – nicht'],['fuit','AD','Nebensatz: 3. Pers. Sg. Perfekt von esse – sein. Prädikat des Nebensatzes!'],['etiam','S','auch – gehört hier zu Rōmānī'],['Rōmānī','S','Nom. Pl. m. – die Römer'],['eī','DO','Dat. Sg. von is, ea, id – ihm (wem?)'],['monumenta','AO','Akk. Pl. n. von monumentum, -ī – Denkmal'],['aedificāvērunt','P','3. Pers. Pl. Perfekt von aedificāre – bauen']],pers:'3p',temp:'Perfekt',
+ ch:[['auch wenn Herkules kein Römer war','AD',4],['bauten','P',1],['ihm','DO'],['auch die Römer','S'],['Denkmäler','AO']],note:'Rōmānus nōn fuit – war kein Römer: nōn + Nomen übersetzt man oft mit „kein“.'},
+{lv:9,ns:'Nebensatz',w:[['Posteā','AD','Adverb – später'],['imperātōrēs','S','Nom. Pl. m. von imperātor, -ōris – Kaiser'],['Rōmānī','S','Nom. Pl. m. von Rōmānus, -a, -um – römisch. KNG zu imperātōrēs.'],['quia','AD','Nebensatz: quia – weil (Kausalsatz)'],['amōrem','AD','Nebensatz: Akk. Sg. m. von amor, -ōris – Liebe'],['populī','AT','Gen. Sg. m. von populus, -ī – des Volkes (Attribut zu amōrem)'],['in','AD','Nebensatz: Präposition mit Akkusativ – zu, gegenüber'],['eum','AD','Nebensatz: Akk. Sg. m. von is, ea, id – ihn'],['sēnsērunt','AD','Nebensatz: 3. Pers. Pl. Perfekt von sentīre – fühlen, wahrnehmen. Prädikat des Nebensatzes!'],['urbem','AO','Akk. Sg. f. von urbs, urbis – Stadt'],['statuīs','AD','Abl. Pl. f. von statua, -ae – Statue (Ablativ des Mittels)'],['eius','AT','Gen. Sg. von is, ea, id – dessen (Attribut zu statuīs)'],['ōrnāvērunt','P','3. Pers. Pl. Perfekt von ōrnāre – schmücken']],pers:'3p',temp:'Perfekt',
+ ch:[['später','AD'],['schmückten','P',1],['die römischen Kaiser','S'],['die Stadt','AO'],['mit dessen Statuen','AD'],['weil sie die Liebe des Volks zu ihm fühlten','AD',4]],note:'Im Lateinischen steht der Nebensatz mitten im Satz. Im Deutschen stellt man ihn ans Ende oder an den Anfang.'},
+{lv:9,ns:'Nebensatz',w:[['Quia','AD','Nebensatz: quia – weil (Kausalsatz)'],['Balbus','AD','Nebensatz: Nom. Sg. m. – Balbus (Name)'],['noster','AD','Nebensatz: Nom. Sg. m. von noster, nostra, nostrum – unser. KNG zu Balbus.'],['semper','AD','Nebensatz: Adverb – immer'],['bene','AD','Nebensatz: Adverb – gut'],['ēgit','AD','Nebensatz: 3. Pers. Sg. Perfekt von agere – handeln. Prädikat des Nebensatzes!'],['nunc','AD','Adverb – nun, jetzt'],['in','AD','Präposition – mit Ablativ: in (wo?)'],['summō','AD','Abl. Sg. m. von summus, -a, -um – höchster. KNG zu honōre.'],['honōre','AD','Abl. Sg. m. von honor, -ōris – Ehre'],['est','P','3. Pers. Sg. Präsens von esse – sein, stehen']],pers:'3s',temp:'Präsens',
+ ch:[['weil unser Balbus immer gut handelte','AD',4],['steht','P',1],['er','S'],['nun','AD'],['in höchster Ehre','AD']],note:'Das Subjekt des Hauptsatzes steckt in est: er (Balbus).'},
+{lv:9,ns:'Nebensatz',w:[['Prīscus','S','Nom. Sg. m. – Priscus (Name)'],['hodiē','AD','Adverb – heute'],['puerōs','AO','Akk. Pl. m. von puer, -ī – Junge'],['multīs','AD','Abl. Pl. n. von multus, -a, -um – viel. KNG zu verbīs.'],['verbīs','AD','Abl. Pl. n. von verbum, -ī – Wort (Ablativ des Mittels)'],['monet','P','3. Pers. Sg. Präsens von monēre – ermahnen'],['quia','AD','Nebensatz: quia – weil (Kausalsatz)'],['fīliī','AD','Nebensatz: Nom. Pl. m. von fīlius, -ī – Sohn'],['cum','AD','Nebensatz: Präposition mit Ablativ – mit'],['Secundō','AD','Nebensatz: Abl. Sg. m. – Secundus (Name)'],['forum','AD','Nebensatz: Akk. Sg. n. von forum, -ī – Marktplatz'],['basilicās','AD','Nebensatz: Akk. Pl. f. von basilica, -ae – Markthalle'],['templa','AD','Nebensatz: Akk. Pl. n. von templum, -ī – Tempel'],['oppidī','AT','Gen. Sg. n. von oppidum, -ī – der Stadt (Attribut zu templa)'],['vidēre','AD','Nebensatz: Infinitiv Präsens von vidēre – sehen'],['volunt','AD','Nebensatz: 3. Pers. Pl. Präsens von velle – wollen. Prädikat des Nebensatzes!']],pers:'3s',temp:'Präsens',
+ ch:[['Priscus','S'],['ermahnt','P',1],['heute','AD'],['die Jungen','AO'],['mit vielen Worten','AD'],['weil seine Söhne mit Secundus den Marktplatz, die Markthallen und die prächtigen Tempel der Stadt sehen wollen','AD',4]],note:'Ein langer Nebensatz ist trotzdem nur ein Satzglied: Er sagt, warum Priscus die Jungen ermahnt.'},
+{lv:9,ns:'Nebensatz',w:[['Itaque','AD','Adverb – deshalb'],['Zōsimum','AO','Akk. Sg. m. – Zosimus (Name)'],['servum','AT','Akk. Sg. m. von servus, -ī – Sklave. Apposition zu Zōsimum (besonderes Attribut).'],['vōbīscum','AD','vōbīs + cum = mit euch'],['dūcite','P','Imperativ Pl. von dūcere – führt!'],['dum','AD','Nebensatz: dum – während (Temporalsatz)'],['per','AD','Nebensatz: Präposition mit Akkusativ – durch'],['viās','AD','Nebensatz: Akk. Pl. f. von via, -ae – Straße'],['properātis','AD','Nebensatz: 2. Pers. Pl. Präsens von properāre – eilen. Prädikat des Nebensatzes!']],pers:'2p',temp:'Imperativ',q:4,
+ ch:[['deshalb','AD'],['führt','P',1],['den Sklaven Zosimus','AO'],['mit euch','AD'],[', während ihr durch die Straßen eilt','AD',2]],note:'Befehl und Nebensatz in einem Satz: dūcite ist das Prädikat des Hauptsatzes, properātis das des Nebensatzes.'},
+{lv:9,ns:'Nebensatz',w:[['Servus','S','Nom. Sg. m. von servus, -ī – Sklave'],['vōbīs','DO','Personalpronomen, Dat. Pl. – euch (wem?)'],['adesse','AO','Infinitiv Präsens von adesse – helfen. Infinitiv als Objekt.'],['vōsque','AO','Personalpronomen, Akk. Pl. – euch; -que = und'],['līberāre','AO','Infinitiv Präsens von līberāre – befreien. Infinitiv als Objekt.'],['potest','P','3. Pers. Sg. Präsens von posse – können'],['sī','AD','Nebensatz: sī – wenn, falls (Konditionalsatz)'],['fūr','AD','Nebensatz: Nom. Sg. m. von fūr, fūris – Dieb'],['pecūniam','AD','Nebensatz: Akk. Sg. f. von pecūnia, -ae – Geld'],['vestram','AD','Nebensatz: Akk. Sg. f. von vester, vestra, vestrum – euer. KNG zu pecūniam.'],['petit','AD','Nebensatz: 3. Pers. Sg. Präsens von petere – erstreben. Prädikat des Nebensatzes!']],pers:'3s',temp:'Präsens',
+ ch:[['der Sklave','S'],['kann','P',1],['euch helfen und euch befreien','AO'],['wenn der Dieb euer Geld erstrebt','AD',4]],note:'sī leitet einen Konditionalsatz ein: wenn, falls.'}
 ];
 if(!S.det)S.det={};
-const hidSubj=s=>!s.w.some(w=>w[1]==='S');
+const hidSubj=s=>s.temp!=='Imperativ'&&!s.w.some(w=>w[1]==='S');
 let ds=null,lupe=false;
 const GOAL=2,detToday=()=>S.dt&&S.dt.d===day()?S.dt.n:0;
 const nextSent=()=>{for(let i=0;i<D.length;i++)if(!S.det[i])return i;return -1};
@@ -766,9 +1031,14 @@ function dStart(i){
   lupe=false;$('dLupe').classList.remove('on');$('dInfo').innerHTML='';
   view('det');dRender();
 }
-function dOk(s,order){if(order.length<s.ch.length)return false;
-  if(order.length===2)return s.ch[order[1]][2]===1; // „sie lachen“ / „der Sklave lacht“
-  return s.ch[order[1]][2]===1}  // deutsch: Verb an 2. Stelle
+function dOk(s,o){if(o.length<s.ch.length)return false;const L=o.length-1;
+  // Marken: 1 = Verb, 2 = ans Ende, 3 = an den Anfang (denn, Anrede …), 4 = Nebensatz/AcI: an den Anfang oder ans Ende
+  if(s.ch.some((c,k)=>(c[2]===2&&o[L]!==k)||(c[2]===3&&o[0]!==k)||(c[2]===4&&o[0]!==k&&o[L]!==k)||(c[1]==='K'&&!c[2]&&(o[0]===k||o[L]===k))))return false;
+  // Bindewort und Anrede zählen nicht mit; Verb an 2. Stelle (q:2 Ja/Nein-Frage, q:3 Befehl: Verb vorn)
+  const r=o.filter(k=>!['K','V'].includes(s.ch[k][1]));return s.ch[r[s.q===2||s.q===3?0:1]][2]===1}
+// deutscher Satz aus den Bausteinen, mit Komma am Nebensatz und Satzzeichen
+function dSatz(s,o){const L=o.length-1;let t=o.map((k,i)=>{const c=s.ch[k];return c[2]===4?(i===0?c[0]+',':i===L?', '+c[0]:c[0]):c[0]}).join(' ').replace(/ ,/g,',');
+  return t.charAt(0).toUpperCase()+t.slice(1)+(s.q===1||s.q===2?'?':s.q>=3?'!':'.')}
 function dRender(){dBar();dWords();dTask()}
 function dBar(){$('dSteps').innerHTML=[1,2,3].map(k=>`<i class="${k<ds.step?'dn':k===ds.step?'on':''}"></i>`).join('');$('dSteps').setAttribute('aria-label',`Schritt ${Math.min(ds.step,3)} von 3`);
   const g=detToday();$('dGoal').textContent=`🎯 ${Math.min(g,GOAL)}/${GOAL}`;$('dGoal').classList.toggle('ok',g>=GOAL);$('dGoal').setAttribute('aria-label',`Tagesziel: ${g} von ${GOAL} Sätzen`)}
@@ -780,18 +1050,18 @@ const goalBox=()=>{const g=detToday();if(ds.goal)return `<div class="goal hit"><
   if(g<GOAL)return `<div class="goal"><b>🎯 Heute ${g} von ${GOAL} Sätzen</b><span class="dots">${Array.from({length:GOAL},(_,k)=>`<i class="${k<g?'on':''}"></i>`).join('')}</span><span>Noch ${GOAL-g} bis zum Tagesziel.</span></div>`;return ''};
 const dfb=()=>ds.fb?`<div class="fb ${ds.fb[0]}">${ds.fb[1]}</div>`:'';
 function dTask(){const s=D[ds.i];let h='';
-  if(ds.step===1&&!ds.pOk){h=`<span class="tag">🔎 Schritt 1 · Prädikat</span><p class="q">Tippe das Prädikat an.</p><p class="hint">Das Verb steht meist am Ende. Bei <i>esse</i> gehört das Prädikatsnomen dazu.</p><button class="btn go" data-d="c1">Prüfen</button>${dfb()}`}
+  if(ds.step===1&&!ds.pOk){h=`<span class="tag">🔎 Schritt 1 · Prädikat</span><p class="q">Tippe das Prädikat an.</p><p class="hint">Das Verb steht meist am Ende. Bei <i>esse</i> gehört das Prädikatsnomen dazu.${s.ns?` <b>${s.ns==='AcI'?'AcI':'Nebensatz'}: Tippe nur das Prädikat des Hauptsatzes an.</b>`:''}</p><button class="btn go" data-d="c1">Prüfen</button>${dfb()}`}
   else if(ds.step===1&&!ds.persOk){h=`<span class="tag">🔎 Schritt 1 · Person</span><p class="q">Welche Person?</p><div class="chs">${Object.entries(PERS).map(([k,v])=>`<button class="ch" data-pers="${k}">${v}</button>`).join('')}</div>${dfb()}`}
-  else if(ds.step===1){h=`<span class="tag">🔎 Schritt 1 · Tempus</span><p class="q">Welches Tempus?</p><div class="chs">${['Präsens','Imperfekt','Perfekt'].map(t=>`<button class="ch" data-temp="${t}">${t}</button>`).join('')}</div>${dfb()}`}
-  else if(ds.step===2){h=`<span class="tag">🎨 Schritt 2 · Färben</span><p class="q">Färbe die Satzglieder.</p><p class="hint">Farbe wählen, dann Wörter antippen. Was zusammengehört (KNG, Präposition + Nomen, Genitiv), bekommt dieselbe Farbe.</p>
-    <div class="chs">${['S','AO','DO','AD','X'].map(r=>`<button class="pal r-${r}${ds.role===r?' on':''}" data-r="${r}">${r==='X'?'Radierer':RN[r]}</button>`).join('')}</div>
-    <div class="chs"><button class="hidb${ds.hid?' on':''}" data-d="hid" aria-pressed="${ds.hid}">${ds.hid?'✓ ':''}Das Subjekt steckt im Prädikat</button></div><button class="btn go" data-d="c2">Prüfen</button>${dfb()}`}
+  else if(ds.step===1){h=`<span class="tag">🔎 Schritt 1 · Tempus</span><p class="q">Welches Tempus?</p><div class="chs">${['Präsens','Imperfekt','Perfekt','Imperativ'].map(t=>`<button class="ch" data-temp="${t}">${t==='Imperativ'?'Befehl (Imperativ)':t}</button>`).join('')}</div>${dfb()}`}
+  else if(ds.step===2){h=`<span class="tag">🎨 Schritt 2 · Färben</span><p class="q">Färbe die Satzglieder.</p><p class="hint">Farbe wählen, dann Wörter antippen. Was zusammengehört (KNG, Präposition + Nomen), bekommt dieselbe Farbe. Ein Nomen im Genitiv ist ein Attribut. Bindewörter, die Sätze verbinden (sed, nam, autem), sind kein Satzglied: Farbe „Bindewort“. Die Anrede (Vokativ) ist auch kein Satzglied: Farbe „Anrede“.${s.ns?`</p><p class="hint"><b>${s.ns==='AcI'?'AcI: Der ganze AcI ist das Akkusativobjekt – seine Wörter bekommen diese Farbe.':'Nebensatz: Der ganze Nebensatz ist ein Satzglied (Adverbiale) – seine Wörter bekommen diese Farbe.'}</b> Nur ein Genitiv bleibt Attribut.`:''}</p>
+    <div class="chs">${['S','AO','DO','AD','AT','K','V','X'].map(r=>`<button class="pal r-${r}${ds.role===r?' on':''}" data-r="${r}">${r==='X'?'Radierer':RN[r]}</button>`).join('')}</div>
+    <div class="chs${s.temp==='Imperativ'?' hide':''}"><button class="hidb${ds.hid?' on':''}" data-d="hid" aria-pressed="${ds.hid}">${ds.hid?'✓ ':''}Das Subjekt steckt im Prädikat</button></div><button class="btn go" data-d="c2">Prüfen</button>${dfb()}`}
   else if(ds.step===3){const chip=(k,c,a)=>`<button class="de r-${s.ch[k][1]}${c}" data-${a}="${k}">${s.ch[k][0]}</button>`;
     h=`<span class="tag">🧩 Schritt 3 · Deutsch</span><p class="q">Bau den deutschen Satz.</p><p class="hint">Die Satzglieder sind schon übersetzt.${hidSubj(s)?' Das versteckte Subjekt ist jetzt auch dabei.':''}</p>
     <div class="build">${ds.built.map(k=>chip(k,'','u')).join('')}</div><div class="chs">${ds.bank.map(k=>chip(k,ds.built.includes(k)?' used':'','b')).join('')}</div>
     <button class="btn go" data-d="c3">Prüfen</button><div class="gap"></div><button class="btn soft" data-d="clr">Neu anfangen</button>${dfb()}`}
-  else{const n=stars(5,ds.err),t=ds.built.map(k=>s.ch[k][0]).join(' ');
-    h=`<div class="done" style="padding-top:0"><h2 class="rom">${n===3?'Fall gelöst!':'Geschafft!'}</h2><p class="solx">${t.charAt(0).toUpperCase()+t.slice(1)}.</p><div class="stars bigst" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(3-n)}</span></div></div>
+  else{const n=stars(5,ds.err);
+    h=`<div class="done" style="padding-top:0"><h2 class="rom">${n===3?'Fall gelöst!':'Geschafft!'}</h2><p class="solx">${dSatz(s,ds.built)}</p><div class="stars bigst" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}<span style="opacity:.25">${'★'.repeat(3-n)}</span></div></div>
     ${goalBox()}<div class="merke"><b>Merke:</b> ${s.note}</div>${n<3?'<button class="btn soft" data-d="redo">🥇 Nochmal – Gold holen</button><div class="gap"></div>':''}<button class="btn go" data-d="next">${nextSent()<0?'Fertig':detToday()>=GOAL?'Weiter üben':'Nächster Satz'}</button><div class="gap"></div><button class="btn soft" data-d="home">${detToday()>=GOAL?'Fertig für heute':'Pause – zurück'}</button>`}
   $('dTask').innerHTML=h}
 function dInfo(k){const w=D[ds.i].w[k];$('dInfo').innerHTML=`<b>${w[0]}</b>${w[2]}`}
@@ -799,7 +1069,7 @@ function dAct(a){const s=D[ds.i];ds.bad=new Set();
   if(a==='c1'){const want=s.w.map((w,k)=>w[1]==='P'?k:-1).filter(k=>k>=0),got=[...ds.sel];
     const extra=got.filter(k=>!want.includes(k)),miss=want.filter(k=>!ds.sel.has(k));
     if(!got.length)ds.fb=['no','Tippe zuerst ein Wort an.'];
-    else if(extra.length){ds.err++;extra.forEach(k=>ds.bad.add(k));ds.fb=['no','Das gestrichelte Wort ist kein Prädikat. Such eine Verbendung wie -t, -nt, -mus, -bat oder -ērunt.']}
+    else if(extra.length){ds.err++;extra.forEach(k=>ds.bad.add(k));ds.fb=['no','Das gestrichelte Wort ist kein Prädikat. Such eine Verbendung wie -t, -nt, -mus, -bat oder -ērunt. Ein Infinitiv (-re) ist kein Prädikat.']}
     else if(miss.length){ds.err++;ds.fb=['no','Fast! Zum Prädikat gehört noch ein Wort. Bei esse zählt das Prädikatsnomen mit.']}
     else{ds.pOk=true;ds.fb=['ok','Richtig, das ist das Prädikat!']}}
   else if(a==='hid'){ds.hid=!ds.hid;ds.fb=null}
@@ -827,7 +1097,7 @@ $('det').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
     if(ds.step===2&&s.w[k][1]!=='P'){if(ds.role==='X'||ds.paint[k]===ds.role)delete ds.paint[k];else ds.paint[k]=ds.role;ds.bad.delete(k);ds.fb=null;dWords();dTask();return}
     return dInfo(k)}
   if(d.pers){const s=D[ds.i];if(d.pers===s.pers){ds.persOk=true;ds.fb=['ok','Richtig! Jetzt das Tempus.']}else{ds.err++;b.classList.add('wrong');ds.fb=['no','Noch nicht. Endungen: -ō/-m ich · -s du · -t er · -mus wir · -tis ihr · -nt sie.'];$('dTask').querySelector('.fb')?.remove();$('dTask').insertAdjacentHTML('beforeend',dfb());return}dTask();return}
-  if(d.temp){const s=D[ds.i];if(d.temp===s.temp){ds.step=2;ds.fb=null;dRender()}else{ds.err++;b.classList.add('wrong');ds.fb=['no','Noch nicht. -ba- zeigt Imperfekt. Ein Perfektstamm mit Endungen wie -it oder -ērunt zeigt Perfekt.'];$('dTask').querySelector('.fb')?.remove();$('dTask').insertAdjacentHTML('beforeend',dfb())}return}
+  if(d.temp){const s=D[ds.i];if(d.temp===s.temp){ds.step=2;ds.fb=null;dRender()}else{ds.err++;b.classList.add('wrong');ds.fb=['no','Noch nicht. -ba- zeigt Imperfekt. Ein Perfektstamm mit Endungen wie -it oder -ērunt zeigt Perfekt. Befehl (Imperativ): nur der Stamm (Sg.) oder Stamm + -te (Pl.).'];$('dTask').querySelector('.fb')?.remove();$('dTask').insertAdjacentHTML('beforeend',dfb())}return}
   if(d.r){ds.role=d.r;dTask();return}
   if(d.b!==undefined&&ds.step===3){const k=+d.b;if(!ds.built.includes(k))ds.built.push(k);ds.fb=null;dTask();return}
   if(d.u!==undefined&&ds.step===3){const k=+d.u;ds.built=ds.built.filter(x=>x!==k);ds.fb=null;dTask();return}
@@ -835,7 +1105,7 @@ $('det').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 function dHome(){view('dhome');const nx=nextSent(),st=starSum(),n=Object.keys(S.det).length;
   let h=`<p class="intro">${n} von ${D.length} Sätzen gelöst. Tippe einen Satz an.</p>`,lv=0;
   D.forEach((s,i)=>{if(s.lv!==lv){lv=s.lv;h+=`<div class="lv">Stufe ${lv}</div>`}const k=S.det[i]||0;
-    h+=`<button class="li" data-sent="${i}"><b>${i+1}</b><span class="la">${s.w.map(w=>w[0]).join(' ')}</span>${k?stG(k):i===nx?'<em class="st st-next">Als Nächstes</em>':''}</button>`});
+    h+=`<button class="li" data-sent="${i}"><b>${i+1}</b><span class="la">${s.w.map(w=>w[0]).join(' ')}${s.q===1||s.q===2?'?':s.q>=3?'!':''}</span>${k?stG(k):i===nx?'<em class="st st-next">Als Nächstes</em>':''}</button>`});
   $('dBody').innerHTML=h}
 $('dBody').addEventListener('click',e=>{const b=e.target.closest('[data-sent]');if(b){dStart(+b.dataset.sent)}});
 function lat(){view('lat');const nr=Object.keys(S.done).length,nd=Object.keys(S.det).length,st=starSum(),T=todayTasks().map(x=>({...x,k:x.k.replace('Latein · ','')})),nx=nextRecap();
@@ -846,7 +1116,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(
 
 // ---------- Fächer mit Klassenarbeiten (Inhalte in faecher/<fach>-<klasse>-<thema>.js) ----------
 // Fächer mit Klassenarbeiten (Fach + Klasse = Schlüssel im Profil). Jede Klassenarbeit liegt in faecher/<…>.js (window.KA).
-const FAECHER={eng7:{name:'Englisch',kl:7,ic:'🇬🇧',lang:1},mus3:{name:'Musik',kl:3,ic:'🎺'},ges7:{name:'Geschichte',kl:7,ic:'🏺'},ium7:{name:'IuM',kl:7,ic:'💻'}};
+const FAECHER={eng7:{name:'Englisch',kl:7,ic:'🇬🇧',lang:1},mat7:{name:'Mathe',kl:7,ic:'📐',lang:1},mus3:{name:'Musik',kl:3,ic:'🎺'},ges7:{name:'Geschichte',kl:7,ic:'🏺'},ium7:{name:'IuM',kl:7,ic:'💻'}};
 const KAS=window.KA||[];
 let MU=null;const useKA=id=>(MU=KAS.find(k=>k.id===id)||null),kasOf=f=>KAS.filter(k=>k.fach===f);
 const kaFaecher=()=>((prof()&&prof().sub)||[]).filter(f=>FAECHER[f]&&kasOf(f).length);
@@ -916,6 +1186,7 @@ function mus(){view('mus');$('kaT').textContent=MU.name;$('kaS').textContent=`${
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
 // ---------- 📝 KA-Vorbereitung (im Code „Fokus“, fk): Themen für eine Klassenarbeit auswählen ----------
 // Allgemein für jeden Kurs mit Kapiteln (MU.lessons, Fortschritt muS()): muS().fk={ids:[kapitel …],ex:'JJJJ-MM-TT'|'',dn:{kapitel:datum}}.
+// xtra(i,k) in fkTasks = zusätzliche Karten je Thema von heute (Mathe: Buchaufgaben), MU.c = Farbe der Karten.
 // Beliebig viele Themen. dn = in dieser Vorbereitung schon geübt. Mit Datum: Themen bis zum Vortag verteilt (wird es knapp: mehrere pro Tag),
 // auch am Wochenende; ohne Datum: ein Thema pro Tag (Wochenende nur Mix). Danach jeden Tag der KA-Mix (8 Aufgaben). Nach dem Datum endet sie von selbst.
 let fkS=null;
@@ -942,10 +1213,12 @@ function fkVokOpen(after){const f=fkGet();if(!f||!f.vok)return after();vkA=after
   ${dn?'<p class="exsel">✅ Für heute gelernt!</p>':'<button class="btn go mgo" data-vkok>✓ Gelernt</button>'}</div>`)}
 sheet.addEventListener('click',e=>{if(!vkA)return;if(e.target.closest('[data-vkok]')){const f=fkGet();f.vd=f.vd||{};f.vd[day()]=1;save();sheet.classList.add('hide');const a=vkA;vkA=null;confetti();return a()}
   if(e.target===sheet||e.target.closest('[data-close]'))vkA=null});
-const fkGet=()=>{const m=muS(),f=m.fk,t=day();if(f&&f.ex&&f.ex<t){delete m.fk;save();return null}if(f&&!f.dn)f.dn={};return f||null};
+const fkGet=()=>{const m=muS(),f=m.fk,t=day();if(f&&f.ex&&f.ex<t){if(f.ka)(m.kx||(m.kx=[])).push(f.ka);delete m.fk;save();return null}if(f&&!f.dn)f.dn={};return f||null};
 const fkPool=()=>{const f=fkGet(),d=muS().done,t=day();return f.ids.filter(i=>MU.lessons[i]&&(d[i]&&d[i].date!==t||f.dn[i]&&f.dn[i]!==t)).flatMap(li=>MU.lessons[li].steps.map((s,si)=>s[0]!=='card'?li+'.'+si:null).filter(Boolean))};
-const fkPlan=f=>{const t=day(),ids=f.ids.filter(i=>MU.lessons[i]).sort((a,b)=>a-b),rest=ids.filter(i=>!f.dn[i]),tod=ids.filter(i=>f.dn[i]===t),left=f.ex?Math.max(1,dDiff(t,f.ex)):0,todo=rest.length+tod.length;
-  return{ids,rest,tod,left,per:f.ex?Math.max(1,Math.ceil(todo/left)):1}};
+// Reihenfolge der Themen: Nummer oder Feld n (später eingefügte Themen). Fertige KA (Mathe, f.ka): Training zählt mit pk Paketen mit, letzter Tag bleibt frei für den Test.
+const fkO=i=>MU.lessons[i].n||i;
+const fkPlan=f=>{const t=day(),ids=f.ids.filter(i=>MU.lessons[i]).sort((a,b)=>fkO(a)-fkO(b)),rest=ids.filter(i=>!f.dn[i]),tod=ids.filter(i=>f.dn[i]===t),left=f.ex?Math.max(1,dDiff(t,f.ex)):0,todo=rest.length+tod.length,X=MU===MA&&f.ka&&left!==1?maTr(f):null,pk=X?X.pk:0;
+  return{ids,rest,tod,left,todo,pk,per:f.ex?Math.max(1,Math.ceil((todo+pk)/(X?left-1:left))):1}};
 // Fester Plan (mit Datum): Kapitel der Reihe nach auf die Lerntage bis zum Vortag verteilt. gz[datum] = 0 frei · 1 kurz (1 Kapitel) · 2 viel (2 Kapitel), Standard 1.
 // Reicht die Zeit nicht: die übrigen Kapitel kommen der Reihe nach zusätzlich auf die Lerntage (tight = „es wird knapp“).
 function fkMk(rest,gz,ex){const t=day(),D=[],d={};for(let x=t;x<ex;x=dAdd(x,1)){const c=gz[x]??1;if(c)D.push([x,c])}if(!D.length)D.push([t,1]);
@@ -954,24 +1227,24 @@ function fkMk(rest,gz,ex){const t=day(),D=[],d={};for(let x=t;x<ex;x=dAdd(x,1)){
 const fkWhen=(f,i)=>{for(const x in f.pl.d)if(f.pl.d[x].includes(i))return x;return day()};
 const fkMixN=()=>fkPlan(fkGet()).rest.length?MIXN:8;
 // Aufgaben von heute im Fokus (ersetzt den normalen Plan). K = Präfix der Anzeige, A = Aktion (z. B. 'e'), lab(i) = Kapitel-Name
-function fkTasks(K,A,lab){const f=fkGet();if(!f)return null;const m=muS(),L=MU.lessons,t=day(),T=[],P=fkPlan(f);
-  if(f.ex===t)return[{c:'teal',ic:'🍀',k:K+'📝 KA-Vorbereitung',t:'Heute ist die Klassenarbeit!',m:'Viel Erfolg – du hast gut geübt.',dn:1,a:A}];
-  const vk=f.vok&&!(f.vf&&f.vf[t])?{c:'teal',ic:'📖',k:K+'📝 KA-Vorbereitung',t:'Vokabeln lernen',m:f.vd&&f.vd[t]?'Geschafft!':fkVok(f).join(' · ').replace(/<[^>]+>/g,''),dn:f.vd&&f.vd[t]?1:0,a:A+'|v'}:null;
+function fkTasks(K,A,lab,xtra){const f=fkGet();if(!f)return null;const C=MU.c||'teal',m=muS(),L=MU.lessons,t=day(),T=[],P=fkPlan(f);
+  if(f.ex===t)return[{c:C,ic:'🍀',k:K+'📝 KA-Vorbereitung',t:'Heute ist die Klassenarbeit!',m:'Viel Erfolg – du hast gut geübt.',dn:1,a:A}];
+  const vk=f.vok&&!(f.vf&&f.vf[t])?{c:C,ic:'📖',k:K+'📝 KA-Vorbereitung',t:'Vokabeln lernen',m:f.vd&&f.vd[t]?'Geschafft!':fkVok(f).join(' · ').replace(/<[^>]+>/g,''),dn:f.vd&&f.vd[t]?1:0,a:A+'|v'}:null;
   const k=K+'📝 KA-Vorbereitung'+(f.ex?` · ${dDiff(t,f.ex)===1?'Arbeit morgen':'noch '+dDiff(t,f.ex)+' Tage'}`:'');
   if(f.ex&&f.pl){const cap=(f.gz||{})[t]??1,due=cap?P.rest.filter(i=>fkWhen(f,i)<=t):[],mix=cap&&due.length+P.tod.length<=1;
-    if(m.rv===t)T.push({c:'teal',ic:'⏱️',k,t:'KA-Mix',m:'Geschafft!',dn:1,a:A+'|m'});
-    else if(mix&&fkPool().length)T.push({c:'teal',ic:'⏱️',k,t:`KA-Mix · ${fkMixN()} Aufgaben`,m:P.rest.length?'aus deinen KA-Themen · ca. 3 Minuten':'Wiederholung aller KA-Themen · ca. 5 Minuten',a:A+'|m'});
+    if(m.rv===t)T.push({c:C,ic:'⏱️',k,t:'KA-Mix',m:'Geschafft!',dn:1,a:A+'|m'});
+    else if(mix&&fkPool().length)T.push({c:C,ic:'⏱️',k,t:`KA-Mix · ${fkMixN()} Aufgaben`,m:P.rest.length?'aus deinen KA-Themen · ca. 3 Minuten':'Wiederholung aller KA-Themen · ca. 5 Minuten',a:A+'|m'});
     if(vk)T.push(vk);
     const ka=(MU.KA||[]).find(x=>x.id===f.ka);if(ka&&ka.er&&f.er)for(const q in f.er){const e=ka.er[+q.split('.')[0]],x=f.er[q],dn=f.ed&&f.ed[q];
-      if(dn===t)T.push({c:'teal',ic:e.ic,k,t:e.t,m:'Geschafft!',dn:1,a:A+'|r'+q});else if(!dn&&x<=t&&cap)T.push({c:'teal',ic:e.ic,k,t:e.t,m:(x<t?'⏰ nachholen · ':'')+'Erinnerung · zum Abhaken',a:A+'|r'+q})}
-    P.tod.forEach(i=>T.push({c:'teal',ic:L[i].ic,k,t:L[i].t,m:'Geschafft!',dn:1,a:A}));
-    due.forEach(i=>T.push({c:'teal',ic:L[i].ic,k,t:L[i].t,m:`${fkWhen(f,i)<t?'⏰ nachholen · ':''}${lab(i).replace(/ von \d+/,'')} · Merk-Karte + Übungen`,a:A+'|'+i}));
+      if(dn===t)T.push({c:C,ic:e.ic,k,t:e.t,m:'Geschafft!',dn:1,a:A+'|r'+q});else if(!dn&&x<=t&&cap)T.push({c:C,ic:e.ic,k,t:e.t,m:(x<t?'⏰ nachholen · ':'')+'Erinnerung · zum Abhaken',a:A+'|r'+q})}
+    P.tod.forEach(i=>{T.push({c:C,ic:L[i].ic,k,t:L[i].t,m:'Geschafft!',dn:1,a:A});if(xtra)T.push(...xtra(i,k))});
+    due.forEach(i=>{T.push({c:C,ic:L[i].ic,k,t:L[i].t,m:`${fkWhen(f,i)<t?'⏰ nachholen · ':''}${lab(i).replace(/ von \d+/,'')} · Merk-Karte + Übungen`,a:A+'|'+i});if(xtra)T.push(...xtra(i,k))});
     return T}
-  if(m.rv===t)T.push({c:'teal',ic:'⏱️',k,t:'KA-Mix',m:'Geschafft!',dn:1,a:A+'|m'});
-  else if(fkPool().length)T.push({c:'teal',ic:'⏱️',k,t:`KA-Mix · ${fkMixN()} Aufgaben`,m:P.rest.length?'aus deinen KA-Themen · ca. 3 Minuten':'Wiederholung aller KA-Themen · ca. 5 Minuten',a:A+'|m'});
+  if(m.rv===t)T.push({c:C,ic:'⏱️',k,t:'KA-Mix',m:'Geschafft!',dn:1,a:A+'|m'});
+  else if(fkPool().length)T.push({c:C,ic:'⏱️',k,t:`KA-Mix · ${fkMixN()} Aufgaben`,m:P.rest.length?'aus deinen KA-Themen · ca. 3 Minuten':'Wiederholung aller KA-Themen · ca. 5 Minuten',a:A+'|m'});
   if(vk)T.push(vk);
-  P.tod.forEach(i=>T.push({c:'teal',ic:L[i].ic,k,t:L[i].t,m:'Geschafft!',dn:1,a:A}));
-  if(f.ex||!isWeekend())P.rest.slice(0,Math.max(0,P.per-P.tod.length)).forEach(i=>T.push({c:'teal',ic:L[i].ic,k,t:L[i].t,m:`${lab(i).replace(/ von \d+/,'')} · Merk-Karte + Übungen`,a:A+'|'+i}));
+  P.tod.forEach(i=>{T.push({c:C,ic:L[i].ic,k,t:L[i].t,m:'Geschafft!',dn:1,a:A});if(xtra)T.push(...xtra(i,k))});
+  if(f.ex||!isWeekend())P.rest.slice(0,Math.max(0,P.per-P.tod.length)).forEach(i=>{T.push({c:C,ic:L[i].ic,k,t:L[i].t,m:`${lab(i).replace(/ von \d+/,'')} · Merk-Karte + Übungen`,a:A+'|'+i});if(xtra)T.push(...xtra(i,k))});
   return T}
 // Kalender (deutsch, Mo zuerst) für das Datum
 function fkCal(){const t=day(),dw=(pd(t).getDay()+6)%7,st=dAdd(t,fkS.off*42-dw),cells=[];
@@ -979,18 +1252,18 @@ function fkCal(){const t=day(),dw=(pd(t).getDay()+6)%7,st=dAdd(t,fkS.off*42-dw),
     cells.push(`<button class="cday${x===fkS.ex?' sel':''}${x===t?' tod':''}" data-fkd="${x}"${x<=t?' disabled':''} aria-label="${dFmt(x)}">${dd.getDate()}${lbl}</button>`)}
   const a=pd(st),z=pd(dAdd(st,41)),head=a.getMonth()===z.getMonth()?`${MON[a.getMonth()]} ${a.getFullYear()}`:`${MON[a.getMonth()]} – ${MON[z.getMonth()]} ${z.getFullYear()}`;
   return `<div class="calh"><button class="calb" data-fko="-1"${fkS.off?'':' disabled'} aria-label="Früher">‹</button><b>${head}</b><button class="calb" data-fko="1" aria-label="Später">›</button></div><div class="cal">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(w=>`<i>${w}</i>`).join('')}${cells.join('')}</div>`}
-function fkHtml(){const L=MU.lessons,n=fkS.ids.length,t=day(),left=fkS.ex?dDiff(t,fkS.ex):0,per=fkS.ex?Math.ceil(n/Math.max(1,left)):1;
-  return `<div class="fksh"><h2>📝 Auf die KA vorbereiten</h2><p>Welche Themen kommen in der Klassenarbeit dran? Tippe sie an – die App verteilt sie bis zum Termin.</p>
+function fkHtml(){const L=MU.lessons,n=fkS.ids.length,t=day(),left=fkS.ex?dDiff(t,fkS.ex):0,ka=MU===MA&&fkS.ka&&MA.ka.find(k=>k.id===fkS.ka),kx=ka&&left!==1,per=fkS.ex?Math.ceil((n+(kx?Math.ceil(ka.tr.length/TRN):0))/Math.max(1,kx?left-1:left)):1;
+  return `<div class="fksh${MU===MA?' ma':''}"><h2>📝 ${ka?ka.name:'Auf die KA vorbereiten'}</h2><p>${ka?'Die Themen sind schon ausgewählt. Tippe nur noch unten das Datum an.':'Welche Themen kommen in der Klassenarbeit dran? Tippe sie an – die App verteilt sie bis zum Termin.'}</p>
   ${(MU.KA||[]).map(k=>`<button class="opt pre fkp${fkS.ka===k.id?' on':''}" data-fkka="${k.id}"><span class="onum">${fkS.ka===k.id?'✓':''}</span><span><b>📋 ${k.t}</b><br><small>Themen und Vokabeln vom Blatt übernehmen</small></span></button>${fkS.ka===k.id?`<div class="falle" style="border-color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,var(--card))"><b>Was musst du können?</b><ul>${k.was.map(w=>`<li>${w}</li>`).join('')}</ul>${k.vok?`📖 Vokabeln jeden Tag: neu S. ${k.vok.neu[0]}–${k.vok.neu[1]}, Wiederholung S. ${k.vok.alt[0]}–${k.vok.alt[1]}`:''}${k.er?`<br>🔔 Erinnerungen in der letzten Woche: ${k.er.map(e=>`${e.ic} ${e.t} (${e.n}×)`).join(', ')}`:''}</div>`:''}`).join('')}
   <span class="lbl">Welche Themen? <span class="fkn">${n} gewählt</span></span>
-  ${fkS.groups.map(([h,ix])=>`<div class="kzh">${h}</div><div class="opts">${ix.map(i=>{const on=fkS.ids.includes(i);return `<button class="opt pre fkp${on?' on':''}" data-fki="${i}" aria-pressed="${on}"><span class="onum">${on?'✓':''}</span>${L[i].ic} ${L[i].t}</button>`}).join('')}</div>`).join('')}
+  ${fkS.groups.map(([h,ix])=>`<div class="kzh">${h}</div><div class="opts">${[...ix].sort((a,b)=>fkO(a)-fkO(b)).map(i=>{const on=fkS.ids.includes(i);return `<button class="opt pre fkp${on?' on':''}" data-fki="${i}" aria-pressed="${on}"><span class="onum">${on?'✓':''}</span>${L[i].ic} ${L[i].t}</button>`}).join('')}</div>`).join('')}
   <span class="lbl">Wann ist die KA? <small style="font-weight:700;color:var(--mute)">(freiwillig)</small></span>${fkCal()}
   <p class="exsel">${fkS.ex?`📝 Arbeit am <b>${pd(fkS.ex).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</b> <button class="link" data-fkd="">ohne Datum</button>`:'Ohne Datum – tippe den Tag der Klassenarbeit an.'}</p>
-  ${fkGzDays()}${fkVkDays()}
-  ${n&&!fkS.ex?`<p class="hint">🗓️ ${fkS.ex?`${n} ${n===1?'Thema':'Themen'} in ${left} ${left===1?'Tag':'Tagen'} → ${per} ${per===1?'Thema':'Themen'} pro Tag${per>1?' (es wird knapp)':''}`:`Jeden Tag ein Thema (${n} Tage)`}, dazu der KA-Mix. Danach jeden Tag der KA-Mix zum Wiederholen.</p>`:''}
+  ${MU===MA?'':fkGzDays()+fkVkDays()}
+  ${n&&(MU===MA||!fkS.ex)?`<p class="hint">🗓️ ${ka?`Zuerst die Themen, dann das Training im Buch${fkS.ex?`: ${per} ${per===1?'Einheit':'Einheiten'} pro Tag${per>2?' (es wird knapp)':''}`:''}. Am Tag davor der Test im Buch.</p>`:`${fkS.ex?`${n} ${n===1?'Thema':'Themen'} in ${left} ${left===1?'Tag':'Tagen'} → ${per} ${per===1?'Thema':'Themen'} pro Tag${per>1?' (es wird knapp)':''}`:`Jeden Tag ein Thema (${n} Tage)`}, dazu der KA-Mix. Danach jeden Tag der KA-Mix zum Wiederholen.</p>`}`:''}
   <button class="btn go mgo" data-fksave${n?'':' disabled'}>${n?'Vorbereitung starten':'Erst Themen antippen'}</button>
   ${muS().fk?'<div class="row"><button class="link" data-fkdel>Vorbereitung beenden</button></div>':''}</div>`}
-function fkOpen(groups,after){const f=fkGet();fkS={ids:f?f.ids.slice():[],ex:f?f.ex||'':'',ka:f&&f.ka||'',vf:{...(f&&f.vf||{})},gz:{...(f&&f.gz||{})},off:0,groups,after};
+function fkOpen(groups,after,ka){const f=fkGet(),nw=ka&&(!f||f.ka!==ka.id);fkS={ka:ka?ka.id:f&&f.ka||'',ids:nw?ka.ids.slice():f?f.ids.slice():[],ex:f?f.ex||'':'',vf:{...(f&&f.vf||{})},gz:{...(f&&f.gz||{})},off:0,groups,after};
   if(fkS.ex)fkS.off=Math.max(0,Math.floor(dDiff(dAdd(day(),-((pd(day()).getDay()+6)%7)),fkS.ex)/42));openSheet(fkHtml());panel.scrollTop=0}
 // Vokabel-Tage: jeder Tag bis zur Arbeit antippbar 📖 ↔ 💤 frei (fkS.vf / fk.vf = {datum:1} = frei)
 function fkGzDays(){if(!fkS.ex)return'';const t=day();let d='<span></span>'.repeat((pd(t).getDay()+6)%7);
@@ -1008,8 +1281,11 @@ sheet.addEventListener('click',e=>{if(!fkS)return;let b;
   if(b=e.target.closest('[data-fki]')){const i=+b.dataset.fki,n=fkS.ids.indexOf(i);if(n>=0)fkS.ids.splice(n,1);else fkS.ids.push(i);return fkRe()}
   if(b=e.target.closest('[data-fkd]')){fkS.ex=b.dataset.fkd;return fkRe()}
   if(b=e.target.closest('[data-fko]')){fkS.off=Math.max(0,fkS.off+ +b.dataset.fko);return fkRe()}
-  if(e.target.closest('[data-fksave]')){if(!fkS.ids.length)return;const m=muS(),old=m.fk&&m.fk.dn||{},vd=m.fk&&m.fk.vd||{},dn={};fkS.ids.forEach(i=>{if(old[i])dn[i]=old[i]});
-    const ka=(MU.KA||[]).find(x=>x.id===fkS.ka);m.fk={ids:fkS.ids.slice().sort((a,b)=>a-b),ex:fkS.ex,dn};if(fkS.ex){m.fk.gz={};for(const x in fkS.gz)if(x>=day()&&x<fkS.ex)m.fk.gz[x]=fkS.gz[x];m.fk.pl=fkMk(m.fk.ids.filter(i=>!dn[i]),m.fk.gz,fkS.ex)}const kv=(MU.KA||[]).find(x=>x.id===fkS.ka);if(kv&&kv.er&&fkS.ex){m.fk.er=fkErPlan(kv.er,m.fk.gz,fkS.ex);m.fk.ed=muS().fk&&muS().fk.ed||{}}if(ka){m.fk.ka=ka.id;if(ka.vok){m.fk.vok=ka.vok;m.fk.vd=vd;m.fk.vf={};for(const x in fkS.vf)if(x>=day()&&(!fkS.ex||x<fkS.ex))m.fk.vf[x]=1}}save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
+  if(e.target.closest('[data-fksave]')){if(!fkS.ids.length)return;const m=muS(),old=m.fk&&m.fk.dn||{},vd=m.fk&&m.fk.vd||{},ed=m.fk&&m.fk.ed||{},dn={};fkS.ids.forEach(i=>{if(old[i])dn[i]=old[i]});
+    m.fk={ids:fkS.ids.slice().sort((a,b)=>a-b),ex:fkS.ex,dn,...(fkS.ka?{ka:fkS.ka}:{})};
+    if(MU!==MA&&fkS.ex){m.fk.gz={};for(const x in fkS.gz)if(x>=day()&&x<fkS.ex)m.fk.gz[x]=fkS.gz[x];m.fk.pl=fkMk(m.fk.ids.filter(i=>!dn[i]).sort((a,b)=>fkO(a)-fkO(b)),m.fk.gz,fkS.ex)}
+    const kv=(MU.KA||[]).find(x=>x.id===fkS.ka);if(kv){if(kv.vok){m.fk.vok=kv.vok;m.fk.vd=vd;m.fk.vf={};for(const x in fkS.vf)if(x>=day()&&(!fkS.ex||x<fkS.ex))m.fk.vf[x]=1}if(kv.er&&fkS.ex){m.fk.er=fkErPlan(kv.er,m.fk.gz||{},fkS.ex);m.fk.ed=ed}}
+    save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
   if(e.target.closest('[data-fkdel]')){delete muS().fk;save();const a=fkS.after;fkS=null;sheet.classList.add('hide');return a()}
   if(e.target===sheet||e.target.closest('[data-close]'))fkS=null});
 // ---------- Englisch (Sprache): Zeitformen-Training (Inhalte in faecher/englisch-7-zeitformen.js → window.EN) ----------
@@ -1055,9 +1331,118 @@ sheet.addEventListener('click',e=>{const b=e.target.closest('[data-kz]');if(b){c
 // Englische Antworten vergleichen: Groß/klein, Satzzeichen und Kurzformen egal (isn't = is not, 's = is / has, 'll = will …)
 const eN=s=>(' '+s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.!?,"“”„]/g,' ')+' ').replace(/\b(do|does|did|has|have|had|is|are|was|were|should|could|would|must|need|is)nt\b/g,"$1n't").replace(/\bwont\b/g,"won't").replace(/\bcant\b/g,"can't").replace(/won't/g,'will not').replace(/can't/g,'cannot').replace(/n't/g,' not').replace(/'ll/g,' will').replace(/'ve/g,' have').replace(/'m/g,' am').replace(/'re/g,' are').replace(/'d/g,' would').replace(/\s+/g,' ').trim();
 const eOk=(a,list)=>{const g=eN(a),v=[g,g.replace(/'s\b/g,' is'),g.replace(/'s\b/g,' has')].map(x=>x.replace(/\s+/g,' ').trim());return list.some(w=>v.includes(eN(w)))};
+// ---------- Mathe · Klasse 7 (Inhalte + feste Buchaufgaben in faecher/mathe-7.js → window.MA) ----------
+// Themen-Übersicht zum freiwilligen Üben. In „Heute“ kommt Mathe nur, solange eine KA-Vorbereitung läuft (muS().fk).
+// Fortschritt in S.ka['mat7']: done, wr, rv, fk wie Englisch. Dazu das Buch:
+//   bu[thema]=[[seite,nummer] …] = am Gerät eingetragen · bd[schlüssel]={r:'gut'|'schwer',d:datum,h:1 = war vorher schwer und wurde wiederholt,p:Stand davor (zum Zurücknehmen)}
+const MA=window.MA||null,useMA=()=>(MU=MA),hasMA=()=>!!MA&&hasSub('mat7');if(MA)MA.c='blue';
+const maIx=g=>MA.lessons.map((_,i)=>i).filter(i=>MA.lessons[i].g===g).sort((a,b)=>(MA.lessons[a].n||a)-(MA.lessons[b].n||b));
+const maLab=i=>{const g=MA.lessons[i].g;return `Thema ${MA.gr[g].split(' ')[0]}.${maIx(g).indexOf(i)+1}`};
+// Fertige Klassenarbeiten (MA.ka): Training + Test im Buch laufen wie Buchaufgaben, Thema-Schlüssel '<ka>t' und '<ka>p'
+const TRN=4,maKa=()=>{const f=fkGet();return f&&f.ka&&MA.ka.find(k=>k.id===f.ka)||null},maXt=i=>{const k=typeof i==='string'&&MA.ka.find(k=>k.id===i.slice(0,-1));return k?{t:i.endsWith('t')?'Training':'Test',buch:i.endsWith('t')?k.tr:k.te}:null},maTh=i=>maXt(i)||MA.lessons[i];
+// Training: o = offen, dn = heute gemacht, pk = Pakete zu 4 Aufgaben, die heute früh noch offen waren
+function maTr(f){const B=maBuch(f.ka+'t'),t=day(),o=B.filter(x=>!x.b),dn=B.filter(x=>x.b&&x.b.d===t&&!x.b.h&&!x.b.p);return{o,dn,pk:Math.ceil((o.length+dn.length)/TRN)}}
+function maTrTod(f,P){const X=maTr(f),n=f.ex&&P.left===1||!f.ex&&isWeekend()?0:Math.min(P.pk,P.per-Math.min(P.per,P.todo)),q=n*TRN;return{n,o:X.o.slice(0,Math.max(0,q-X.dn.length)),dn:X.dn}}
+const bkKey=(i,s,n)=>i+'|'+(s+'|'+n).toLowerCase().replace(/\s/g,'').replace(/[–−]/g,'-');
+function maBuch(i){const m=muS(),bd=m.bd||{},seen={},o=[];
+  for(const[list,own]of[[maTh(i).buch||[],0],[(m.bu||{})[i]||[],1]])for(const[s,n]of list){const k=bkKey(i,s,n);if(!seen[k]){seen[k]=1;o.push({i,s:''+s,n:''+n,k,own,b:bd[k]})}}
+  return o}
+const bkTx=x=>`S. ${esc(x.s)} · ${/^\d/.test(x.n)?'Nr. ':''}${esc(x.n)}`,bkSum=l=>l.slice(0,2).map(bkTx).join(', ')+(l.length>2?` + ${l.length-2} weitere`:'');
+// 😕 schwere Buchaufgaben der KA-Themen: kommen noch einmal dran, wenn alle Themen geübt sind oder am Tag vor der Arbeit (höchstens 3 pro Tag)
+function maHard(){const f=fkGet(),t=day();if(!f)return{due:[],re:[]};const A=[...f.ids.filter(i=>MA.lessons[i]),...(maKa()?[f.ka+'t']:[])].flatMap(maBuch).filter(x=>x.b),re=A.filter(x=>x.b.h&&x.b.d===t);
+  return{re,due:A.filter(x=>x.b.r==='schwer'&&x.b.d<t).slice(0,Math.max(0,3-re.length))}}
+function maTasks(){if(!hasMA())return[];useMA();const f=fkGet();if(!f)return[];const t=day(),K='Mathe · ',L=MA.lessons,last=f.ex&&dDiff(t,f.ex)===1;
+  const bc=(i,k,late)=>{const B=maBuch(i),o=B.filter(x=>!x.b);
+    if(!B.length&&L[i].buch===null)return[];
+    if(!B.length)return[{c:'blue',ic:'➕',fw:1,k,t:'Buchaufgaben eintragen',m:L[i].t,a:'m|b'+i}];
+    return[o.length?{c:'blue',ic:'📖',k,t:'Im Buch: '+bkSum(o),m:(late?'⏰ noch offen · ':'')+L[i].t,a:'m|b'+i}:{c:'blue',ic:'📖',k,t:'Im Buch: '+L[i].t,m:'Geschafft!',dn:1,a:'m|b'+i}]};
+  const T=fkTasks(K,'m',maLab,bc);if(f.ex===t)return T;
+  const k=K+'📝 KA-Vorbereitung',P=fkPlan(f);
+  P.ids.filter(i=>f.dn[i]&&f.dn[i]!==t).forEach(i=>{const B=maBuch(i);if(B.some(x=>!x.b)||B.some(x=>x.b.d===t&&!x.b.h))T.push(...bc(i,k,1))});
+  const ka=maKa();if(ka){const X=maTrTod(f,P);
+    if(X.n)T.push(X.o.length?{c:'blue',ic:'🏋️',k,t:`Training: S. ${ka.tr[0][0]} · Nr. ${X.o.map(x=>esc(x.n)).join(', ')}`,m:'Im Buch',a:'m|b'+ka.id+'t'}:{c:'blue',ic:'🏋️',k,t:'Training im Buch',m:'Geschafft!',dn:1,a:'m|b'+ka.id+'t'});
+    const te=maBuch(ka.id+'p'),to=te.filter(x=>!x.b);
+    if(last||!f.ex&&!P.rest.length&&!P.tod.length&&!P.pk)if(to.length)T.push({c:'blue',ic:'🏁',k,t:'Test: '+bkSum(to),m:'🎒 Einpacken: '+ka.pack,a:'m|b'+ka.id+'p'});else if(te.some(x=>x.b.d===t))T.push({c:'blue',ic:'🏁',k,t:'Test im Buch',m:'Geschafft!',dn:1,a:'m|b'+ka.id+'p'})}
+  if(!P.rest.length&&!P.tod.length||last){const h=maHard();
+    if(h.due.length)T.push({c:'blue',ic:'😕',k,t:'Nochmal: '+bkSum(h.due),m:'Die fand ich schwer',a:'m|h',...(ka&&last?{fw:1}:{})});else if(h.re.length)T.push({c:'blue',ic:'😕',k,t:'Schwere Aufgaben nochmal',m:'Geschafft!',dn:1,a:'m|h'})}
+  return T}
+// KA-Mix: höchstens 3 frühere Fehler, Rest reihum aus den Themen
+function maMix(){useMA();const m=muS(),all=fkGet()?fkPool():[];if(!all.length)return openPage('fach:mat7');const N=fkMixN(),out=shuf((m.wr||[]).filter(k=>all.includes(k))).slice(0,3),G={};
+  shuf(all).forEach(k=>{if(!out.includes(k)){const g=k.split('.')[0];(G[g]||(G[g]=[])).push(k)}});
+  const gs=shuf(Object.values(G));for(let r=0;out.length<N&&gs.some(g=>g[r]);r++)for(const g of gs)if(g[r]&&out.length<N)out.push(g[r]);
+  mq={li:-1,mix:1,steps:shuf(out).map(k=>({s:muStep(k),key:k})),i:0,err:0};view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
+function maPage(){view('fach');useMA();$('fachT').textContent='Mathe';$('fachS').textContent='Klasse 7';const m=muS(),d=m.done,L=MA.lessons,t=day(),fk=fkGet(),P=fk&&fkPlan(fk),T=maTasks().map(x=>({...x,k:x.k.replace('Mathe · ','')}));
+  const fb=fk?`<button class="exam fk" data-fokus><span class="eic" aria-hidden="true">📝</span><span><b>${maKa()?maKa().name:'KA-Vorbereitung'}: ${fk.ids.length} ${fk.ids.length===1?'Thema':'Themen'}</b><small>${fk.ex?`${dFmt(fk.ex)} · ${fk.ex===t?'heute – viel Erfolg! 🍀':dDiff(t,fk.ex)===1?'morgen':'noch '+dDiff(t,fk.ex)+' Tage'}`:'ohne Datum'} · ${P.ids.length-P.rest.length} von ${P.ids.length} geübt</small></span><em>Ändern</em></button>`
+    :`<button class="exam fk add" data-fokus><span class="eic" aria-hidden="true">📝</span><span><b>Auf eine ${MA.ka.some(k=>!(m.kx||[]).includes(k.id))?'andere ':''}Klassenarbeit vorbereiten</b><small>Themen auswählen – die App plant bis zum Termin</small></span></button>`;
+  const ka=maKa(),kt=MA.ka.filter(k=>!(m.kx||[]).includes(k.id)&&!(ka&&ka.id===k.id)).map(k=>`<button class="tile blue" data-ka="${k.id}"><span class="bg" aria-hidden="true">📝</span><h2>${k.name}</h2><p>${k.sub}</p><div class="tfoot"><span>${k.ids.length} Themen + Training + Test</span><span class="tpill">Starten</span></div></button>`).join('');
+  const xr=ka?`<h2 class="hh">Training und Test im Buch</h2>${[['t','🏋️','nach den Themen'],['p','🏁','am Tag vor der Arbeit']].map(([s,ic,w])=>{const B=maBuch(ka.id+s),n=B.filter(x=>x.b).length;return `<button class="li" data-mat="${ka.id+s}"><b>${ic}</b><span>${maTh(ka.id+s).t}: S. ${B[0].s}<small>📖 ${n} von ${B.length} · ${n===B.length?'✓':w}</small></span></button>`}).join('')}<p class="hint">🎒 Zur Arbeit mitbringen: ${ka.pack}</p>`:'';
+  $('fachBody').innerHTML=`${kt}${fb}${fk?taskList(T,'Heute in Mathe'):''}${xr}
+  <h2 class="hh">Alle Themen</h2><p class="intro">Zum Wiederholen, wann du Lust hast.</p>
+  ${MA.gr.map((h,g)=>`<div class="kzh">${h}</div>${maIx(g).map(i=>{const l=L[i],B=maBuch(i),n=B.filter(x=>x.b).length,ka=fk&&fk.ids.includes(i);
+    return `<button class="li" data-mat="${i}"><b>${l.ic}</b><span>${l.t}${ka?' 📝':''}${B.length?`<small>📖 ${n} von ${B.length} im Buch${n===B.length?' ✓':''}</small>`:ka&&l.buch?'<small>📖 Buchaufgaben eintragen</small>':''}</span>${d[i]?stG(d[i].st):''}</button>`}).join('')}`).join('')}
+  <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
+// Themen-Seite (Seite 'mat:<thema>'): 1. in der App üben, 2. Buchaufgaben abhaken / eintragen. 'mat:h' = schwere Aufgaben nochmal
+let BKS=[],bkPg='',bkArm=-1;
+function bkRow(x,hard){const n=BKS.push(x)-1,on=x.b&&(!hard||x.b.d===day())?x.b.r:'';
+  return `<div class="bk"><div class="bkh"><span>📖 ${bkTx(x)}${hard?`<small>${maTh(x.i).t}</small>`:''}</span>${x.own&&!hard?`<button data-bkx="${n}" aria-label="${bkTx(x)} löschen">${bkArm===n?'Löschen?':'✕'}</button>`:''}</div>
+  <div class="bkr"><button class="gut${on==='gut'?' on':''}" data-bk="${n}" data-r="gut" aria-pressed="${on==='gut'}">😀 konnte ich</button><button class="schwer${on==='schwer'?' on':''}" data-bk="${n}" data-r="schwer" aria-pressed="${on==='schwer'}">😕 war schwer</button></div></div>`}
+let maCur='';
+function maTopic(a){if(!hasMA())return goHome();$('fach').classList.add('ma');view('fach');useMA();BKS=[];if(maCur!==a){bkArm=-1;bkPg=''}maCur=a;
+  if(a==='h'){const h=maHard(),l=[...h.due,...h.re];$('fachT').textContent='Schwere Aufgaben nochmal';$('fachS').textContent='Mathe · KA-Vorbereitung';
+    $('fachBody').innerHTML=`<p class="intro">Rechne sie noch einmal im Heft und vergleiche mit der Lösung. Wie lief es diesmal?</p>${l.map(x=>bkRow(x,1)).join('')||'<p class="allok">Hier ist nichts mehr offen. 🎉</p>'}${l.length&&!h.due.length?'<p class="allok">🎉 Geschafft!</p>':''}`;return}
+  if(maXt(a)){const B=maBuch(a),tr=a.endsWith('t'),f=fkGet(),k=MA.ka.find(k=>k.id===a.slice(0,-1)),X=tr&&f&&f.ka===k.id?maTrTod(f,fkPlan(f)):null,td=X?B.filter(x=>X.o.some(y=>y.k===x.k)||X.n&&X.dn.some(y=>y.k===x.k)):[],ot=B.filter(x=>!td.includes(x));
+    $('fachT').textContent=tr?'Training im Buch':'Test im Buch';$('fachS').textContent='Mathe · '+k.name;
+    $('fachBody').innerHTML=`<p class="intro">${tr?'Rechne im Heft und vergleiche mit der Lösung. Wie lief es?':'Mach den Test wie in der Klassenarbeit: ohne Hilfe. Vergleiche dann mit der Lösung.'}</p>${td.length?`<h2 class="hh">Für heute</h2>${td.map(x=>bkRow(x)).join('')}${X.o.length?'':'<p class="allok">🎉 Für heute geschafft!</p>'}`:''}${ot.length?`${td.length?'<h2 class="hh">Die anderen Aufgaben</h2>':''}${ot.map(x=>bkRow(x)).join('')}`:''}${tr?'':`<p class="hint">🎒 Einpacken: ${k.pack}</p>`}`;return}
+  const i=+a,l=MA.lessons[i];if(!l)return goHome();const m=muS(),dn=m.done[i],B=maBuch(i),o=B.filter(x=>!x.b);
+  $('fachT').textContent=l.t;$('fachS').textContent='Mathe · '+MA.gr[l.g];
+  $('fachBody').innerHTML=`<h2 class="hh" style="margin-top:0">1. In der App</h2>${taskHtml({c:'blue',ic:l.ic,k:dn?'Nochmal üben':'Üben',t:'Merk-Karte + Übungen',m:dn?(dn.st===3?'🥇 ':'')+'★'.repeat(dn.st)+' geschafft':MA.min,a:'m|'+i})}
+  <button class="btn soft" data-mk="${i}">🗂️ Merk-Karte ansehen</button>
+  <h2 class="hh">2. Im Buch</h2>${B.length?`<p class="intro">Rechne im Heft und vergleiche mit der Lösung. Wie lief es?</p>${B.map(x=>bkRow(x)).join('')}${o.length?'':'<p class="allok">🎉 Alles im Buch erledigt!</p>'}`:l.buch?'<p class="intro">Noch keine Aufgaben. Welche sollst du machen?</p>':'<p class="intro">Hier gibt es keine festen Aufgaben. Du kannst selbst welche eintragen.</p>'}
+  <div class="kzh">➕ Aufgabe eintragen</div><form class="bkf" data-bkf="${i}" autocomplete="off"><label class="lbl" for="bkS">Seite</label><label class="lbl" for="bkN">Nummer</label><input type="text" id="bkS" inputmode="numeric" maxlength="4" placeholder="24" value="${esc(bkPg)}"><input type="text" id="bkN" maxlength="30" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="3 a–d"><button class="btn soft" type="submit">Eintragen</button></form>`}
+const maRe=()=>{const y=scrollY;maTopic(maCur);scrollTo(0,y)};
+function bkRate(x,r){const m=muS(),t=day(),bd=m.bd||(m.bd={}),b=bd[x.k];
+  if(b&&b.d===t){if(b.r===r){if(b.p)bd[x.k]=b.p;else delete bd[x.k]}else b.r=r}
+  else{bd[x.k]={r,d:t};if(b)Object.assign(bd[x.k],{h:b.r==='schwer'?1:0,p:{r:b.r,d:b.d}})}
+  if(!S.days.includes(t))S.days.push(t);save()}
+// Klicks auf der Fach-Seite, die zu Mathe gehören (true = erledigt)
+function maClick(e){let b;const q=s=>b=e.target.closest(s);if(!MA||!$('fach').classList.contains('ma'))return false;useMA();
+  if(q('[data-fokus]')){fkOpen(MA.gr.map((h,g)=>[h,maIx(g)]),maPage);return true}
+  if(q('[data-ka]')){fkOpen(MA.gr.map((h,g)=>[h,maIx(g)]),maPage,MA.ka.find(k=>k.id===b.dataset.ka));return true}
+  if(q('[data-mat]')){openPage('mat:'+b.dataset.mat);return true}
+  if(q('[data-mk]')){openSheet(`<div class="ma">${MA.lessons[+b.dataset.mk].steps.filter(s=>s[0]==='card').map(c=>`<h2>${c[1]} ${c[2]}</h2><div class="mtxt">${c[3]}</div>`).join('')}</div>`);panel.scrollTop=0;return true}
+  if(q('[data-bk]')){bkRate(BKS[+b.dataset.bk],b.dataset.r);bkArm=-1;maRe();return true}
+  if(q('[data-bkx]')){const n=+b.dataset.bkx,x=BKS[n],m=muS();if(bkArm!==n){bkArm=n;maRe();return true}
+    m.bu[x.i]=m.bu[x.i].filter(([s,nr])=>bkKey(x.i,s,nr)!==x.k);if(m.bd)delete m.bd[x.k];bkArm=-1;save();maRe();return true}
+  return false}
+$('fachBody').addEventListener('submit',e=>{const f=e.target.closest('[data-bkf]');if(!f)return;e.preventDefault();useMA();const i=+f.dataset.bkf,s=$('bkS').value.trim(),n=$('bkN').value.trim();
+  if(!s)return $('bkS').focus();if(!n)return $('bkN').focus();const m=muS(),bu=m.bu||(m.bu={}),l=bu[i]||(bu[i]=[]);
+  if(!maBuch(i).some(x=>x.k===bkKey(i,s,n)))l.push([s,n]);bkPg=s;bkArm=-1;save();maRe();$('bkN').focus({preventScroll:true})});
+// Nach dem Üben: Aufforderung, jetzt im Buch weiterzumachen
+function maNow(i){const o=maBuch(i).filter(x=>!x.b),B=maBuch(i);if(!B.length&&!MA.lessons[i].buch)return'';
+  return B.length&&!o.length?'<p class="allok">📖 Im Buch ist auch alles erledigt.</p><div class="gap"></div>':`<div class="bknow"><b>📖 ${o.length?'Jetzt im Buch:':'Jetzt weiter im Buch'}</b>${o.length?`<ul>${o.map(x=>`<li>${bkTx(x)}</li>`).join('')}</ul>`:'<br>Welche Aufgaben sollst du machen? Trag sie hier ein.'}</div><button class="btn go" id="toBk">${o.length?'Zu den Buchaufgaben':'Aufgaben eintragen'}</button><div class="gap"></div>`}
+// Zahlen und Terme prüfen
+const mTidy=s=>s.toLowerCase().replace(/\s/g,'').replace(/[−–]/g,'-').replace(/\./g,',');
+const mNum=s=>{const x=/^([+-]?)(\d+(?:,\d+)?)(?:\/(\d+(?:,\d+)?))?$/.exec(mTidy(s));if(!x)return NaN;const f=v=>+v.replace(',','.');return(x[1]==='-'?-1:1)*f(x[2])/(x[3]?f(x[3]):1)};
+const nEq=(a,b)=>isFinite(a)&&Math.abs(a-b)<1e-9;
+// 'ax+b' → [a,b]; null, wenn nicht lesbar oder noch nicht zusammengefasst
+const mTerm=s=>{const p=mTidy(s).replace(/[·*]/g,'').match(/[+-]?[^+-]+/g);if(!p||p.join('')!==mTidy(s).replace(/[·*]/g,''))return null;let a=null,b=null;
+  for(const x of p){if(x.endsWith('x')){const c=x.slice(0,-1);if(a!==null)return null;a=c===''||c==='+'?1:c==='-'?-1:mNum(c);if(!isFinite(a))return null}else{if(b!==null)return null;b=mNum(x);if(!isFinite(b))return null}}return[a||0,b||0]};
+const mPretty=s=>s.replace(/^(-?)(\d+)\/(\d+)$/,'$1<span class="fr"><i>$2</i><i>$3</i></span>').replace(/^-/,'−').replace(/(\S)\+(?=[\dx])/g,'$1 + ').replace(/([\dx])-(?=[\dx])/g,'$1 − ');
+function maShow(s,tag){const st=$('stage');
+  if(s[0]==='pkt'){const[,q,ok,o,why]=s,G=MU.G;let at=null;
+    st.innerHTML=`<div class="card mu">${tag}<div class="mq">${q}</div><div id="pk">${G(o)}</div><button class="btn go mgo" id="pc" disabled>Prüfen</button></div><div id="fb"></div>`;const tp=st.querySelector('.tap');
+    $('pk').onclick=e=>{const v=e.target.closest('svg');if(!v||$('pc').classList.contains('hide'))return;const r=v.getBoundingClientRect();at=G.at(o,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);tp.innerHTML=G.dot(o,...at,'tp');$('pc').disabled=false};
+    $('pc').onclick=()=>{const g=ok.some(p=>p[0]===at[0]&&p[1]===at[1]),f=p=>`(${p.map(v=>(''+v).replace('-','−')).join(' | ')})`;$('pc').classList.add('hide');tp.innerHTML=(g?[at]:ok).map(p=>G.dot(o,...p,'tp tr')).join('')+(g?'':G.dot(o,...at,'tp tw'));
+      mAns(g,(ok.length>1?'zum Beispiel ':'')+f(ok[0]),why)};return}
+  const[ty,q,ans,why]=s,num=ty==='num',keys=num?['7','8','9','⌫','4','5','6','−','1','2','3',',','','0','','/']:['7','8','9','⌫','4','5','6','+','1','2','3','−',',','0','x','/'];
+  st.innerHTML=`<div class="card mu">${tag}<div class="mq">${q}</div><form id="f"><input type="text" id="inp" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Deine Antwort" placeholder="${num?'Ergebnis':'Term'}"><div class="kpad">${keys.map(k=>k?`<button type="button" data-key="${k}"${/\d/.test(k)?'':' class="op"'}${k==='⌫'?' aria-label="Löschen"':k==='/'?' aria-label="Bruchstrich"':''}>${k}</button>`:'<span></span>').join('')}</div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
+  const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('.btn,.kpad').forEach(b=>b.classList.add('hide'));mAns(ok,mPretty(ans),why)};
+  st.querySelector('.kpad').onclick=e=>{const b=e.target.closest('[data-key]');if(!b)return;inp.value=b.dataset.key==='⌫'?inp.value.slice(0,-1):inp.value+b.dataset.key};
+  $('f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return inp.focus();if(num)return done(nEq(mNum(v),mNum(ans)));const a=mTerm(v),w=mTerm(ans);done(!!a&&nEq(a[0],w[0])&&nEq(a[1],w[1]))};
+  $('idk').onclick=()=>done(false);inp.focus({preventScroll:true})}
 // Fach-Seite (z. B. Musik · Klasse 3): heute fällig aus allen Klassenarbeiten + Kacheln der Klassenarbeiten
 const kaTasks=f=>kasOf(f).flatMap(k=>{useKA(k.id);return muTasks()});
-function fachPage(f){const F=FAECHER[f];if(!F)return goHome();if(F.lang)return hasEN()?enPage():goHome();view('fach');$('fachT').textContent=F.name;$('fachS').textContent='Klasse '+F.kl;
+function fachPage(f){const F=FAECHER[f];if(!F)return goHome();$('fach').classList.toggle('ma',f==='mat7');if(f==='mat7')return hasMA()?maPage():goHome();if(F.lang)return hasEN()?enPage():goHome();view('fach');$('fachT').textContent=F.name;$('fachS').textContent='Klasse '+F.kl;
   const t=day(),T=kaTasks(f).map(x=>({...x,k:x.k.replace(F.name+' · ','')})),act=[],old=[];
   for(const k of kasOf(f)){useKA(k.id);const m=muS(),n=Object.keys(m.done).filter(i=>k.lessons[i]&&!k.lessons[i].extra).length,L=nReq(k),past=m.ex&&m.ex<t;
     const st=past?'erledigt ✓':m.ex===t?'heute – viel Erfolg! 🍀':m.ex?`${dFmt(m.ex)} · noch ${dDiff(t,m.ex)===1?'1 Tag':dDiff(t,m.ex)+' Tage'}`:'Termin noch nicht eingetragen';
@@ -1065,7 +1450,7 @@ function fachPage(f){const F=FAECHER[f];if(!F)return goHome();if(F.lang)return h
   $('fachBody').innerHTML=`${T.length?taskList(T,'Heute in '+F.name,1):`<h2 class="hh" style="margin-top:0">Heute in ${F.name}</h2><p class="intro">Heute ist hier nichts dran. 🎉</p>`}
   <h2 class="hh">Klassenarbeiten</h2>${act.join('')||'<p class="intro">Gerade keine Klassenarbeit.</p>'}${old.length?`<h2 class="hh">Erledigt</h2>${old.join('')}`:''}
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
-$('fachBody').addEventListener('click',e=>{actTask(e);if(e.target.closest('[data-set]'))$('openSet').click();if(e.target.closest('[data-kompass]'))openKompass();if(e.target.closest('[data-fokus]')){useEN();fkOpen(ENG.map((h,g)=>[g===2?'Grundlagen aus Klasse 5':h,EN.lessons.map((_,i)=>i).filter(i=>(EN.lessons[i].g||0)===g)]),enPage)}const l=e.target.closest('[data-enl]');if(l){useEN();mStart(+l.dataset.enl)}});
+$('fachBody').addEventListener('click',e=>{actTask(e);if(e.target.closest('[data-set]'))$('openSet').click();if(e.target.closest('[data-kompass]'))openKompass();if(maClick(e))return;if(e.target.closest('[data-fokus]')){useEN();fkOpen(ENG.map((h,g)=>[g===2?'Grundlagen aus Klasse 5':h,EN.lessons.map((_,i)=>i).filter(i=>(EN.lessons[i].g||0)===g)]),enPage)}const l=e.target.closest('[data-enl]');if(l){useEN();mStart(+l.dataset.enl)}});
 // Termin-Blatt: Kalender (deutsch, Mo zuerst) für die Arbeit + Lernzeit für jeden Tag von heute bis zur Arbeit
 let exS=null;
 const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -1116,14 +1501,14 @@ function mReview(){const m=muS(),d=m.done,wr=(m.wr||[]).filter(k=>{const s=muSte
   const keys=shuf([...shuf(wr).slice(0,8),...pool].slice(0,8));if(!keys.length)return openPage('mus');
   mq={li:-1,steps:keys.map(k=>({s:muStep(k),key:k})),i:0,err:0};
   view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
-function mShow(){const st=$('stage');$('run').classList.toggle('en',MU===EN);if(mq.i>=mq.steps.length)return mFinish();
+function mShow(){const st=$('stage');$('run').classList.toggle('en',MU===EN||MU===MA);$('run').classList.toggle('ma',MU===MA);if(mq.i>=mq.steps.length)return mFinish();
   $('pbar').style.width=Math.min(100,mq.i/mq.steps.length*100)+'%';scrollTo(0,0);
   const x=mq.steps[mq.i],s=x.s,tag=x.retry?'<span class="tag again">↻ Nochmal</span>':'<span class="tag gold">✏️ Frage</span>',next=()=>{mq.i++;mShow()};
   if(s[0]==='card'){st.innerHTML=`<div class="card mu"><span class="tag gold">📖 Lies mal</span><div class="mic" aria-hidden="true">${s[1]}</div><h2>${s[2]}</h2><div class="mtxt">${s[3]}</div></div><button class="btn go mgo" id="nx">Verstanden!</button>`;$('nx').onclick=next;return}
-  if(s[0]==='mc'||s[0]==='tf'){const right=s[0]==='tf'?(s[2]?'Stimmt':'Stimmt nicht'):s[2],opts=s[0]==='tf'?['Stimmt','Stimmt nicht']:shuf(s.slice(2));
-    st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[0]==='tf'?'Stimmt das?<br><span class="stmt">'+s[1]+'</span>':s[1]}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div></div><div id="fb"></div>`;
+  if(s[0]==='mc'||s[0]==='tf'){const right=s[0]==='tf'?(s[2]?'Stimmt':'Stimmt nicht'):s[2],why=(s.find(z=>z&&z.w)||{}).w,opts=s[0]==='tf'?['Stimmt','Stimmt nicht']:shuf(s.slice(2).filter(z=>typeof z==='string'));
+    st.innerHTML=`<div class="card mu">${tag}<div class="mq">${s[0]==='tf'?'Stimmt das?<br><span class="stmt">'+s[1]+'</span>':s[1]}</div><div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div></div><div id="fb"></div>`;
     st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.querySelector('.opt.right'))return;const ok=opts[+b.dataset.k]===right;
-      st.querySelectorAll('.opt').forEach(c=>{c.disabled=true;if(opts[+c.dataset.k]===right)c.classList.add('right')});if(!ok)b.classList.add('wrong');mAns(ok,right)});return}
+      st.querySelectorAll('.opt').forEach(c=>{c.disabled=true;if(opts[+c.dataset.k]===right)c.classList.add('right')});if(!ok)b.classList.add('wrong');mAns(ok,right,why)});return}
   if(s[0]==='order'){const want=s[2],bank=(()=>{let b;do{b=shuf(want)}while(b.join()===want.join());return b})(),got=[];
     const draw=()=>{st.querySelector('.ordb').innerHTML=bank.map((o,k)=>{const n=got.indexOf(k);return `<button class="opt ord${n>=0?' on':''}" data-k="${k}"><span class="onum">${n>=0?n+1:''}</span>${o}</button>`}).join('')};
     st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}</p><div class="opts ordb"></div><p class="hint">Nochmal antippen nimmt es wieder weg.</p></div><div id="fb"></div>`;draw();
@@ -1167,6 +1552,7 @@ function mShow(){const st=$('stage');$('run').classList.toggle('en',MU===EN);if(
   if(s[0]==='form'){const[,q,ans,why]=s;st.innerHTML=`<div class="card mu">${tag}<p class="mq">${q.replace('___','<span class="zgap" id="zg">___</span>')}</p><form id="f"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hier schreiben"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
     const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(b=>b.classList.add('hide'));if($('zg')){$('zg').textContent=ans[0];$('zg').classList.toggle('ok',ok)}mAns(ok,ans[0],why)};
     $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return inp.focus();done(eOk(inp.value,ans))};$('idk').onclick=()=>done(false);inp.focus();return}
+  if(s[0]==='num'||s[0]==='term'||s[0]==='pkt')return maShow(s,tag);
   if(s[0]==='type'){st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}</p><form id="f"><input type="text" id="inp"${s[2].every(a=>/^\d+$/.test(a))?' inputmode="numeric"':''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hier schreiben"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
     const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(b=>b.classList.add('hide'));mAns(ok,s[2][0].charAt(0).toUpperCase()+s[2][0].slice(1))};
     $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return inp.focus();done(s[2].some(a=>mNorm(a)===mNorm(inp.value)))};$('idk').onclick=()=>done(false);inp.focus()}}
@@ -1178,16 +1564,16 @@ function mAns(ok,right,why){const x=mq.steps[mq.i];if(!x.retry&&x.key){const m=m
 function mFinish(){clearInterval(tick);const li=mq.li,m=muS(),d=m.done,today=day(),rv=li<0,L=rv?{ic:mq.mix?'⏱️':'🔁'}:MU.lessons[li];
   const qs=rv?mq.steps.filter(x=>!x.retry).length:L.steps.filter(isQ).length,n=stars(qs,mq.err);
   if(rv)m.rv=today;else if(mq.q)(m.rp||(m.rp={}))[li]=today;if(!rv)d[li]={st:Math.max(d[li]?d[li].st:0,n),date:d[li]?d[li].date:today};if(!rv&&!mq.q&&m.fk&&m.fk.ids.includes(li)){m.fk.dn=m.fk.dn||{};if(!m.fk.dn[li])m.fk.dn[li]=today}if(!S.days.includes(today))S.days.push(today);save();
-  const last=!rv&&!!MU.lessons[li].probe,more=(MU===EN?enTasks():muTasks()).some(x=>!x.dn);
-  const nxt=more?'Für heute steht noch etwas an – gleich weiter!':m.ex===dAdd(today,1)?'Morgen ist die Arbeit – du schaffst das! 💪':'Morgen geht es weiter!';
-  view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':mq.mix?'Mix geschafft!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
+  const last=!rv&&!!MU.lessons[li].probe,more=(MU===EN?enTasks():MU===MA?maTasks():muTasks()).some(x=>!x.dn&&!x.fw),ma=MU===MA;
+  const nxt=ma&&!m.fk?'Freiwillig geübt – stark! 💪':more?'Für heute steht noch etwas an – gleich weiter!':(m.ex||m.fk&&m.fk.ex)===dAdd(today,1)?'Morgen ist die Arbeit – du schaffst das! 💪':'Morgen geht es weiter!';
+  const bkN=ma&&!rv?maNow(li):'';view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':mq.mix?'Mix geschafft!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
     <p>${qs-mq.err} von ${qs} beim ersten Mal richtig.</p>
-    ${last?`<p><b>${n===3?'Du bist bereit für die Klassenarbeit! 💪':'Lies die Merk-Karte noch einmal – dann bist du bereit! 💪'}</b></p>`:`<p><b>${nxt}</b></p>`}${!rv&&d[li].st<3?goldBtn(li):''}<button class="btn go" id="back">Weiter</button></div>`;
-  $('back').onclick=()=>goBack();$('back').focus();if($('gold'))$('gold').onclick=()=>mStart(li,mq.q?1:0);if(n===3)confetti()}
+    ${last?`<p><b>${n===3?'Du bist bereit für die Klassenarbeit! 💪':'Lies die Merk-Karte noch einmal – dann bist du bereit! 💪'}</b></p>`:`<p><b>${nxt}</b></p>`}${bkN}${!rv&&d[li].st<3?goldBtn(li):''}<button class="btn ${bkN?'soft':'go'}" id="back">${bkN?'Später':'Weiter'}</button></div>`;
+  $('back').onclick=()=>goBack();$('back').focus();if($('toBk'))$('toBk').onclick=()=>{const p='mat:'+li;STACK[STACK.length-1]===p?goBack():openPage(p)};if($('gold'))$('gold').onclick=()=>mStart(li,mq.q?1:0);if(n===3)confetti()}
 
 // ---------- Startseite (alle Fächer) ----------
 const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-function allTasks(){return[...(hasSub('lat')?todayTasks():[]),...enTasks(),...kaFaecher().flatMap(kaTasks)]}
+function allTasks(){return[...(hasSub('lat')?todayTasks():[]),...enTasks(),...maTasks(),...kaFaecher().flatMap(kaTasks)]}
 function todayTasks(){
   const T=[],nx=nextRecap(),ag=S.again.length,og=oldAgain().length,agDone=S.agd===day(),doneToday=Object.values(S.done).some(d=>d.date===day());
   if(!S.asked&&!Object.keys(S.done).length&&!ag){T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Wo bist du stehen geblieben?',m:'Einmal kurz einstellen',a:'lat'})}
@@ -1215,23 +1601,24 @@ function taskList(T,head,first){const o=T.filter(x=>!x.dn&&!x.fw),f=T.filter(x=>
 function hub(){
   if(!P)return pfForm('first');
   view('start');const q=prof(),T=allTasks();
-  $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=(hasEN()?'<button class="subj on en" data-fach="eng7"><span class="ic">🇬🇧</span>Englisch</button>':'')+kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
-  const n=T.filter(x=>x.dn).length,g=goldSum(),d=new Date();
+  $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=(hasEN()?'<button class="subj on en" data-fach="eng7"><span class="ic">🇬🇧</span>Englisch</button>':'')+(hasMA()?'<button class="subj on ma" data-fach="mat7"><span class="ic">📐</span>Mathe</button>':'')+kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
+  const Q=T.filter(x=>!x.fw),n=Q.filter(x=>x.dn).length,g=goldSum(),d=new Date();
   $('meAv').textContent=q.av;$('meNm').textContent=q.name;
   const head=`<section class="greet"><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p><h1>Hallo, ${esc(q.name)}! 👋</h1>`;
   if(!T.length){$('hubMain').innerHTML=`${head}</section>
     <h2 class="hh">Heute dran</h2><div class="empty">${(q.sub||[]).length?'<b>🎉</b>Heute ist nichts dran.<br>Genieß den freien Tag!':'<b>🚀</b>Deine Fächer kommen bald.<br>Dann steht hier jeden Tag, was dran ist.'}</div>`;scrollTo(0,0);return}
-  $('hubMain').innerHTML=`${head}<div class="hprog"><div class="hpt"><span role="img" aria-label="${n} von ${T.length} geschafft">${n===T.length?'🎉 <b>Alles geschafft!</b>':`<b>${n} von ${T.length}</b> geschafft`}</span><span class="gold" aria-label="${g} Gold">🥇 <b>${g}</b></span></div><div class="segs">${T.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div></div></section>
+  $('hubMain').innerHTML=`${head}<div class="hprog"><div class="hpt"><span role="img" aria-label="${n} von ${Q.length} geschafft">${n===Q.length?'🎉 <b>Alles geschafft!</b>':`<b>${n} von ${Q.length}</b> geschafft`}</span><span class="gold" aria-label="${g} Gold">🥇 <b>${g}</b></span></div><div class="segs">${Q.map((_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</div></div></section>
     ${taskList(T,'Noch zu tun')}`;
   scrollTo(0,0);
 }
 function actTask(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='e')return openPage('fach:eng7');if(a.startsWith('e|')){useEN();const x=a.slice(2);return x==='m'?enMix():x==='v'?fkVokOpen(()=>goBack()):x[0]==='r'?fkErOpen(x.slice(1),()=>goBack()):mStart(+x)}
+  if(a==='m')return openPage('fach:mat7');if(a.startsWith('m|')){useMA();const x=a.slice(2);return x==='m'?maMix():x==='h'?openPage('mat:h'):x[0]==='b'?openPage('mat:'+x.slice(1)):mStart(+x)}
   if(a.startsWith('k|')){const[,id,x]=a.split('|');if(!useKA(id))return;return x===undefined?openPage('ka:'+id):x==='r'?mReview():x[0]==='q'?mStart(+x.slice(1),1):mStart(+x)}
   if(a==='lat')openPage('home');else if(a==='again')start('again');else if(a==='det')openPage('dhome');else if(a[0]==='r')start(+a.slice(1));else if(a[0]==='s')dStart(+a.slice(1))}
 $('hubMain').addEventListener('click',actTask);$('latBody').addEventListener('click',actTask);
 const AVS=['🦊','🐼','🦁','🐯','🐸','🦉','🐙','🦄','🐲','🐬','🐨','🐧','🚀','⚽','🎨','🎸'];
-const SUBS=[['lat','🏛️','Latein · Klasse 7'],['eng7','🇬🇧','Englisch · Klasse 7'],['mus3','🎺','Musik · Klasse 3'],['ges7','🏺','Geschichte · Klasse 7'],['ium7','💻','IuM · Klasse 7']];
+const SUBS=[['lat','🏛️','Latein · Klasse 7'],['eng7','🇬🇧','Englisch · Klasse 7'],['mat7','📐','Mathe · Klasse 7'],['mus3','🎺','Musik · Klasse 3'],['ges7','🏺','Geschichte · Klasse 7'],['ium7','💻','IuM · Klasse 7']];
 let pfS=null;
 function pfForm(mode,id){view('pf');const q=id?P.list.find(x=>x.id===id):null;
   if(!pfS||pfS.mode!==mode||pfS.id!==id)pfS={mode,id,name:q?q.name:'',av:q?q.av:'🦊',sub:q?q.sub.slice():mode==='first'?['lat']:[]};
