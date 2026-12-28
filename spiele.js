@@ -69,7 +69,7 @@ function ltick(p,v,dt,O,inv){
   return ev}
 function lauf(g,lv){
   const L=LV[lv]||LV[1],[V0,V1]=L.v,DAUER=L.T,VA=(V1-V0)/DAUER,ZIEL=V0*DAUER+VA*DAUER*DAUER/2,Z=.8,FS=.78,DU=lv>2;
-  let B=null,t=0,x=0,lives=3,inv=0,pts=0,over=0,nx=640,ph=0,W=487,HH=930,O=[],F=[],ST=[],letzt='',hz=false,ruck=0,licht=1,nr=1,tore=0,ende_=0,finger=null,duT=0;const fx=()=>Math.min(140,W*.21);
+  let B=null,t=0,x=0,lives=3,inv=0,pts=0,over=0,nx=640,ph=0,W=487,HH=930,O=[],F=[],ST=[],letzt='',hz=false,ruck=0,licht=1,nr=1,schutz=0,tore=0,ende_=0,finger=null,duT=0;const fx=()=>Math.min(140,W*.21);
   const p={X:fx(),y:0,vy:0,jumps:0,ground:true,buf:0,duck:false,T:0,tr:{},auf:0};
   if(LWELT!==L.w){[...LTEILE,'see'].forEach(n=>delete LBILD[LWELT+'_'+n]);LWELT=L.w}
   Promise.all(['fuchs','schatten','dinge',...LTEILE.map(n=>L.w+'_'+n),...(LSEE.includes(L.w)?[L.w+'_see']:[])].map(bild)).then(a=>{const[f,s,d,hi,fe,mi,na,bo,te,me,se]=a;let fu=f;
@@ -97,7 +97,7 @@ function lauf(g,lv){
     // unten alles voller Dornen: über die Stege, Mitte liegt hoch
     dornweg:(X,v)=>{const G=GS(v);steg(X+110);steg(X+110+G,176);steg(X+110+2*G,pick([88,176]));dorn(X+70,2*G+80);for(let i=0;i<3;i++)reihe(X+110+i*G,3,i===1?-212:-124);if(Math.random()<.5)stern(X+110+G,-262);return 2*G+230+v*.25},
     // von Stufe zu Stufe, dazwischen Wasser
-    schlucht:(X,v)=>{block(X,'stufe3');const g=Math.max(150,v*.46);const Y=X+300+g;g>190?see(X+296,g+8):bach(X+300+g/2,140);block(Y,'stufe3');bogen(X+300+g/2,5,80,-84);if(lv>1)hart(pick(['stumpf','pilze']),Y+Math.max(225,v*.56),-84);return 600+g+v*.25},
+    schlucht:(X,v)=>{block(X,'stufe3');const g=Math.max(150,v*.46);const Y=X+300+g;g>190&&LSEE.includes(L.w)?see(X+296,g+8):bach(X+300+g/2,140);block(Y,'stufe3');bogen(X+300+g/2,5,80,-84);if(lv>1)hart(pick(['stumpf','pilze']),Y+Math.max(225,v*.56),-84);return 600+g+v*.25},
     // oben Stern und Trauben, unten Hindernisse: selber wählen
     doppel:(X,v)=>{const G=GS(v);steg(X+110);steg(X+110+G,176);reihe(X+110,3,-124);reihe(X+110+G,4,-212);stern(X+110+G+80,-262);hart('fels',X+140);hart('igel',X+140+v*E);hart(klein(),X+140+v*E*2);return Math.max(G+230,140+v*E*2)+v*.2},
     // See: von Stamm zu Stamm, jeder sinkt
@@ -129,13 +129,14 @@ function lauf(g,lv){
   const hud=()=>g.hud(`<span aria-label="${lives} Herzen">${'❤️'.repeat(lives)}${'🤍'.repeat(3-lives)}</span><b>${pts}</b>`);hud();
   const ruf=(s,X,Y)=>F.push({x:X-x,y:Y,s,a:1});
   const ende=win=>{over=.01;if(win){pts+=lives*50;hud()}setTimeout(()=>g.end({score:pts,big:win?'🏡':'🍇',t:win?(lv<5?`Level ${lv} geschafft!`:'Alle 5 Level geschafft!'):'Gut gelaufen!',txt:`${win?'':`${Math.floor(x/ZIEL*100)} % der Strecke · `}${pts} Punkte${win?` · ${lives} ${lives===1?'Herz':'Herzen'} übrig`:''}`,win}),win?1500:1200)};
-  const autsch=(s,X)=>{lives--;inv=1.5;ruck=.3;hud();if(!lives){p.vy=-600;ende(false);return true}ruf(s,X,p.y-70)};
+  const autsch=(s,X)=>{lives--;inv=2;ruck=.3;hud();for(const o of O)if((o.wa||o.ty==='dornen')&&Math.abs(o.x-X)<o.b/2+40)schutz=Math.max(schutz,o.x+o.b/2);if(!lives){p.vy=-600;ende(false);return true}ruf(s,X,p.y-70);ruf(lives>1?`Noch ${lives} Herzen`:'Noch 1 Herz',X+40,p.y-104)};
   const linksUnten=(X,Y)=>DU&&X<W*Z*.45&&Y>HH*Z*.6;
   const b=buehne(g.el,{size:(w,h)=>{W=w/Z;HH=h/Z},down:(X,Y,id)=>{if(linksUnten(X,Y)){finger=id;duck(true)}else spr()},up:(X,Y,id)=>{if(id===finger){finger=null}},
     key:(k,d,r)=>{if(k==='ArrowDown'){if(d&&!r){finger='k';duck(true)}if(!d&&finger==='k')finger=null;return true}if([' ','ArrowUp','Enter'].includes(k)){if(d&&!r)spr();return true}},
     step(dt){if(!B)return;F=F.filter(f=>(f.a-=dt*1.4)>0);F.forEach(f=>{f.y-=40*dt});ST=ST.filter(s=>(s.a-=dt*(s.f?1.7:2.4))>0);ST.forEach(s=>{s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.f)s.vy+=700*dt;else s.r+=16*dt});ruck=Math.max(0,ruck-dt);
       if(over){over+=dt;if(lives){x+=190*dt;ph+=190*dt/150;p.y=Math.min(0,p.y+500*dt)}else{p.vy+=LGR*dt;p.y+=p.vy*dt}return}
-      t+=dt;const v=V0+VA*t;x+=v*dt;ph+=v*dt/150;inv=Math.max(0,inv-dt);licht=Math.max(0,licht-dt/11);duT-=dt;if(p.duck&&finger===null&&duT<=0)p.duck=false;neu();
+      t+=dt;const v=V0+VA*t;x+=v*dt;ph+=v*dt/150;inv=Math.max(0,inv-dt);if(p.X<schutz)inv=Math.max(inv,1.2); // ein Fehler kostet nur ein Herz: geschützt bis hinter See oder Dornen
+      licht=Math.max(0,licht-dt/11);duT-=dt;if(p.duck&&finger===null&&duT<=0)p.duck=false;neu();
       p.X=x+fx()-v*dt;const vor=p.ground,vy=p.vy,e=ltick(p,v,dt,O,inv>0),X=p.X;for(const o of O)if(o.u)o.x=lx(o,X,v);
       if(p.nass){p.nass=0;if(Math.random()<.3)staub(2,X,1)}
       if(e&&e.fe){staub(7,X,0,-30);e.o.dr=.3}else if(e){if(e.wa){staub(16,X,1);if(autsch(e.t,X))return;p.vy=-700;p.jumps=1;p.ground=false}else if(autsch(e.t,X))return}
