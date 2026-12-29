@@ -1,7 +1,7 @@
 // Fahrregeln vom Fuchs-Kart: Strecke, Karts, Gegner, Sachen. Ohne Grafik, läuft auch in Node (werkzeug/fuchs-kart/pruefen.mjs).
 export const RUNDEN=3,cl=(v,a,b)=>v<a?a:v>b?b:v,wrap=a=>{a=(a+Math.PI)%(Math.PI*2);return a<0?a+Math.PI:a-Math.PI};
 export const RAND=3.2,RAMPE={l:11,h:1.7},SCHRITT=2; // Randstreifen neben der Straße; Schanze; Abstand der Streckenpunkte
-const TURBO=1.32,LENK=1.3;
+const TURBO=1.32,LENK=1.55;
 export const SACHEN=['turbo','eichel','blase'];
 
 // Mittellinie glatt durch die Punkte (Catmull-Rom), danach gleichmäßig alle ~2 m ein Punkt
@@ -50,16 +50,16 @@ export function rennen(D,o={}){
     for(const b of R.kisten)if(!b.weg&&nah(b.s)&&Math.abs(k.lat-b.lat)<1.55){b.weg=4;ev('kiste',{b,k});if(!k.sache&&!k.ziel){k.sache=wuerfel(k);k.warte=1.5+rnd()*4;ev('sache',k)}}}
   // Kind: freies Fahren mit Lenkhilfe
   function ich(k,dt,ein){const alt=k.s,i=Math.floor(k.s/T.ds)%T.N,ks=T.k[(i+3)%T.N],eis=T.eis(k.s),wt=cl(ein||0,-1,1);
-    k.st+=(wt-k.st)*Math.min(1,dt*11);k.aktiv=Math.abs(wt)>.1?1.6:Math.max(0,(k.aktiv||0)-dt);const hi=D.hilfe*(.2+.8*Math.min(1,k.aktiv)); // Hilfe nur, wer selbst lenkt
+    k.st+=(wt-k.st)*Math.min(1,dt*8);k.aktiv=Math.abs(wt)>.1?1.6:Math.max(0,(k.aktiv||0)-dt);const hi=D.hilfe*(.2+.8*Math.min(1,k.aktiv)); // Hilfe nur, wer selbst lenkt
     const dr=k.dreh>0?.25:1;k.neben=Math.abs(k.lat)>T.b+.3&&!k.luft?1:0;
     const hang=(T.y[(i+2)%T.N]-T.y[(i-2+T.N)%T.N])/(4*T.ds);
     let mx=V*(1-hang*.45);if(k.turbo>0)mx*=k.turboMax;else if(k.neben)mx*=[.76,.72,.68,.65,.62][lv-1];if(k.rutsch>0)mx*=.62;if(k.dreh>0)mx*=.35;mx*=1-.05*Math.abs(k.st);
-    k.v+=k.v<mx?Math.min(mx-k.v,(k.turbo>0?30:11)*(1.15-.6*k.v/V)*dt):Math.max(mx-k.v,-(k.neben||k.rutsch>0?16:9)*dt);
+    k.v+=k.v<mx?Math.min(mx-k.v,(k.turbo>0?30:11)*V/21*(1.15-.6*k.v/V)*dt):Math.max(mx-k.v,-(k.neben||k.rutsch>0?16:9)*dt);
     const tempo=Math.min(1,k.v/9),phiR=T.phi[(i+2)%T.N];
     k.phi-=(k.st*LENK*dr*(k.luft?.5:1)+ks*k.v*hi)*tempo*dt;                       // eigenes Lenken + Hilfe in der Kurve
     k.phi+=wrap(phiR-k.phi)*(Math.abs(wt)<.15?1.5:.5)*hi*dt;                    // ohne Lenken wieder geradeaus
     const ra=Math.abs(k.lat)/T.b-.5;if(ra>0&&wt*k.lat<=0)k.phi+=Math.sign(k.lat)*ra*1.5*hi*tempo*dt; // am Rand sanft zurück zur Mitte
-    const ab=wrap(k.phi-phiR);if(Math.abs(ab)>1)k.phi=phiR+Math.sign(ab)*1;             // nie quer oder rückwärts
+    const ab=wrap(k.phi-phiR),qm=[.31,.35,.4,.44,.48][lv-1];if(Math.abs(ab)>qm)k.phi-=Math.sign(ab)*Math.min(Math.abs(ab)-qm,6*dt); // zu langes Halten stellt das Kart nicht quer
     k.vphi+=wrap(k.phi-k.vphi)*Math.min(1,(k.rutsch>0?2.2:eis?2.6:k.luft?3:8.5)*dt);
     k.x+=Math.sin(k.vphi)*k.v*dt;k.z+=Math.cos(k.vphi)*k.v*dt;ortung(k);
     const g=T.br[i]||T.tunnel(k.s)?T.b-.7:lim;if(Math.abs(k.lat)>g){const se=Math.sign(k.lat),u=Math.abs(k.lat)-g,q=Math.floor(k.s/T.ds)%T.N;k.x+=T.fz[q]*se*u;k.z-=T.fx[q]*se*u;k.lat=se*g;
@@ -76,7 +76,7 @@ export function rennen(D,o={}){
   function tier(k,dt){const alt=k.s,me=R.karts[0],i=Math.floor(k.s/T.ds)%T.N;k.w+=dt*.6;
     const ab=k.d-me.d;let f=k.basis+(ab>0?-cl(ab/70,0,1)*[.13,.12,.1,.085,.075][lv-1]:cl(-ab/70,0,1)*[.01,.02,.03,.04,.045][lv-1]);if(me.ziel)f=k.basis;
     let mx=V*f*(1-(T.y[(i+2)%T.N]-T.y[(i-2+T.N)%T.N])/(4*T.ds)*.45);if(k.turbo>0)mx*=1.25;if(k.rutsch>0)mx*=.62;if(k.dreh>0)mx*=.25;mx*=1-Math.min(.06,Math.abs(T.k[(i+4)%T.N])*1.6);if(k.ziel)mx*=.7;
-    k.v+=k.v<mx?Math.min(mx-k.v,(k.turbo>0?24:10)*(1.15-.6*k.v/V)*dt):Math.max(mx-k.v,-12*dt);
+    k.v+=k.v<mx?Math.min(mx-k.v,(k.turbo>0?24:10)*V/21*(1.15-.6*k.v/V)*dt):Math.max(mx-k.v,-12*dt);
     let z=T.linie[(i+5)%T.N]+k.eigen+Math.sin(k.w)*.9;
     for(const q of R.karts)if(q!==k){const a=q.d-k.d;if(a>0&&a<11&&Math.abs(q.lat-k.lat)<2.1&&q.v<k.v+2)z=q.lat+(q.lat>0?-2.8:2.8)}
     for(const p of R.pfuetzen){const a=mod(p.s-k.s,T.L);if(a<22&&Math.abs(p.lat-z)<2.6)z=p.lat+(p.lat>0?-3.2:3.2)}
