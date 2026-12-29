@@ -286,14 +286,14 @@ function puzzle(g,n){
 
 // ---------- 4. Fuchs-Kart (3D-Rennen, 5 Strecken) ----------
 // Liegt in eigenen Dateien im Ordner kart und wird erst beim Spielen geladen. Bei jeder Änderung dort KV erhöhen.
-const KV=1;
+const KV=2;
 function kart(g,lv){const z={halt:false,pause(){z.halt=true},resume(){z.halt=false},stop(){z.weg=true}};
   import('./kart/kart.js?v='+KV).then(m=>{if(!z.weg)return m.starte(g,lv,z)}).catch(e=>{console.error(e);if(!z.weg)g.fehler(/WebGL/i.test(e&&e.message)?'Dieses Gerät kann das 3D-Bild gerade nicht zeigen.':'')});
   return{pause:()=>z.pause(),resume:()=>z.resume(),stop:()=>{z.weg=true;z.stop()}}}
 
 window.SPIELE=[
   {id:'lauf',name:'Fuchs-Lauf',ic:'🦊',c:'red',txt:'5 Level – schaffst du alle?',how:'Der Fuchs rennt von allein. <b>Tippen</b> = springen, <b>noch einmal tippen</b> = höher springen, ab Level 3 gibt es einen Knopf zum <b>Ducken</b>. Jedes Level hat eine eigene Aufgabe und öffnet das nächste. Du hast 3 Herzen.',unit:'Punkte',stufen:1,lv:LV.slice(1).map((l,i)=>[i+1,'Level '+(i+1),l.n]),run:lauf},
-  {id:'kart',name:'Fuchs-Kart',ic:'🏎️',c:'teal',txt:'5 Strecken – werde Erster!',how:'Du gibst automatisch Gas. Halte den Daumen <b>links oder rechts vom Lenkrad</b>: je weiter außen, desto stärker lenkst du. Kisten geben dir ⚡ Turbo, 🌰 Eicheln zum Werfen oder eine 🫧 Schutzblase. <b>Wirst du Erster, öffnet sich die nächste Strecke.</b>',low:1,stufen:1,lv:[[1,'Strecke 1','Waldrunde'],[2,'Strecke 2','Seebrücke'],[3,'Strecke 3','Leuchtturm-Bucht'],[4,'Strecke 4','Eistunnel'],[5,'Strecke 5','Pilzwald bei Nacht']],run:kart},
+  {id:'kart',name:'Fuchs-Kart',ic:'🏎️',c:'teal',txt:'5 Strecken – werde Erster!',how:'Du gibst automatisch Gas. <b>Links oder rechts halten</b> = lenken. Der Knopf in der Mitte benutzt, was du gesammelt hast. Kisten geben dir ⚡ Turbo, 🌰 Eicheln zum Werfen oder eine 🫧 Schutzblase. <b>Wirst du Erster, öffnet sich die nächste Strecke.</b>',low:1,stufen:1,lv:[[1,'Strecke 1','Waldrunde'],[2,'Strecke 2','Seebrücke'],[3,'Strecke 3','Leuchtturm-Bucht'],[4,'Strecke 4','Eistunnel'],[5,'Strecke 5','Pilzwald bei Nacht']],run:kart},
   {id:'stapel',name:'Stapel-Fuchs',ic:'🧱',c:'gold',txt:'Reihen füllen, 3 Minuten',how:'Schieb und dreh die Steine. <b>Volle Reihen</b> verschwinden – mehrere auf einmal geben viel mehr Punkte. Du hast 3 Minuten. Es geht mit den Knöpfen oder mit dem Finger: wischen = schieben, tippen = drehen, schnell nach unten = fallen lassen.',unit:'Punkte',run:stapel},
   {id:'puzzle',name:'Bilder-Puzzle',ic:'🧩',c:'red',txt:'Bild wieder zusammensetzen',how:'<b>Tippe zwei Teile an</b>, dann tauschen sie den Platz. Teile ohne Rand sitzen schon richtig. Du hast so viel Zeit, wie du willst.',low:1,lv:[[3,'Leicht','9 Teile'],[4,'Mittel','16 Teile'],[5,'Schwer','25 Teile']],run:puzzle}];
 window.SPIELZEIT=zeit;
