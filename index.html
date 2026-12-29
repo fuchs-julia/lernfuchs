@@ -510,6 +510,13 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 .kpad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 14px}
 .kpad button{min-height:50px;border-radius:14px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-size:22px;font-weight:900}.kpad button:active{transform:translateY(2px);box-shadow:none}.kpad .op{color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--card))}
 #run.ma #inp{text-align:center;font-weight:900;font-size:24px}
+.kpad.k3{grid-template-columns:repeat(3,1fr)}.kpad.k3 button{min-height:54px}
+.lk{display:inline-block;min-width:1.7em;border:2px dashed var(--teal);border-radius:10px;color:var(--teal);line-height:1.3}
+.fig.sy .fl{fill:color-mix(in srgb,var(--teal) 28%,var(--card));stroke:var(--teal);stroke-width:2.5;stroke-linejoin:round}.fig.sy .sa{stroke:var(--red);stroke-width:3.5;stroke-dasharray:9 5}
+.spg{display:grid;gap:4px;max-width:330px;margin:0 auto 6px;position:relative}.spg>*{aspect-ratio:1;border-radius:9px;border:2px solid var(--line);background:var(--card);padding:0;display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff}
+.spg .vor{border-style:solid;background:color-mix(in srgb,var(--mute) 12%,var(--card))}.spg .an{background:#3a4fb0;border-color:#3a4fb0}.spg .okc{background:var(--ok);border-color:var(--ok)}.spg .noc{background:var(--bad);border-color:var(--bad)}.spg .feh{border:3px dashed var(--ok);color:var(--ok)}
+.spg.h{max-width:214px}#fb .fig.sy{max-width:230px;margin:4px auto}
+.spg::after{content:"";position:absolute;background:var(--red);border-radius:3px;pointer-events:none}.spg.v::after{width:5px;left:calc(50% - 2.5px);top:-8px;bottom:-8px}.spg.h::after{height:5px;top:calc(50% - 2.5px);left:-8px;right:-8px}
 .bk{border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 10px;background:var(--card)}
 .bkh{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;min-height:44px}.bkh small{display:block;color:var(--mute);font-size:14px;font-weight:700}.bkh>span{flex:1;overflow-wrap:anywhere}.bkh button{min-width:44px;min-height:44px;color:var(--mute);font-weight:800;font-size:15px}
 .bkr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.bkr button{min-height:48px;border-radius:14px;border:2px solid var(--line);font-weight:800;font-size:15px}
@@ -522,6 +529,7 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 <script src="faecher/ium-7-binaersystem.js?v=1"></script>
 <script src="faecher/englisch-7-zeitformen.js?v=6"></script>
 <script src="faecher/mathe-7.js?v=2"></script>
+<script src="faecher/mathe-3.js?v=1"></script>
 <style>
 /* Füchse (Punkte) und Spielecke */
 .hchips{display:flex;gap:6px}
@@ -647,7 +655,7 @@ const stH=n=>`<span class="stars" aria-label="${n} von 3 Sternen">${'★'.repeat
 const stG=n=>n===3?`<em class="st st-gold">🥇 ${stH(3)}</em>`:`<em class="st">${stH(n)}</em>`;
 const recSt=d=>!d||d.date==='vorher'?0:d.st||(d.ok?3:1); // alte Einträge ohne st: ohne Fehler = 3, sonst 1
 const goldSum=()=>Object.values(S.done).filter(isGold).length+Object.values(S.det).filter(n=>n===3).length
-  +Object.values(S.ka||{}).reduce((a,k)=>a+Object.values(k.done||{}).filter(x=>x.st===3).length,0);
+  +Object.values(S.ka||{}).reduce((a,k)=>a+Object.values(k.done||{}).filter(x=>x.st===3).length+(k.go||0),0);
 const goldBtn=a=>`<button class="btn soft" id="gold" data-again="${a}">🥇 Nochmal – Gold holen</button><div class="gap"></div>`;
 
 // ---------- Startseite ----------
@@ -1157,7 +1165,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(
 
 // ---------- Fächer mit Klassenarbeiten (Inhalte in faecher/<fach>-<klasse>-<thema>.js) ----------
 // Fächer mit Klassenarbeiten (Fach + Klasse = Schlüssel im Profil). Jede Klassenarbeit liegt in faecher/<…>.js (window.KA).
-const FAECHER={eng7:{name:'Englisch',kl:7,ic:'🇬🇧',lang:1},mat7:{name:'Mathe',kl:7,ic:'📐',lang:1},mus3:{name:'Musik',kl:3,ic:'🎺'},ges7:{name:'Geschichte',kl:7,ic:'🏺'},ium7:{name:'IuM',kl:7,ic:'💻'}};
+const FAECHER={eng7:{name:'Englisch',kl:7,ic:'🇬🇧',lang:1},mat7:{name:'Mathe',kl:7,ic:'📐',lang:1},mat3:{name:'Mathe',kl:3,ic:'🧮',lang:1},mus3:{name:'Musik',kl:3,ic:'🎺'},ges7:{name:'Geschichte',kl:7,ic:'🏺'},ium7:{name:'IuM',kl:7,ic:'💻'}};
 const KAS=window.KA||[];
 let MU=null;const useKA=id=>(MU=KAS.find(k=>k.id===id)||null),kasOf=f=>KAS.filter(k=>k.fach===f);
 const kaFaecher=()=>((prof()&&prof().sub)||[]).filter(f=>FAECHER[f]&&kasOf(f).length);
@@ -1438,7 +1446,7 @@ function bkRow(x,hard){const n=BKS.push(x)-1,on=x.b&&(!hard||x.b.d===day())?x.b.
   return `<div class="bk"><div class="bkh"><span>📖 ${bkTx(x)}${hard?`<small>${maTh(x.i).t}</small>`:''}</span>${x.own&&!hard?`<button data-bkx="${n}" aria-label="${bkTx(x)} löschen">${bkArm===n?'Löschen?':'✕'}</button>`:''}</div>
   <div class="bkr"><button class="gut${on==='gut'?' on':''}" data-bk="${n}" data-r="gut" aria-pressed="${on==='gut'}">😀 konnte ich</button><button class="schwer${on==='schwer'?' on':''}" data-bk="${n}" data-r="schwer" aria-pressed="${on==='schwer'}">😕 war schwer</button></div></div>`}
 let maCur='';
-function maTopic(a){if(!hasMA())return goHome();$('fach').classList.add('ma');view('fach');useMA();BKS=[];if(maCur!==a){bkArm=-1;bkPg=''}maCur=a;
+function maTopic(a){if(!hasMA())return goHome();$('fach').classList.add('ma');$('fach').classList.remove('m3');view('fach');useMA();BKS=[];if(maCur!==a){bkArm=-1;bkPg=''}maCur=a;
   if(a==='h'){const h=maHard(),l=[...h.due,...h.re];$('fachT').textContent='Schwere Aufgaben nochmal';$('fachS').textContent='Mathe · KA-Vorbereitung';
     $('fachBody').innerHTML=`<p class="intro">Rechne sie noch einmal im Heft und vergleiche mit der Lösung. Wie lief es diesmal?</p>${l.map(x=>bkRow(x,1)).join('')||'<p class="allok">Hier ist nichts mehr offen. 🎉</p>'}${l.length&&!h.due.length?'<p class="allok">🎉 Geschafft!</p>':''}`;return}
   if(maXt(a)){const B=maBuch(a),tr=a.endsWith('t'),f=fkGet(),k=MA.ka.find(k=>k.id===a.slice(0,-1)),X=tr&&f&&f.ka===k.id?maTrTod(f,fkPlan(f)):null,td=X?B.filter(x=>X.o.some(y=>y.k===x.k)||X.n&&X.dn.some(y=>y.k===x.k)):[],ot=B.filter(x=>!td.includes(x));
@@ -1457,7 +1465,7 @@ function bkRate(x,r){const m=muS(),t=day(),bd=m.bd||(m.bd={}),b=bd[x.k];
   if(!S.days.includes(t))S.days.push(t);save();
   if(bd[x.k]&&bd[x.k].d===t&&fxBuch()<3)fxToast(fxAdd('bu|'+x.k,1,0,1))}
 // Klicks auf der Fach-Seite, die zu Mathe gehören (true = erledigt)
-function maClick(e){let b;const q=s=>b=e.target.closest(s);if(!MA||!$('fach').classList.contains('ma'))return false;useMA();
+function maClick(e){let b;const q=s=>b=e.target.closest(s);if(!MA||!$('fach').classList.contains('ma')||$('fach').classList.contains('m3'))return false;useMA();
   if(q('[data-fokus]')){fkOpen(MA.gr.map((h,g)=>[h,maIx(g)]),maPage);return true}
   if(q('[data-ka]')){fkOpen(MA.gr.map((h,g)=>[h,maIx(g)]),maPage,MA.ka.find(k=>k.id===b.dataset.ka));return true}
   if(q('[data-mat]')){openPage('mat:'+b.dataset.mat);return true}
@@ -1473,6 +1481,35 @@ $('fachBody').addEventListener('submit',e=>{const f=e.target.closest('[data-bkf]
 function maNow(i){const o=maBuch(i).filter(x=>!x.b),B=maBuch(i);if(!B.length&&!MA.lessons[i].buch)return'';
   return B.length&&!o.length?'<p class="allok">📖 Im Buch ist auch alles erledigt.</p><div class="gap"></div>':`<div class="bknow"><b>📖 ${o.length?'Jetzt im Buch:':'Jetzt weiter im Buch'}</b>${o.length?`<ul>${o.map(x=>`<li>${bkTx(x)}</li>`).join('')}</ul>`:'<br>Welche Aufgaben sollst du machen? Trag sie hier ein.'}</div><button class="btn go" id="toBk">${o.length?'Zu den Buchaufgaben':'Aufgaben eintragen'}</button><div class="gap"></div>`}
 // Zahlen und Terme prüfen
+// ---------- Mathe · Klasse 3 (Aufgaben würfelt faecher/mathe-3.js → window.M3) ----------
+// Jeden Tag eine Mathe-Runde (auch am Wochenende). S.ka.mat3: wr = Fehler (Schlüssel), rv = Datum der letzten Runde, n = Runden, go = Runden mit Gold,
+// run={d,s:[[schlüssel,nochmal]],i,err} = angefangene Runde von heute, damit es nach einer Unterbrechung weitergeht.
+const M3=window.M3||null,useM3=()=>(MU=M3),hasM3=()=>!!M3&&hasSub('mat3'),M3N=M3?Object.values(M3.TAG).reduce((a,b)=>a+b,0):0;
+const m3Run=()=>{const r=muS().run;return r&&r.d===day()&&r.i>0?r:null};
+function m3Tasks(){if(!hasM3())return[];useM3();const T={c:'blue',ic:'🧮',k:'Mathe · Mathe-Runde',t:`${M3N} gemischte Aufgaben`,a:'x|d'},r=m3Run();
+  return[muS().rv===day()?{...T,m:'Geschafft!',dn:1,a:'x'}:{...T,m:r?`Angefangen – noch ${r.s.length-r.i} Aufgaben`:'Mal, Geteilt, Plus, Minus, Spiegeln · ca. 10 Minuten'}]}
+// w = 'd' (Runde von heute) oder Nummer aus M3.FREI (freiwillig)
+function m3Start(w){useM3();const m=muS(),fr=w!=='d'||m.rv===day(),r=!fr&&m3Run(),q=w==='d'?M3.TAG:M3.FREI[+w][2],S1=k=>M3.step(k);
+  mq=r?{li:-1,mix:1,steps:r.s.map(([k,re])=>({s:S1(k),key:k,...(re?{retry:true}:{})})),i:r.i,err:r.err}
+    :{li:-1,mix:1,fr:fr?w:'',steps:M3.runde(q,m.wr,5).map(k=>({s:S1(k),key:k})),i:0,err:0};
+  view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
+const m3Save=i=>{if(MU!==M3||!M3||mq.fr)return;muS().run={d:day(),s:mq.steps.map(x=>[x.key,x.retry?1:0]),i,err:mq.err};save()};
+function m3Page(){view('fach');useM3();$('fachT').textContent='Mathe';$('fachS').textContent='Klasse 3';const m=muS(),n=m.n||0;
+  $('fachBody').innerHTML=`${taskList(m3Tasks().map(x=>({...x,k:'Mathe-Runde'})),'Heute in Mathe',1)}
+  ${n?`<p class="intro">${n} ${n===1?'Runde':'Runden'} geschafft · 🥇 ${m.go||0} Gold</p>`:''}
+  <h2 class="hh">➕ Freiwillig</h2><p class="intro">Kurze Extra-Runden, wenn du Lust hast.</p>
+  ${M3.FREI.map(([ic,t,q],i)=>`<button class="li" data-act="x|${i}"><b>${ic}</b><span>${t}<small>${Object.values(q).reduce((a,b)=>a+b,0)} Aufgaben</small></span></button>`).join('')}
+  <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
+// Muster spiegeln: eine Hälfte ist vorgegeben, die andere wird angetippt
+function m3Spg(s,tag){const st=$('stage'),[,q,dir,mk,why]=s,v=dir==='v',C=v?6:4,R=v?4:6,on=new Set(),want=new Set(),half=(y,x)=>v?x<3:y<3;let zu=false;
+  for(let y=0;y<R;y++)for(let x=0;x<C;x++)if(!half(y,x)&&mk[v?y*3+5-x:(5-y)*4+x]==='1')want.add(y*C+x);
+  const draw=()=>{let h='';for(let y=0;y<R;y++)for(let x=0;x<C;x++){const k=y*C+x,p=`Zeile ${y+1}, Spalte ${x+1}`;
+      if(half(y,x)){const a=mk[v?y*3+x:y*4+x]==='1';h+=`<span class="vor${a?' an':''}" role="img" aria-label="${p}${a?', bunt':''}"></span>`}
+      else{const a=on.has(k),w=want.has(k),c=!zu?(a?'an':''):a?(w?'okc':'noc'):w?'feh':'';h+=`<button type="button" class="${c}" data-k="${k}" aria-label="${p}" aria-pressed="${a}"${zu?' disabled':''}>${zu&&(a||w)?(a?(w?'✓':'✗'):'●'):''}</button>`}}
+    $('sg').innerHTML=h;$('sc').disabled=!on.size};
+  st.innerHTML=`<div class="card mu">${tag}<div class="mq">${q}</div><div class="spg ${dir}" id="sg" style="grid-template-columns:repeat(${C},1fr)"></div><p class="hint">Tippe die Kästchen ${v?'rechts':'unten'} an. Nochmal antippen nimmt es wieder weg.</p><button class="btn go mgo" id="sc" disabled>Prüfen</button></div><div id="fb"></div>`;draw();
+  $('sg').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||zu)return;const k=+b.dataset.k;on.has(k)?on.delete(k):on.add(k);draw();$('sg').querySelector(`[data-k="${k}"]`).focus({preventScroll:true})};
+  $('sc').onclick=()=>{zu=true;draw();$('sc').classList.add('hide');mAns(on.size===want.size&&[...on].every(k=>want.has(k)),'die grünen Kästchen',why)}}
 const mTidy=s=>s.toLowerCase().replace(/\s/g,'').replace(/[−–]/g,'-').replace(/\./g,',');
 const mNum=s=>{const x=/^([+-]?)(\d+(?:,\d+)?)(?:\/(\d+(?:,\d+)?))?$/.exec(mTidy(s));if(!x)return NaN;const f=v=>+v.replace(',','.');return(x[1]==='-'?-1:1)*f(x[2])/(x[3]?f(x[3]):1)};
 const nEq=(a,b)=>isFinite(a)&&Math.abs(a-b)<1e-9;
@@ -1480,21 +1517,21 @@ const nEq=(a,b)=>isFinite(a)&&Math.abs(a-b)<1e-9;
 const mTerm=s=>{const p=mTidy(s).replace(/[·*]/g,'').match(/[+-]?[^+-]+/g);if(!p||p.join('')!==mTidy(s).replace(/[·*]/g,''))return null;let a=null,b=null;
   for(const x of p){if(x.endsWith('x')){const c=x.slice(0,-1);if(a!==null)return null;a=c===''||c==='+'?1:c==='-'?-1:mNum(c);if(!isFinite(a))return null}else{if(b!==null)return null;b=mNum(x);if(!isFinite(b))return null}}return[a||0,b||0]};
 const mPretty=s=>s.replace(/^(-?)(\d+)\/(\d+)$/,'$1<span class="fr"><i>$2</i><i>$3</i></span>').replace(/^-/,'−').replace(/(\S)\+(?=[\dx])/g,'$1 + ').replace(/([\dx])-(?=[\dx])/g,'$1 − ');
-function maShow(s,tag){const st=$('stage');
+function maShow(s,tag){const st=$('stage');if(s[0]==='spg')return m3Spg(s,tag);
   if(s[0]==='pkt'){const[,q,ok,o,why]=s,G=MU.G;let at=null;
     st.innerHTML=`<div class="card mu">${tag}<div class="mq">${q}</div><div id="pk">${G(o)}</div><button class="btn go mgo" id="pc" disabled>Prüfen</button></div><div id="fb"></div>`;const tp=st.querySelector('.tap');
     $('pk').onclick=e=>{const v=e.target.closest('svg');if(!v||$('pc').classList.contains('hide'))return;const r=v.getBoundingClientRect();at=G.at(o,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);tp.innerHTML=G.dot(o,...at,'tp');$('pc').disabled=false};
     $('pc').onclick=()=>{const g=ok.some(p=>p[0]===at[0]&&p[1]===at[1]),f=p=>`(${p.map(v=>(''+v).replace('-','−')).join(' | ')})`;$('pc').classList.add('hide');tp.innerHTML=(g?[at]:ok).map(p=>G.dot(o,...p,'tp tr')).join('')+(g?'':G.dot(o,...at,'tp tw'));
       mAns(g,(ok.length>1?'zum Beispiel ':'')+f(ok[0]),why)};return}
-  const[ty,q,ans,why]=s,num=ty==='num',keys=num?['7','8','9','⌫','4','5','6','−','1','2','3',',','','0','','/']:['7','8','9','⌫','4','5','6','+','1','2','3','−',',','0','x','/'];
-  st.innerHTML=`<div class="card mu">${tag}<div class="mq">${q}</div><form id="f"><input type="text" id="inp" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Deine Antwort" placeholder="${num?'Ergebnis':'Term'}"><div class="kpad">${keys.map(k=>k?`<button type="button" data-key="${k}"${/\d/.test(k)?'':' class="op"'}${k==='⌫'?' aria-label="Löschen"':k==='/'?' aria-label="Bruchstrich"':''}>${k}</button>`:'<span></span>').join('')}</div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
+  const[ty,q,ans,why]=s,num=ty==='num',k3=MU===M3,keys=k3?['1','2','3','4','5','6','7','8','9','⌫','0','']:num?['7','8','9','⌫','4','5','6','−','1','2','3',',','','0','','/']:['7','8','9','⌫','4','5','6','+','1','2','3','−',',','0','x','/'];
+  st.innerHTML=`<div class="card mu">${tag}<div class="mq">${q}</div><form id="f"><input type="text" id="inp" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Deine Antwort" placeholder="${num?'Ergebnis':'Term'}"><div class="kpad${k3?' k3':''}">${keys.map(k=>k?`<button type="button" data-key="${k}"${/\d/.test(k)?'':' class="op"'}${k==='⌫'?' aria-label="Löschen"':k==='/'?' aria-label="Bruchstrich"':''}>${k}</button>`:'<span></span>').join('')}</div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
   const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('.btn,.kpad').forEach(b=>b.classList.add('hide'));mAns(ok,mPretty(ans),why)};
-  st.querySelector('.kpad').onclick=e=>{const b=e.target.closest('[data-key]');if(!b)return;inp.value=b.dataset.key==='⌫'?inp.value.slice(0,-1):inp.value+b.dataset.key};
+  st.querySelector('.kpad').onclick=e=>{const b=e.target.closest('[data-key]');if(!b)return;inp.value=b.dataset.key==='⌫'?inp.value.slice(0,-1):k3&&inp.value.length>2?inp.value:inp.value+b.dataset.key};
   $('f').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return inp.focus();if(num)return done(nEq(mNum(v),mNum(ans)));const a=mTerm(v),w=mTerm(ans);done(!!a&&nEq(a[0],w[0])&&nEq(a[1],w[1]))};
   $('idk').onclick=()=>done(false);inp.focus({preventScroll:true})}
 // Fach-Seite (z. B. Musik · Klasse 3): heute fällig aus allen Klassenarbeiten + Kacheln der Klassenarbeiten
 const kaTasks=f=>kasOf(f).flatMap(k=>{useKA(k.id);return muTasks()});
-function fachPage(f){const F=FAECHER[f];if(!F)return goHome();$('fach').classList.toggle('ma',f==='mat7');if(f==='mat7')return hasMA()?maPage():goHome();if(F.lang)return hasEN()?enPage():goHome();view('fach');$('fachT').textContent=F.name;$('fachS').textContent='Klasse '+F.kl;
+function fachPage(f){const F=FAECHER[f];if(!F)return goHome();$('fach').classList.toggle('ma',f==='mat7'||f==='mat3');$('fach').classList.toggle('m3',f==='mat3');if(f==='mat3')return hasM3()?m3Page():goHome();if(f==='mat7')return hasMA()?maPage():goHome();if(F.lang)return hasEN()?enPage():goHome();view('fach');$('fachT').textContent=F.name;$('fachS').textContent='Klasse '+F.kl;
   const t=day(),T=kaTasks(f).map(x=>({...x,k:x.k.replace(F.name+' · ','')})),act=[],old=[];
   for(const k of kasOf(f)){useKA(k.id);const m=muS(),n=Object.keys(m.done).filter(i=>k.lessons[i]&&!k.lessons[i].extra).length,L=nReq(k),past=m.ex&&m.ex<t;
     const st=past?'erledigt ✓':m.ex===t?'heute – viel Erfolg! 🍀':m.ex?`${dFmt(m.ex)} · noch ${dDiff(t,m.ex)===1?'1 Tag':dDiff(t,m.ex)+' Tage'}`:'Termin noch nicht eingetragen';
@@ -1553,7 +1590,7 @@ function mReview(){const m=muS(),d=m.done,wr=(m.wr||[]).filter(k=>{const s=muSte
   const keys=shuf([...shuf(wr).slice(0,8),...pool].slice(0,8));if(!keys.length)return openPage('mus');
   mq={li:-1,steps:keys.map(k=>({s:muStep(k),key:k})),i:0,err:0};
   view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
-function mShow(){const st=$('stage');$('run').classList.toggle('en',MU===EN||MU===MA);$('run').classList.toggle('ma',MU===MA);if(mq.i>=mq.steps.length)return mFinish();
+function mShow(){const st=$('stage');$('run').classList.toggle('en',MU===EN||MU===MA||MU===M3);$('run').classList.toggle('ma',MU===MA||MU===M3);if(mq.i>=mq.steps.length)return mFinish();m3Save(mq.i);
   $('pbar').style.width=Math.min(100,mq.i/mq.steps.length*100)+'%';scrollTo(0,0);
   const x=mq.steps[mq.i],s=x.s,tag=x.retry?'<span class="tag again">↻ Nochmal</span>':'<span class="tag gold">✏️ Frage</span>',next=()=>{mq.i++;mShow()};
   if(s[0]==='card'){st.innerHTML=`<div class="card mu"><span class="tag gold">📖 Lies mal</span><div class="mic" aria-hidden="true">${s[1]}</div><h2>${s[2]}</h2><div class="mtxt">${s[3]}</div></div><button class="btn go mgo" id="nx">Verstanden!</button>`;$('nx').onclick=next;return}
@@ -1604,21 +1641,22 @@ function mShow(){const st=$('stage');$('run').classList.toggle('en',MU===EN||MU=
   if(s[0]==='form'){const[,q,ans,why]=s;st.innerHTML=`<div class="card mu">${tag}<p class="mq">${q.replace('___','<span class="zgap" id="zg">___</span>')}</p><form id="f"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hier schreiben"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
     const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(b=>b.classList.add('hide'));if($('zg')){$('zg').textContent=ans[0];$('zg').classList.toggle('ok',ok)}mAns(ok,ans[0],why)};
     $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return inp.focus();done(eOk(inp.value,ans))};$('idk').onclick=()=>done(false);inp.focus();return}
-  if(s[0]==='num'||s[0]==='term'||s[0]==='pkt')return maShow(s,tag);
+  if(s[0]==='num'||s[0]==='term'||s[0]==='pkt'||s[0]==='spg')return maShow(s,tag);
   if(s[0]==='type'){st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}</p><form id="f"><input type="text" id="inp"${s[2].every(a=>/^\d+$/.test(a))?' inputmode="numeric"':''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hier schreiben"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
     const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(b=>b.classList.add('hide'));mAns(ok,s[2][0].charAt(0).toUpperCase()+s[2][0].slice(1))};
     $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return inp.focus();done(s[2].some(a=>mNorm(a)===mNorm(inp.value)))};$('idk').onclick=()=>done(false);inp.focus()}}
 function mAns(ok,right,why){const x=mq.steps[mq.i];if(!x.retry&&x.key){const m=muS(),wr=m.wr||(m.wr=[]),n=wr.indexOf(x.key);if(!ok&&n<0)wr.push(x.key);else if(ok&&n>=0&&mq.li<0)wr.splice(n,1)}
   if(!ok&&!x.retry){mq.err++;mq.steps.push({s:x.s,key:x.key,retry:true})}
+  m3Save(mq.i+1);if(MU===M3&&ok)why=''; // Klasse 3: Rechenweg nur bei Fehlern, sonst zu viel Text
   $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Noch nicht ganz.'}${ok?(why?`<span>${why}</span>`:''):`<span>Richtig ist: <b>${right}</b>${why?'<br>'+why:''}${x.retry?'':'<br>Kommt gleich noch einmal.'}</span>`}</div>${!ok&&x.key&&muCard(x.key)?'<button class="btn soft" id="expl">📖 Erklärung lesen</button><div class="gap"></div>':''}<button class="btn go" id="nx">Weiter</button>`;
   if($('expl'))$('expl').onclick=()=>{const c=muCard(x.key);openSheet(`<h2>${c[1]} ${c[2]}</h2><div class="mtxt">${c[3]}</div>`);panel.scrollTop=0};
   const nb=$('nx');nb.onclick=()=>{mq.i++;mShow()};nb.focus()}
-function mFinish(){clearInterval(tick);const li=mq.li,m=muS(),d=m.done,today=day(),rv=li<0,L=rv?{ic:mq.mix?'⏱️':'🔁'}:MU.lessons[li];
+function mFinish(){clearInterval(tick);const li=mq.li,m=muS(),d=m.done,today=day(),rv=li<0,L=rv?{ic:MU===M3?'🧮':mq.mix?'⏱️':'🔁'}:MU.lessons[li];
   const qs=rv?mq.steps.filter(x=>!x.retry).length:L.steps.filter(isQ).length,n=stars(qs,mq.err);
-  const vorSt=!rv&&d[li]?d[li].st:0;if(rv)m.rv=today;else if(mq.q)(m.rp||(m.rp={}))[li]=today;if(!rv)d[li]={st:Math.max(d[li]?d[li].st:0,n),date:d[li]?d[li].date:today};if(!rv&&!mq.q&&m.fk&&m.fk.ids.includes(li)){m.fk.dn=m.fk.dn||{};if(!m.fk.dn[li])m.fk.dn[li]=today}if(!S.days.includes(today))S.days.push(today);const fx=fxAdd('k|'+MU.id+'|'+(rv?'mix':li),n,vorSt);
-  const last=!rv&&!!MU.lessons[li].probe,more=(MU===EN?enTasks():MU===MA?maTasks():muTasks()).some(x=>!x.dn&&!x.fw),ma=MU===MA;
-  const nxt=ma&&!m.fk?'Freiwillig geübt – stark! 💪':more?'Für heute steht noch etwas an – gleich weiter!':(m.ex||m.fk&&m.fk.ex)===dAdd(today,1)?'Morgen ist die Arbeit – du schaffst das! 💪':'Morgen geht es weiter!';
-  const bkN=ma&&!rv?maNow(li):'';view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':mq.mix?'Mix geschafft!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
+  const vorSt=!rv&&d[li]?d[li].st:0;if(mq.fr);else if(rv){m.rv=today;if(MU===M3){delete m.run;m.n=(m.n||0)+1;if(n===3)m.go=(m.go||0)+1}}else if(mq.q)(m.rp||(m.rp={}))[li]=today;if(!rv)d[li]={st:Math.max(d[li]?d[li].st:0,n),date:d[li]?d[li].date:today};if(!rv&&!mq.q&&m.fk&&m.fk.ids.includes(li)){m.fk.dn=m.fk.dn||{};if(!m.fk.dn[li])m.fk.dn[li]=today}if(!S.days.includes(today))S.days.push(today);const fx=fxAdd('k|'+MU.id+'|'+(mq.fr?'fr'+mq.fr:rv?'mix':li),n,vorSt);
+  const last=!rv&&!!MU.lessons[li].probe,more=(MU===EN?enTasks():MU===MA?maTasks():MU===M3?m3Tasks():muTasks()).some(x=>!x.dn&&!x.fw),ma=MU===MA;
+  const nxt=ma&&!m.fk||mq.fr?'Freiwillig geübt – stark! 💪':more?'Für heute steht noch etwas an – gleich weiter!':(m.ex||m.fk&&m.fk.ex)===dAdd(today,1)?'Morgen ist die Arbeit – du schaffst das! 💪':'Morgen geht es weiter!';
+  const bkN=ma&&!rv?maNow(li):'';view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':MU===M3?'Runde geschafft!':mq.mix?'Mix geschafft!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
     <p>${qs-mq.err} von ${qs} beim ersten Mal richtig.</p>${fxHtml(fx)}
     ${last?`<p><b>${n===3?'Du bist bereit für die Klassenarbeit! 💪':'Lies die Merk-Karte noch einmal – dann bist du bereit! 💪'}</b></p>`:`<p><b>${nxt}</b></p>`}${bkN}${!rv&&d[li].st<3?goldBtn(li):''}<button class="btn ${bkN?'soft':'go'}" id="back">${bkN?'Später':'Weiter'}</button></div>`;
   $('back').onclick=()=>goBack();$('back').focus();if($('toBk'))$('toBk').onclick=()=>{const p='mat:'+li;STACK[STACK.length-1]===p?goBack():openPage(p)};if($('gold'))$('gold').onclick=()=>mStart(li,mq.q?1:0);if(n===3)confetti()}
@@ -1670,7 +1708,7 @@ $('gQuit').onclick=spPause;document.addEventListener('visibilitychange',()=>{if(
 
 // ---------- Startseite (alle Fächer) ----------
 const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-function allTasks(){return[...(hasSub('lat')?todayTasks():[]),...enTasks(),...maTasks(),...kaFaecher().flatMap(kaTasks)]}
+function allTasks(){return[...(hasSub('lat')?todayTasks():[]),...enTasks(),...maTasks(),...m3Tasks(),...kaFaecher().flatMap(kaTasks)]}
 function todayTasks(){
   const T=[],nx=nextRecap(),ag=S.again.length,og=oldAgain().length,agDone=S.agd===day(),doneToday=Object.values(S.done).some(d=>d.date===day());
   if(!S.asked&&!Object.keys(S.done).length&&!ag){T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Wo bist du stehen geblieben?',m:'Einmal kurz einstellen',a:'lat'})}
@@ -1698,7 +1736,7 @@ function taskList(T,head,first){const o=T.filter(x=>!x.dn&&!x.fw),f=T.filter(x=>
 function hub(){
   if(!P)return pfForm('first');
   view('start');const q=prof(),T=allTasks(),bo=fxBonus(T);if(bo){save();fxToast({p:0,bo})}
-  $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=(hasEN()?'<button class="subj on en" data-fach="eng7"><span class="ic">🇬🇧</span>Englisch</button>':'')+(hasMA()?'<button class="subj on ma" data-fach="mat7"><span class="ic">📐</span>Mathe</button>':'')+kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
+  $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=(hasEN()?'<button class="subj on en" data-fach="eng7"><span class="ic">🇬🇧</span>Englisch</button>':'')+(hasMA()?'<button class="subj on ma" data-fach="mat7"><span class="ic">📐</span>Mathe</button>':'')+(hasM3()?'<button class="subj on ma" data-fach="mat3"><span class="ic">🧮</span>Mathe</button>':'')+kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
   const Q=T.filter(x=>!x.fw),n=Q.filter(x=>x.dn).length,g=goldSum(),d=new Date();
   $('meAv').textContent=q.av;$('meNm').textContent=q.name;
   const head=`<section class="greet"><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p><h1>Hallo, ${esc(q.name)}! 👋</h1>`;
@@ -1710,12 +1748,13 @@ function hub(){
 }
 function actTask(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='spiel')return openPage('spiel');
   if(a==='e')return openPage('fach:eng7');if(a.startsWith('e|')){useEN();const x=a.slice(2);return x==='m'?enMix():x==='v'?fkVokOpen(()=>goBack()):x[0]==='r'?fkErOpen(x.slice(1),()=>goBack()):mStart(+x)}
+  if(a==='x')return STACK[STACK.length-1]==='fach:mat3'?0:openPage('fach:mat3');if(a.startsWith('x|'))return m3Start(a.slice(2));
   if(a==='m')return openPage('fach:mat7');if(a.startsWith('m|')){useMA();const x=a.slice(2);return x==='m'?maMix():x==='h'?openPage('mat:h'):x[0]==='b'?openPage('mat:'+x.slice(1)):mStart(+x)}
   if(a.startsWith('k|')){const[,id,x]=a.split('|');if(!useKA(id))return;return x===undefined?openPage('ka:'+id):x==='r'?mReview():x[0]==='q'?mStart(+x.slice(1),1):mStart(+x)}
   if(a==='lat')openPage('home');else if(a==='again')start('again');else if(a==='det')openPage('dhome');else if(a[0]==='r')start(+a.slice(1));else if(a[0]==='s')dStart(+a.slice(1))}
 $('hubMain').addEventListener('click',actTask);$('latBody').addEventListener('click',actTask);
 const AVS=['🦊','🐼','🦁','🐯','🐸','🦉','🐙','🦄','🐲','🐬','🐨','🐧','🚀','⚽','🎨','🎸'];
-const SUBS=[['lat','🏛️','Latein · Klasse 7'],['eng7','🇬🇧','Englisch · Klasse 7'],['mat7','📐','Mathe · Klasse 7'],['mus3','🎺','Musik · Klasse 3'],['ges7','🏺','Geschichte · Klasse 7'],['ium7','💻','IuM · Klasse 7']];
+const SUBS=[['lat','🏛️','Latein · Klasse 7'],['eng7','🇬🇧','Englisch · Klasse 7'],['mat7','📐','Mathe · Klasse 7'],['mat3','🧮','Mathe · Klasse 3'],['mus3','🎺','Musik · Klasse 3'],['ges7','🏺','Geschichte · Klasse 7'],['ium7','💻','IuM · Klasse 7']];
 let pfS=null;
 function pfForm(mode,id){view('pf');const q=id?P.list.find(x=>x.id===id):null;
   if(!pfS||pfS.mode!==mode||pfS.id!==id)pfS={mode,id,name:q?q.name:'',av:q?q.av:'🦊',sub:q?q.sub.slice():mode==='first'?['lat']:[]};
