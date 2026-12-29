@@ -512,6 +512,17 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 #run.ma #inp{text-align:center;font-weight:900;font-size:24px}
 .kpad.k3{grid-template-columns:repeat(3,1fr)}.kpad.k3 button{min-height:54px}
 .lk{display:inline-block;min-width:1.7em;border:2px dashed var(--teal);border-radius:10px;color:var(--teal);line-height:1.3}
+/* Englisch Klasse 3 */
+.pic{display:inline-block;font-size:44px;line-height:1.1}.pic svg{display:block;width:1.25em;height:1.25em;margin:auto}.pic .zz{font-size:.9em;font-weight:900;color:var(--teal)}
+.pic.gr{display:block;text-align:center;font-size:84px;margin:0 0 12px}.pic.kl{font-size:30px;vertical-align:middle}.fb .pic .zz{color:inherit}
+.opts.bild{grid-template-columns:1fr 1fr}.opts.bild .opt{display:flex;align-items:center;justify-content:center;min-height:104px;padding:8px;position:relative}.opts.bild .pic{font-size:56px}
+.opts.bild .opt.right::after,.opts.bild .opt.wrong::after{position:absolute;right:10px;top:4px;font-size:22px;font-weight:900}
+.e3t{display:flex;align-items:center;justify-content:center;gap:12px;font-size:24px;margin:0 0 16px}.e3t b{font-weight:900}
+.e3v{flex:none;width:54px;height:54px;border-radius:99px;font-size:24px;background:color-mix(in srgb,var(--teal) 16%,var(--card));border:2px solid var(--teal)}.e3v.big{width:92px;height:92px;font-size:44px}
+.e3g{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.e3g button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px 2px;border-radius:16px;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);text-align:center;line-height:1.2}
+.e3g b{font-size:16px;font-weight:900}.e3g small{letter-spacing:-.02em}.e3g small,.e3s small{font-size:13px;color:var(--mute);font-weight:700}.e3g button:active,.e3s:active{border-color:var(--teal);transform:translateY(2px)}
+.e3s{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;margin:0 0 8px;border-radius:14px;background:var(--card);border:2px solid var(--line);text-align:left}.e3s i{font-style:normal;font-size:20px}.e3s b,.e3s small{display:block}
+.build.e3l:empty::before{content:'Tippe die Buchstaben in der richtigen Reihenfolge an'}.e3l .ch{min-width:48px;font-size:24px;font-weight:900;padding:6px 10px}.bbank.e3l{justify-content:center}
 .fig.sy .fl{fill:color-mix(in srgb,var(--teal) 28%,var(--card));stroke:var(--teal);stroke-width:2.5;stroke-linejoin:round}.fig.sy .sa{stroke:var(--red);stroke-width:3.5;stroke-dasharray:9 5}
 .spg{display:grid;gap:4px;max-width:330px;margin:0 auto 6px;position:relative}.spg>*{aspect-ratio:1;border-radius:9px;border:2px solid var(--line);background:var(--card);padding:0;display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff}
 .spg .vor{border-style:solid;background:color-mix(in srgb,var(--mute) 12%,var(--card))}.spg .an{background:#3a4fb0;border-color:#3a4fb0}.spg .okc{background:var(--ok);border-color:var(--ok)}.spg .noc{background:var(--bad);border-color:var(--bad)}.spg .feh{border:3px dashed var(--ok);color:var(--ok)}
@@ -530,6 +541,7 @@ input[type=text]:focus{outline:none;border-color:var(--ochre);box-shadow:0 0 0 4
 <script src="faecher/englisch-7-zeitformen.js?v=6"></script>
 <script src="faecher/mathe-7.js?v=2"></script>
 <script src="faecher/mathe-3.js?v=1"></script>
+<script src="faecher/englisch-3.js?v=1"></script>
 <style>
 /* Füchse (Punkte) und Spielecke */
 .hchips{display:flex;gap:6px}
@@ -1165,7 +1177,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(
 
 // ---------- Fächer mit Klassenarbeiten (Inhalte in faecher/<fach>-<klasse>-<thema>.js) ----------
 // Fächer mit Klassenarbeiten (Fach + Klasse = Schlüssel im Profil). Jede Klassenarbeit liegt in faecher/<…>.js (window.KA).
-const FAECHER={eng7:{name:'Englisch',kl:7,ic:'🇬🇧',lang:1},mat7:{name:'Mathe',kl:7,ic:'📐',lang:1},mat3:{name:'Mathe',kl:3,ic:'🧮',lang:1},mus3:{name:'Musik',kl:3,ic:'🎺'},ges7:{name:'Geschichte',kl:7,ic:'🏺'},ium7:{name:'IuM',kl:7,ic:'💻'}};
+const FAECHER={eng7:{name:'Englisch',kl:7,ic:'🇬🇧',lang:1},mat7:{name:'Mathe',kl:7,ic:'📐',lang:1},mat3:{name:'Mathe',kl:3,ic:'🧮',lang:1},eng3:{name:'Englisch',kl:3,ic:'🇬🇧',lang:1},mus3:{name:'Musik',kl:3,ic:'🎺'},ges7:{name:'Geschichte',kl:7,ic:'🏺'},ium7:{name:'IuM',kl:7,ic:'💻'}};
 const KAS=window.KA||[];
 let MU=null;const useKA=id=>(MU=KAS.find(k=>k.id===id)||null),kasOf=f=>KAS.filter(k=>k.fach===f);
 const kaFaecher=()=>((prof()&&prof().sub)||[]).filter(f=>FAECHER[f]&&kasOf(f).length);
@@ -1485,6 +1497,7 @@ function maNow(i){const o=maBuch(i).filter(x=>!x.b),B=maBuch(i);if(!B.length&&!M
 // Jeden Tag eine Mathe-Runde (auch am Wochenende). S.ka.mat3: wr = Fehler (Schlüssel), rv = Datum der letzten Runde, n = Runden, go = Runden mit Gold,
 // run={d,s:[[schlüssel,nochmal]],i,err} = angefangene Runde von heute, damit es nach einer Unterbrechung weitergeht.
 const M3=window.M3||null,useM3=()=>(MU=M3),hasM3=()=>!!M3&&hasSub('mat3'),M3N=M3?Object.values(M3.TAG).reduce((a,b)=>a+b,0):0;
+const E3=window.E3||null,useE3=()=>(MU=E3),hasE3=()=>!!E3&&hasSub('eng3'),tagR=()=>!!MU&&(MU===M3||MU===E3); // Fächer mit täglicher Runde
 const m3Run=()=>{const r=muS().run;return r&&r.d===day()&&r.i>0?r:null};
 function m3Tasks(){if(!hasM3())return[];useM3();const T={c:'blue',ic:'🧮',k:'Mathe · Mathe-Runde',t:`${M3N} gemischte Aufgaben`,a:'x|d'},r=m3Run();
   return[muS().rv===day()?{...T,m:'Geschafft!',dn:1,a:'x'}:{...T,m:r?`Angefangen – noch ${r.s.length-r.i} Aufgaben`:'Mal, Geteilt, Plus, Minus, Spiegeln · ca. 10 Minuten'}]}
@@ -1493,13 +1506,55 @@ function m3Start(w){useM3();const m=muS(),fr=w!=='d'||m.rv===day(),r=!fr&&m3Run(
   mq=r?{li:-1,mix:1,steps:r.s.map(([k,re])=>({s:S1(k),key:k,...(re?{retry:true}:{})})),i:r.i,err:r.err}
     :{li:-1,mix:1,fr:fr?w:'',steps:M3.runde(q,m.wr,5).map(k=>({s:S1(k),key:k})),i:0,err:0};
   view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
-const m3Save=i=>{if(MU!==M3||!M3||mq.fr)return;muS().run={d:day(),s:mq.steps.map(x=>[x.key,x.retry?1:0]),i,err:mq.err};save()};
+const m3Save=i=>{if(!tagR()||mq.fr)return;muS().run={d:day(),s:mq.steps.map(x=>[x.key,x.retry?1:0]),i,err:mq.err};save()};
 function m3Page(){view('fach');useM3();$('fachT').textContent='Mathe';$('fachS').textContent='Klasse 3';const m=muS(),n=m.n||0;
   $('fachBody').innerHTML=`${taskList(m3Tasks().map(x=>({...x,k:'Mathe-Runde'})),'Heute in Mathe',1)}
   ${n?`<p class="intro">${n} ${n===1?'Runde':'Runden'} geschafft · 🥇 ${m.go||0} Gold</p>`:''}
   <h2 class="hh">➕ Freiwillig</h2><p class="intro">Kurze Extra-Runden, wenn du Lust hast.</p>
   ${M3.FREI.map(([ic,t,q],i)=>`<button class="li" data-act="x|${i}"><b>${ic}</b><span>${t}<small>${Object.values(q).reduce((a,b)=>a+b,0)} Aufgaben</small></span></button>`).join('')}
   <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
+// ---------- Englisch · Klasse 3 (Themen und Aufgaben in faecher/englisch-3.js → window.E3) ----------
+// Jeden Tag eine Runde: Thema von heute (reihum, e3Ti) + Wiederholung aus früheren Themen. S.ka.eng3 wie bei Mathe Klasse 3: wr, rv, n, go, run.
+const e3Ti=()=>{const m=muS(),n=m.n||0;return(m.rv===day()&&n?n-1:n)%E3.T.length};
+function e3Tasks(){if(!hasE3())return[];useE3();const t=E3.T[e3Ti()],r=m3Run(),A={c:'teal',ic:t.ic,k:'Englisch · Englisch-Runde',t:t.t,a:'y|d'};
+  return[muS().rv===day()?{...A,m:'Geschafft!',dn:1,a:'y'}:{...A,m:r?`Angefangen – noch ${r.s.length-r.i} Aufgaben`:'Hören, lesen, Sätze bauen · ca. 10 Minuten'}]}
+// w = 'd' (Runde von heute) oder Nummer des Themas (freiwillig)
+function e3Start(w){useE3();const m=muS(),fr=w!=='d'||m.rv===day(),r=!fr&&m3Run(),ti=w==='d'?e3Ti():+w,alt=E3.T.map((_,i)=>i).filter(i=>i<(m.n||0)&&i!==ti);
+  mq=r?{li:-1,mix:1,steps:r.s.map(([k,re])=>({s:E3.step(k),key:k,...(re?{retry:true}:{})})),i:r.i,err:r.err}
+    :{li:-1,mix:1,fr:fr?w:'',steps:(w==='d'?E3.runde(ti,alt,E3.TAG,m.wr,5):E3.runde(ti,[],E3.FREI,[],0)).map(k=>({s:E3.step(k),key:k})),i:0,err:0};
+  view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
+function e3Page(){view('fach');useE3();$('fachT').textContent='Englisch';$('fachS').textContent='Klasse 3';const m=muS(),n=m.n||0;
+  $('fachBody').innerHTML=`${taskList(e3Tasks().map(x=>({...x,k:'Thema von heute'})),'Heute in Englisch',1)}
+  ${n?`<p class="intro">${n} ${n===1?'Runde':'Runden'} geschafft · 🥇 ${m.go||0} Gold</p>`:''}
+  <h2 class="hh">➕ Freiwillig</h2><p class="intro">Such dir ein Thema aus: kurze Extra-Runde mit 10 Aufgaben.</p>
+  ${E3.T.map((t,i)=>`<button class="li" data-act="y|${i}"><b>${t.ic}</b><span>${t.t}<small lang="en">${t.e}</small></span></button>`).join('')}
+  <div class="row"><button class="link" data-set>Fortschritt sichern</button></div>`}
+// Vorlesen mit der englischen Stimme des Geräts (britisch, etwas langsamer)
+const e3Ton='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;let e3U=null;
+function e3Say(...t){if(!e3Ton)return;const y=speechSynthesis;if(y.speaking||y.pending)y.cancel();const V=y.getVoices().filter(v=>/^en[-_]GB/i.test(v.lang)),v=V.find(v=>/Kate|Serena|Martha|Daniel|Arthur|Google|Sonia|Libby/.test(v.name));
+  e3U=t.map(x=>{const u=new SpeechSynthesisUtterance(x);u.lang='en-GB';u.rate=.85;if(v)u.voice=v;y.speak(u);return u})}
+if(e3Ton){speechSynthesis.getVoices();document.addEventListener('visibilitychange',()=>{if(document.hidden)speechSynthesis.cancel()})}
+function e3Show(s,tag,next){const st=$('stage'),spk=(t,big)=>`<button type="button" class="e3v${big?' big':''}" data-say="${esc(t)}" aria-label="Anhören">🔊</button>`;
+  st.onclick=e=>{const b=e.target.closest('[data-say]');if(b)e3Say(b.dataset.say)};
+  if(s[0]==='lern'){const t=E3.T[s[1]];
+    st.innerHTML=`<div class="card mu"><span class="tag gold">👂 Hör zu</span><h2>${t.ic} ${t.t}</h2><p class="hint">Tippe alles an und sprich laut nach.</p><div class="e3g">${t.w.map(w=>`<button type="button" data-say="${esc(w[0])}">${w[2]?`<span class="pic">${w[2]}</span>`:''}<b lang="en">${w[0]}</b><small>${w[1]}</small></button>`).join('')}</div>
+      <h3 class="zh">Sätze</h3>${t.p.map(p=>`<button type="button" class="e3s" data-say="${esc(p[0])}"><i aria-hidden="true">🔊</i><span><b lang="en">${p[0]}</b><small>${p[1]}</small></span></button>`).join('')}
+      <p class="hint">${e3Ton?'Hörst du nichts? Mach den Ton lauter und den Lautlos-Modus aus.':'Auf diesem Gerät geht das Vorlesen leider nicht.'}</p></div><button class="btn go mgo" id="nx">Los geht’s!</button>`;$('nx').onclick=next;return}
+  const say=s.find(z=>z&&z.say);
+  if(s[0]==='pick'){const[,q,o,right]=s,A=s.slice(3).filter(z=>typeof z==='string'),opts=o.fest?['Ja','Nein']:shuf(A),why=(s.find(z=>z&&z.w)||{}).w,hide=o.hide&&e3Ton;
+    st.innerHTML=`<div class="card mu">${tag}<div class="mq">${q}</div>${o.pic?`<div class="pic gr">${o.pic}</div>`:''}${o.text?`<div class="e3t">${spk(o.text,hide)}<b lang="en" id="et"${hide?' class="hide"':''}>${o.text}</b></div>${hide?'<div class="row"><button class="link" type="button" id="kt">Kein Ton? Wort zeigen</button></div>':''}`:''}
+      <div class="opts${o.bild?' bild':''}">${opts.map((x,k)=>`<button class="opt" data-k="${k}"${o.bild?` aria-label="Bild ${k+1}"`:''}>${o.bild?`<span class="pic">${x}</span>`:x}</button>`).join('')}</div></div><div id="fb"></div>`;
+    if($('kt'))$('kt').onclick=()=>{$('et').classList.remove('hide');$('kt').classList.add('hide')};
+    if(o.text)e3Say(o.text);let zu=false;
+    st.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(zu)return;zu=true;const ok=opts[+b.dataset.k]===right;
+      st.querySelectorAll('.opt').forEach(c=>{c.disabled=true;if(opts[+c.dataset.k]===right)c.classList.add('right')});if(!ok)b.classList.add('wrong');if($('kt'))$('kt').click();
+      mAns(ok,o.bild?`<span class="pic kl">${right}</span>`:right,why)});return}
+  // leg: Buchstaben in die richtige Reihenfolge tippen
+  const[,q,wort,pic,de]=s,want=wort.split(''),got=[];let bank;do{bank=shuf(want)}while(bank.join('')===wort);
+  st.innerHTML=`<div class="card mu">${tag}<div class="mq">${q}</div>${pic?`<div class="pic gr">${pic}</div>`:''}<div class="e3t">${spk(wort)}<span>${de}</span></div><div class="build e3l" id="bb"></div><div class="bbank e3l" id="bk"></div><button class="btn go mgo" id="bc">Prüfen</button></div><div id="fb"></div>`;
+  const draw=()=>{$('bb').innerHTML=got.map(k=>`<button class="ch" data-u="${k}">${bank[k]}</button>`).join('');$('bk').innerHTML=bank.map((c,k)=>`<button class="ch${got.includes(k)?' used':''}" data-b="${k}"${got.includes(k)?' disabled':''}>${c}</button>`).join('');$('bc').disabled=got.length<want.length};draw();e3Say(wort);
+  st.querySelector('.card').onclick=e=>{const b=e.target.closest('[data-b],[data-u]');if(!b||$('bc').classList.contains('hide'))return;if(b.dataset.b!=null)got.push(+b.dataset.b);else got.splice(got.indexOf(+b.dataset.u),1);draw()};
+  $('bc').onclick=()=>{const ok=got.map(k=>bank[k]).join('')===wort;$('bc').classList.add('hide');$('bk').classList.add('hide');$('bb').querySelectorAll('.ch').forEach(c=>{c.disabled=true;c.classList.add(ok?'right':'wrong')});mAns(ok,wort,(s.find(z=>z&&z.w)||{}).w)}}
 // Muster spiegeln: eine Hälfte ist vorgegeben, die andere wird angetippt
 function m3Spg(s,tag){const st=$('stage'),[,q,dir,mk,why]=s,v=dir==='v',C=v?6:4,R=v?4:6,on=new Set(),want=new Set(),half=(y,x)=>v?x<3:y<3;let zu=false;
   for(let y=0;y<R;y++)for(let x=0;x<C;x++)if(!half(y,x)&&mk[v?y*3+5-x:(5-y)*4+x]==='1')want.add(y*C+x);
@@ -1531,7 +1586,7 @@ function maShow(s,tag){const st=$('stage');if(s[0]==='spg')return m3Spg(s,tag);
   $('idk').onclick=()=>done(false);inp.focus({preventScroll:true})}
 // Fach-Seite (z. B. Musik · Klasse 3): heute fällig aus allen Klassenarbeiten + Kacheln der Klassenarbeiten
 const kaTasks=f=>kasOf(f).flatMap(k=>{useKA(k.id);return muTasks()});
-function fachPage(f){const F=FAECHER[f];if(!F)return goHome();$('fach').classList.toggle('ma',f==='mat7'||f==='mat3');$('fach').classList.toggle('m3',f==='mat3');if(f==='mat3')return hasM3()?m3Page():goHome();if(f==='mat7')return hasMA()?maPage():goHome();if(F.lang)return hasEN()?enPage():goHome();view('fach');$('fachT').textContent=F.name;$('fachS').textContent='Klasse '+F.kl;
+function fachPage(f){const F=FAECHER[f];if(!F)return goHome();$('fach').classList.toggle('ma',f==='mat7'||f==='mat3');$('fach').classList.toggle('m3',f==='mat3');if(f==='mat3')return hasM3()?m3Page():goHome();if(f==='eng3')return hasE3()?e3Page():goHome();if(f==='mat7')return hasMA()?maPage():goHome();if(F.lang)return hasEN()?enPage():goHome();view('fach');$('fachT').textContent=F.name;$('fachS').textContent='Klasse '+F.kl;
   const t=day(),T=kaTasks(f).map(x=>({...x,k:x.k.replace(F.name+' · ','')})),act=[],old=[];
   for(const k of kasOf(f)){useKA(k.id);const m=muS(),n=Object.keys(m.done).filter(i=>k.lessons[i]&&!k.lessons[i].extra).length,L=nReq(k),past=m.ex&&m.ex<t;
     const st=past?'erledigt ✓':m.ex===t?'heute – viel Erfolg! 🍀':m.ex?`${dFmt(m.ex)} · noch ${dDiff(t,m.ex)===1?'1 Tag':dDiff(t,m.ex)+' Tage'}`:'Termin noch nicht eingetragen';
@@ -1580,7 +1635,7 @@ $('musBody').addEventListener('click',e=>{actTask(e);const b=e.target.closest('[
   if(e.target.closest('[data-set]'))$('openSet').click()});
 let mq=null;
 const mNorm=s=>s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/^(die|der|das)\s+/,'').replace(/[.!?\s]/g,'');
-const isQ=s=>s[0]!=='card',muStep=k=>{const[a,b]=k.split('.');const l=MU.lessons[+a];return l&&l.steps[+b]};
+const isQ=s=>s[0]!=='card'&&s[0]!=='lern',muStep=k=>{const[a,b]=k.split('.');const l=MU.lessons[+a];return l&&l.steps[+b]};
 const muCard=k=>{const[a,b]=k.split('.');const l=MU.lessons[+a];if(!l)return null;for(let j=+b-1;j>=0;j--)if(l.steps[j][0]==='card')return l.steps[j];return null};
 function mStart(li,q){mq={li,q,steps:MU.lessons[li].steps.map((s,si)=>({s,key:li+'.'+si})).filter(x=>!q||isQ(x.s)),i:0,err:0};
   view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
@@ -1590,7 +1645,7 @@ function mReview(){const m=muS(),d=m.done,wr=(m.wr||[]).filter(k=>{const s=muSte
   const keys=shuf([...shuf(wr).slice(0,8),...pool].slice(0,8));if(!keys.length)return openPage('mus');
   mq={li:-1,steps:keys.map(k=>({s:muStep(k),key:k})),i:0,err:0};
   view('run');t0=Date.now();clearInterval(tick);tick=setInterval(clock,1000);clock();mShow()}
-function mShow(){const st=$('stage');$('run').classList.toggle('en',MU===EN||MU===MA||MU===M3);$('run').classList.toggle('ma',MU===MA||MU===M3);if(mq.i>=mq.steps.length)return mFinish();m3Save(mq.i);
+function mShow(){const st=$('stage');st.onclick=null;$('run').classList.toggle('en',MU===EN||MU===MA||MU===M3||MU===E3);$('run').classList.toggle('e3',MU===E3);$('run').classList.toggle('ma',MU===MA||MU===M3);if(mq.i>=mq.steps.length)return mFinish();m3Save(mq.i);
   $('pbar').style.width=Math.min(100,mq.i/mq.steps.length*100)+'%';scrollTo(0,0);
   const x=mq.steps[mq.i],s=x.s,tag=x.retry?'<span class="tag again">↻ Nochmal</span>':'<span class="tag gold">✏️ Frage</span>',next=()=>{mq.i++;mShow()};
   if(s[0]==='card'){st.innerHTML=`<div class="card mu"><span class="tag gold">📖 Lies mal</span><div class="mic" aria-hidden="true">${s[1]}</div><h2>${s[2]}</h2><div class="mtxt">${s[3]}</div></div><button class="btn go mgo" id="nx">Verstanden!</button>`;$('nx').onclick=next;return}
@@ -1641,22 +1696,25 @@ function mShow(){const st=$('stage');$('run').classList.toggle('en',MU===EN||MU=
   if(s[0]==='form'){const[,q,ans,why]=s;st.innerHTML=`<div class="card mu">${tag}<p class="mq">${q.replace('___','<span class="zgap" id="zg">___</span>')}</p><form id="f"><input type="text" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hier schreiben"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
     const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(b=>b.classList.add('hide'));if($('zg')){$('zg').textContent=ans[0];$('zg').classList.toggle('ok',ok)}mAns(ok,ans[0],why)};
     $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return inp.focus();done(eOk(inp.value,ans))};$('idk').onclick=()=>done(false);inp.focus();return}
+  if(s[0]==='lern'||s[0]==='pick'||s[0]==='leg')return e3Show(s,tag,next);
   if(s[0]==='num'||s[0]==='term'||s[0]==='pkt'||s[0]==='spg')return maShow(s,tag);
   if(s[0]==='type'){st.innerHTML=`<div class="card mu">${tag}<p class="mq">${s[1]}</p><form id="f"><input type="text" id="inp"${s[2].every(a=>/^\d+$/.test(a))?' inputmode="numeric"':''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Hier schreiben"><div class="gap"></div><button class="btn go mgo" type="submit">Prüfen</button><div class="gap"></div><button class="btn soft" type="button" id="idk">Weiß ich nicht</button></form></div><div id="fb"></div>`;
     const inp=$('inp'),done=ok=>{inp.disabled=true;$('f').querySelectorAll('button').forEach(b=>b.classList.add('hide'));mAns(ok,s[2][0].charAt(0).toUpperCase()+s[2][0].slice(1))};
     $('f').onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return inp.focus();done(s[2].some(a=>mNorm(a)===mNorm(inp.value)))};$('idk').onclick=()=>done(false);inp.focus()}}
 function mAns(ok,right,why){const x=mq.steps[mq.i];if(!x.retry&&x.key){const m=muS(),wr=m.wr||(m.wr=[]),n=wr.indexOf(x.key);if(!ok&&n<0)wr.push(x.key);else if(ok&&n>=0&&mq.li<0)wr.splice(n,1)}
   if(!ok&&!x.retry){mq.err++;mq.steps.push({s:x.s,key:x.key,retry:true})}
-  m3Save(mq.i+1);if(MU===M3&&ok)why=''; // Klasse 3: Rechenweg nur bei Fehlern, sonst zu viel Text
-  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Noch nicht ganz.'}${ok?(why?`<span>${why}</span>`:''):`<span>Richtig ist: <b>${right}</b>${why?'<br>'+why:''}${x.retry?'':'<br>Kommt gleich noch einmal.'}</span>`}</div>${!ok&&x.key&&muCard(x.key)?'<button class="btn soft" id="expl">📖 Erklärung lesen</button><div class="gap"></div>':''}<button class="btn go" id="nx">Weiter</button>`;
+  m3Save(mq.i+1);if(tagR()&&ok)why=''; // Klasse 3: Erklärung nur bei Fehlern, sonst zu viel Text
+  const sp=(x.s.find(z=>z&&z.say)||{}).say;
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Noch nicht ganz.'}${ok?(why?`<span>${why}</span>`:''):`<span>Richtig ist: <b>${right}</b>${why?'<br>'+why:''}${x.retry?'':'<br>Kommt gleich noch einmal.'}</span>`}</div>${sp?`<button class="btn soft" id="fbs">🔊 ${sp}</button><div class="gap"></div>`:''}${!ok&&x.key&&muCard(x.key)?'<button class="btn soft" id="expl">📖 Erklärung lesen</button><div class="gap"></div>':''}<button class="btn go" id="nx">Weiter</button>`;
   if($('expl'))$('expl').onclick=()=>{const c=muCard(x.key);openSheet(`<h2>${c[1]} ${c[2]}</h2><div class="mtxt">${c[3]}</div>`);panel.scrollTop=0};
+  if(sp){$('fbs').onclick=()=>e3Say(sp);e3Say(sp)}
   const nb=$('nx');nb.onclick=()=>{mq.i++;mShow()};nb.focus()}
-function mFinish(){clearInterval(tick);const li=mq.li,m=muS(),d=m.done,today=day(),rv=li<0,L=rv?{ic:MU===M3?'🧮':mq.mix?'⏱️':'🔁'}:MU.lessons[li];
-  const qs=rv?mq.steps.filter(x=>!x.retry).length:L.steps.filter(isQ).length,n=stars(qs,mq.err);
-  const vorSt=!rv&&d[li]?d[li].st:0;if(mq.fr);else if(rv){m.rv=today;if(MU===M3){delete m.run;m.n=(m.n||0)+1;if(n===3)m.go=(m.go||0)+1}}else if(mq.q)(m.rp||(m.rp={}))[li]=today;if(!rv)d[li]={st:Math.max(d[li]?d[li].st:0,n),date:d[li]?d[li].date:today};if(!rv&&!mq.q&&m.fk&&m.fk.ids.includes(li)){m.fk.dn=m.fk.dn||{};if(!m.fk.dn[li])m.fk.dn[li]=today}if(!S.days.includes(today))S.days.push(today);const fx=fxAdd('k|'+MU.id+'|'+(mq.fr?'fr'+mq.fr:rv?'mix':li),n,vorSt);
-  const last=!rv&&!!MU.lessons[li].probe,more=(MU===EN?enTasks():MU===MA?maTasks():MU===M3?m3Tasks():muTasks()).some(x=>!x.dn&&!x.fw),ma=MU===MA;
+function mFinish(){clearInterval(tick);const li=mq.li,m=muS(),d=m.done,today=day(),rv=li<0,L=rv?{ic:MU===M3?'🧮':MU===E3?'🇬🇧':mq.mix?'⏱️':'🔁'}:MU.lessons[li];
+  const qs=rv?mq.steps.filter(x=>!x.retry&&isQ(x.s)).length:L.steps.filter(isQ).length,n=stars(qs,mq.err);
+  const vorSt=!rv&&d[li]?d[li].st:0;if(mq.fr);else if(rv){m.rv=today;if(tagR()){delete m.run;m.n=(m.n||0)+1;if(n===3)m.go=(m.go||0)+1}}else if(mq.q)(m.rp||(m.rp={}))[li]=today;if(!rv)d[li]={st:Math.max(d[li]?d[li].st:0,n),date:d[li]?d[li].date:today};if(!rv&&!mq.q&&m.fk&&m.fk.ids.includes(li)){m.fk.dn=m.fk.dn||{};if(!m.fk.dn[li])m.fk.dn[li]=today}if(!S.days.includes(today))S.days.push(today);const fx=fxAdd('k|'+MU.id+'|'+(mq.fr?'fr'+mq.fr:rv?'mix':li),n,vorSt);
+  const last=!rv&&!!MU.lessons[li].probe,more=(MU===EN?enTasks():MU===MA?maTasks():MU===M3?m3Tasks():MU===E3?e3Tasks():muTasks()).some(x=>!x.dn&&!x.fw),ma=MU===MA;
   const nxt=ma&&!m.fk||mq.fr?'Freiwillig geübt – stark! 💪':more?'Für heute steht noch etwas an – gleich weiter!':(m.ex||m.fk&&m.fk.ex)===dAdd(today,1)?'Morgen ist die Arbeit – du schaffst das! 💪':'Morgen geht es weiter!';
-  const bkN=ma&&!rv?maNow(li):'';view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':MU===M3?'Runde geschafft!':mq.mix?'Mix geschafft!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
+  const bkN=ma&&!rv?maNow(li):'';view('fin');$('fin').innerHTML=`<div class="done"><div class="big">${L.ic}</div><h2 class="rom">${n===3?'Super, alles richtig!':tagR()?'Runde geschafft!':mq.mix?'Mix geschafft!':rv||mq.q?'Wiederholung geschafft!':'Geschafft!'}</h2><div class="stars bigst">${stH(n)}</div>
     <p>${qs-mq.err} von ${qs} beim ersten Mal richtig.</p>${fxHtml(fx)}
     ${last?`<p><b>${n===3?'Du bist bereit für die Klassenarbeit! 💪':'Lies die Merk-Karte noch einmal – dann bist du bereit! 💪'}</b></p>`:`<p><b>${nxt}</b></p>`}${bkN}${!rv&&d[li].st<3?goldBtn(li):''}<button class="btn ${bkN?'soft':'go'}" id="back">${bkN?'Später':'Weiter'}</button></div>`;
   $('back').onclick=()=>goBack();$('back').focus();if($('toBk'))$('toBk').onclick=()=>{const p='mat:'+li;STACK[STACK.length-1]===p?goBack():openPage(p)};if($('gold'))$('gold').onclick=()=>mStart(li,mq.q?1:0);if(n===3)confetti()}
@@ -1708,7 +1766,7 @@ $('gQuit').onclick=spPause;document.addEventListener('visibilitychange',()=>{if(
 
 // ---------- Startseite (alle Fächer) ----------
 const WD=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],MO=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-function allTasks(){return[...(hasSub('lat')?todayTasks():[]),...enTasks(),...maTasks(),...m3Tasks(),...kaFaecher().flatMap(kaTasks)]}
+function allTasks(){return[...(hasSub('lat')?todayTasks():[]),...enTasks(),...maTasks(),...m3Tasks(),...e3Tasks(),...kaFaecher().flatMap(kaTasks)]}
 function todayTasks(){
   const T=[],nx=nextRecap(),ag=S.again.length,og=oldAgain().length,agDone=S.agd===day(),doneToday=Object.values(S.done).some(d=>d.date===day());
   if(!S.asked&&!Object.keys(S.done).length&&!ag){T.push({c:'red',ic:'🏛️',k:'Latein · Grammatik',t:'Wo bist du stehen geblieben?',m:'Einmal kurz einstellen',a:'lat'})}
@@ -1736,7 +1794,7 @@ function taskList(T,head,first){const o=T.filter(x=>!x.dn&&!x.fw),f=T.filter(x=>
 function hub(){
   if(!P)return pfForm('first');
   view('start');const q=prof(),T=allTasks(),bo=fxBonus(T);if(bo){save();fxToast({p:0,bo})}
-  $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=(hasEN()?'<button class="subj on en" data-fach="eng7"><span class="ic">🇬🇧</span>Englisch</button>':'')+(hasMA()?'<button class="subj on ma" data-fach="mat7"><span class="ic">📐</span>Mathe</button>':'')+(hasM3()?'<button class="subj on ma" data-fach="mat3"><span class="ic">🧮</span>Mathe</button>':'')+kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
+  $('subLat').classList.toggle('hide',!hasSub('lat'));$('subKa').innerHTML=(hasEN()?'<button class="subj on en" data-fach="eng7"><span class="ic">🇬🇧</span>Englisch</button>':'')+(hasMA()?'<button class="subj on ma" data-fach="mat7"><span class="ic">📐</span>Mathe</button>':'')+(hasM3()?'<button class="subj on ma" data-fach="mat3"><span class="ic">🧮</span>Mathe</button>':'')+(hasE3()?'<button class="subj on en" data-fach="eng3"><span class="ic">🇬🇧</span>Englisch</button>':'')+kaFaecher().map(f=>`<button class="subj on mu" data-fach="${f}"><span class="ic">${FAECHER[f].ic}</span>${FAECHER[f].name}</button>`).join('');
   const Q=T.filter(x=>!x.fw),n=Q.filter(x=>x.dn).length,g=goldSum(),d=new Date();
   $('meAv').textContent=q.av;$('meNm').textContent=q.name;
   const head=`<section class="greet"><p class="dt">${WD[d.getDay()]}, ${d.getDate()}. ${MO[d.getMonth()]}</p><h1>Hallo, ${esc(q.name)}! 👋</h1>`;
@@ -1749,12 +1807,13 @@ function hub(){
 function actTask(e){const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='spiel')return openPage('spiel');
   if(a==='e')return openPage('fach:eng7');if(a.startsWith('e|')){useEN();const x=a.slice(2);return x==='m'?enMix():x==='v'?fkVokOpen(()=>goBack()):x[0]==='r'?fkErOpen(x.slice(1),()=>goBack()):mStart(+x)}
   if(a==='x')return STACK[STACK.length-1]==='fach:mat3'?0:openPage('fach:mat3');if(a.startsWith('x|'))return m3Start(a.slice(2));
+  if(a==='y')return STACK[STACK.length-1]==='fach:eng3'?0:openPage('fach:eng3');if(a.startsWith('y|'))return e3Start(a.slice(2));
   if(a==='m')return openPage('fach:mat7');if(a.startsWith('m|')){useMA();const x=a.slice(2);return x==='m'?maMix():x==='h'?openPage('mat:h'):x[0]==='b'?openPage('mat:'+x.slice(1)):mStart(+x)}
   if(a.startsWith('k|')){const[,id,x]=a.split('|');if(!useKA(id))return;return x===undefined?openPage('ka:'+id):x==='r'?mReview():x[0]==='q'?mStart(+x.slice(1),1):mStart(+x)}
   if(a==='lat')openPage('home');else if(a==='again')start('again');else if(a==='det')openPage('dhome');else if(a[0]==='r')start(+a.slice(1));else if(a[0]==='s')dStart(+a.slice(1))}
 $('hubMain').addEventListener('click',actTask);$('latBody').addEventListener('click',actTask);
 const AVS=['🦊','🐼','🦁','🐯','🐸','🦉','🐙','🦄','🐲','🐬','🐨','🐧','🚀','⚽','🎨','🎸'];
-const SUBS=[['lat','🏛️','Latein · Klasse 7'],['eng7','🇬🇧','Englisch · Klasse 7'],['mat7','📐','Mathe · Klasse 7'],['mat3','🧮','Mathe · Klasse 3'],['mus3','🎺','Musik · Klasse 3'],['ges7','🏺','Geschichte · Klasse 7'],['ium7','💻','IuM · Klasse 7']];
+const SUBS=[['lat','🏛️','Latein · Klasse 7'],['eng7','🇬🇧','Englisch · Klasse 7'],['mat7','📐','Mathe · Klasse 7'],['mat3','🧮','Mathe · Klasse 3'],['eng3','🇬🇧','Englisch · Klasse 3'],['mus3','🎺','Musik · Klasse 3'],['ges7','🏺','Geschichte · Klasse 7'],['ium7','💻','IuM · Klasse 7']];
 let pfS=null;
 function pfForm(mode,id){view('pf');const q=id?P.list.find(x=>x.id===id):null;
   if(!pfS||pfS.mode!==mode||pfS.id!==id)pfS={mode,id,name:q?q.name:'',av:q?q.av:'🦊',sub:q?q.sub.slice():mode==='first'?['lat']:[]};
